@@ -1,91 +1,331 @@
-/* USB 72H - visor de mapas y búsqueda local. Sin peticiones a internet.
-   El mapa usa archivos PMTiles locales. Fuentes e iconos van incrustados en recursos-mapa.js. */
+/* USB 72H - mapa táctico. Sin peticiones a internet.
+   Mapa: archivo PMTiles local elegido por el usuario. Fuentes e iconos: recursos-mapa.js.
+   Búsqueda: kit/datos/lugares.js (toda España) + índices por celdas de 1° (se cargan al usarlos).
+   Marcas y rutas: localStorage de este navegador; exportar/importar GPX y GeoJSON. */
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
-  var INDICE = window.KIT_INDICE;
-  var CATS = INDICE ? INDICE.categorias : {};
-  var COLOR = { farmacia: "#080", sanitario: "#c00", agua: "#06c", alimentacion: "#a60" };
-  var mapa = null;
-  var mapaListo = false;
-
-  /* ---------- Búsqueda local (funciona sin mapa) ---------- */
-  function normalizar(s) {
-    return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[·'’`-]/g, " ").replace(/\s+/g, " ").trim();
+  var G = window.kitGeo;
+  var L = window.KIT_LUGARES;
+  var CATS = L ? L.cats : {};
+  var COLOR = { farmacia: "#3ddc84", hospital: "#ff4d4d", salud: "#ff8a80", agua: "#4fc3f7", alimentacion: "#ffb627",
+    bomberos: "#ff6d00", policia: "#7c8cff", ayuntamiento: "#e0e0e0", gasolinera: "#b388ff",
+    desfibrilador: "#ff4081", refugio: "#a1887f" };
+  var mapa = null, listo = false, noche = leer("noche", true);
+  function guardar(k, v) { try { localStorage.setItem("kit.mapa." + k, JSON.stringify(v)); } catch (e) { /* sin almacenamiento */ } }
+  function leer(k, d) { try { var v = localStorage.getItem("kit.mapa." + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function estado(t) { $("estado-mapa").textContent = t; }
+  function norm(s) {
+    return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9ñ ]/g, " ").replace(/\s+/g, " ").trim();
   }
-  var claves = [];
-  if (INDICE) {
-    INDICE.items.forEach(function (it) { claves.push(normalizar(it[0] + " " + it[2])); });
-    INDICE.municipios.forEach(function (m) { $("mun").add(new Option(m, m)); });
+  function el(tag, txt) { var e = document.createElement(tag); if (txt !== undefined) e.textContent = txt; return e; }
+  function boton(txt, fn) { var b = el("button", txt); b.type = "button"; b.addEventListener("click", fn); return b; }
+
+  /* ================= Índices por celdas ================= */
+  var celdas = {}, cargando = {};
+  var existe = {};
+  (L ? L.celdas : []).forEach(function (c) { existe[c] = true; });
+  window.KIT_CELDA = function (id, datos) { celdas[id] = datos; };
+  function idCelda(lon, lat) { return "c" + Math.floor(lon) + "_" + Math.floor(lat); }
+  function cargarCelda(id) {
+    if (celdas[id] || !existe[id]) return Promise.resolve();
+    if (cargando[id]) return cargando[id];
+    cargando[id] = new Promise(function (ok) {
+      var s = document.createElement("script");
+      s.src = "../mapas/espana/indice/" + id + ".js";
+      s.onload = s.onerror = function () { ok(); };
+      document.head.appendChild(s);
+    });
+    return cargando[id];
+  }
+  function cargarAlrededor(lon, lat) {
+    var p = [];
+    for (var dx = -1; dx <= 1; dx++) for (var dy = -1; dy <= 1; dy++) p.push(cargarCelda(idCelda(lon + dx * 0.7, lat + dy * 0.7)));
+    return Promise.all(p);
+  }
+  function lugarTxt(i) { return i >= 0 && L ? L.l[i][0] : ""; }
+
+  /* ================= Búsqueda ================= */
+  var claves = L ? L.l.map(function (l) { return norm(l[0]); }) : [];
+  if (L) {
+    $("cat").add(new Option("— Elige qué buscar —", ""));
     Object.keys(CATS).forEach(function (c) { $("cat").add(new Option(CATS[c], c)); });
-    $("estado-busqueda").textContent = "Índice cargado: " + INDICE.items.length + " entradas de " +
-      INDICE.municipios.length + " municipios. Datos de OpenStreetMap del " + INDICE.fecha_datos + ".";
+    $("estado-busqueda").textContent = "Índice: " + L.l.length.toLocaleString("es-ES") + " lugares de España. OpenStreetMap, " + L.fecha + ".";
   } else {
     $("estado-busqueda").textContent = "No se ha podido cargar el índice de búsqueda.";
   }
-
-  function buscar() {
-    if (!INDICE) return;
-    var q = normalizar($("q").value), mun = $("mun").value, cat = $("cat").value;
-    var palabras = q ? q.split(" ") : [];
-    var lista = $("resultados");
-    lista.innerHTML = "";
-    if (!palabras.length && !mun && !cat) {
-      $("estado-busqueda").textContent = "Escribe un nombre o elige un municipio o una categoría.";
-      return;
+  function centro() { return mapa ? [mapa.getCenter().lng, mapa.getCenter().lat] : leer("centro", [-3.7038, 40.4168]); }
+  function coincide(clave, palabras) {
+    for (var j = 0; j < palabras.length; j++) if (clave.indexOf(palabras[j]) < 0) return false;
+    return true;
+  }
+  function buscarLugares(q, max) {
+    var pal = q.split(" "), res = [];
+    for (var i = 0; i < claves.length; i++) {
+      if (coincide(claves[i], pal)) res.push(i);
     }
-    var res = [];
-    for (var i = 0; i < INDICE.items.length; i++) {
-      var it = INDICE.items[i];
-      if (mun && it[3] !== mun) continue;
-      if (cat && it[1] !== cat) continue;
-      var ok = true;
-      for (var j = 0; j < palabras.length; j++) { if (claves[i].indexOf(palabras[j]) < 0) { ok = false; break; } }
-      if (ok) res.push(it);
-    }
-    var max = 200;
-    $("estado-busqueda").textContent = res.length + " resultados" + (res.length > max ? " (se muestran los " + max + " primeros; afina la búsqueda)" : "") + ".";
-    res.slice(0, max).forEach(function (it) {
-      var li = document.createElement("li");
-      var txt = it[0] + " — " + CATS[it[1]] + (it[1] !== "calle" && it[2] !== CATS[it[1]] ? " (" + it[2] + ")" : "") +
-        " — " + it[3] + (it[7] ? " — " + it[7] : "") + (it[6] ? " — cuadro " + it[6] + " del mapa de Gandia" : "");
-      li.appendChild(document.createTextNode(txt));
-      var b = document.createElement("button");
-      b.type = "button";
-      b.textContent = "Ver en el mapa";
-      b.addEventListener("click", function () { verEnMapa(it); });
-      li.appendChild(b);
-      lista.appendChild(li);
+    // Primero coincidencia exacta, luego ciudades y localidades, luego por población
+    res.sort(function (a, b) {
+      var ea = claves[a] === q ? 0 : 1, eb = claves[b] === q ? 0 : 1;
+      return ea - eb || L.l[a][1] - L.l[b][1] || L.l[b][4] - L.l[a][4];
     });
-    mostrarResultados(res.slice(0, max));
+    return res.slice(0, max);
+  }
+  function mostrar(items, texto) {
+    var ol = $("resultados");
+    ol.innerHTML = "";
+    $("estado-busqueda").textContent = texto;
+    items.forEach(function (it) {
+      var li = el("li");
+      li.appendChild(el("span", it.txt));
+      li.appendChild(boton("Ver", function () { ver(it); }));
+      ol.appendChild(li);
+    });
+    pintarResultados(items);
+  }
+  function buscar() {
+    if (!L) return;
+    var bruto = $("q").value, partes = bruto.split(","), q = norm(partes[0]), sitio = norm(partes.slice(1).join(" "));
+    if (!q) { mostrar([], "Escribe un nombre."); return; }
+    var base = null;
+    if (sitio) {
+      var cand = buscarLugares(sitio, 1);
+      if (!cand.length) { mostrar([], "No encuentro el lugar «" + partes.slice(1).join(",").trim() + "»."); return; }
+      base = cand[0];
+    }
+    var c = base !== null ? [L.l[base][3], L.l[base][2]] : centro();
+    estado("Buscando…");
+    cargarAlrededor(c[0], c[1]).then(function () {
+      var res = [];
+      if (base === null) {
+        buscarLugares(q, 40).forEach(function (i) {
+          var l = L.l[i];
+          res.push({ lon: l[3], lat: l[2], nombre: l[0], zoom: l[1] <= 1 ? 13 : 15,
+            txt: l[0] + " — " + L.tipos[l[1]] + (l[4] ? " (" + l[4].toLocaleString("es-ES") + " hab.)" : "") });
+        });
+      }
+      var pal = q.split(" ");
+      // Con «calle, pueblo»: vale si su núcleo cercano es ese pueblo o si está a menos de R km de él
+      var radio = base === null ? 0 : [12000, 6000, 3000, 2000, 2000, 2000, 2000][L.l[base][1]];
+      var cerca = function (k, iCerca, iLat) {
+        return base === null || k[iCerca] === base || G.distancia(c, [k[iLat + 1], k[iLat]]) <= radio;
+      };
+      var vistas = Object.keys(celdas);
+      vistas.forEach(function (id) {
+        var d = celdas[id];
+        d.calles.forEach(function (k) {
+          if (cerca(k, 3, 1) && coincide(norm(k[0]), pal))
+            res.push({ lon: k[2], lat: k[1], nombre: k[0], zoom: 17, d: G.distancia(c, [k[2], k[1]]),
+              txt: k[0] + " — calle — " + lugarTxt(k[3]) });
+        });
+        d.puntos.forEach(function (k) {
+          if (cerca(k, 5, 2) && coincide(norm(k[0] + " " + CATS[k[1]]), pal))
+            res.push({ lon: k[3], lat: k[2], nombre: k[0], zoom: 17, cat: k[1], d: G.distancia(c, [k[3], k[2]]),
+              txt: k[0] + " — " + CATS[k[1]] + " — " + (k[4] || "cerca de " + lugarTxt(k[5])) });
+        });
+      });
+      var lugaresN = base === null ? Math.min(res.length, 40) : 0;
+      var resto = res.slice(lugaresN).sort(function (a, b) { return a.d - b.d; });
+      res = res.slice(0, lugaresN).concat(resto).slice(0, 150);
+      mostrar(res, res.length ? res.length + " resultados" + (res.length === 150 ? " (los 150 primeros; afina la búsqueda)" : "") +
+        ". Calles y sitios: zona de " + (base !== null ? L.l[base][0] : "la cruz del mapa") + "." : "Sin resultados. Prueba «calle, pueblo».");
+      estado(listo ? "Mapa listo." : "Busca sin mapa. Para ver un resultado, abre el mapa (paso 1).");
+    });
+  }
+  function buscarCerca() {
+    var cat = $("cat").value;
+    if (!cat) { mostrar([], "Elige qué buscar."); return; }
+    var c = centro();
+    cargarAlrededor(c[0], c[1]).then(function () {
+      var res = [];
+      Object.keys(celdas).forEach(function (id) {
+        celdas[id].puntos.forEach(function (k) {
+          if (k[1] !== cat) return;
+          var d = G.distancia(c, [k[3], k[2]]);
+          res.push({ lon: k[3], lat: k[2], nombre: k[0], zoom: 17, cat: cat, d: d,
+            txt: G.textoDistancia(d) + " " + G.cardinal(G.rumbo(c, [k[3], k[2]])) + " — " + k[0] + " — " + (k[4] || "cerca de " + lugarTxt(k[5])) });
+        });
+      });
+      res.sort(function (a, b) { return a.d - b.d; });
+      res = res.slice(0, 30);
+      mostrar(res, res.length ? "Los " + res.length + " más cercanos a la cruz (distancia en línea recta y dirección)." :
+        "No hay datos de este tipo cerca de la cruz.");
+    });
   }
   $("form-buscar").addEventListener("submit", buscar);
+  $("form-cerca").addEventListener("submit", buscarCerca);
+  var pendiente = null;
+  function ver(it) {
+    if (!listo) { pendiente = it; estado("Abre el mapa (paso 1). Después se mostrará: " + it.nombre + "."); $("archivo").focus(); return; }
+    mapa.flyTo({ center: [it.lon, it.lat], zoom: it.zoom });
+    new maplibregl.Popup().setLngLat([it.lon, it.lat]).setText(it.txt).addTo(mapa);
+  }
 
-  /* ---------- Tabla de paquetes ---------- */
-  function tam(b) { return b >= 1e9 ? (b / 1e9).toFixed(2) + " GB" : (b / 1e6).toFixed(1) + " MB"; }
-  (window.KIT_PAQUETES || []).forEach(function (p) {
-    var tr = document.createElement("tr");
-    var t = p.bytes ? tam(p.bytes) + " (medido)" :
-      Object.keys(p.bytes_estimados).map(function (z) { return z + ": " + tam(p.bytes_estimados[z]); }).join(" · ") + " (estimado)";
-    [p.nombre + (p.nota ? ". " + p.nota : ""), p.estado === "incluido" ? "Incluido" : "Pendiente (no descargado)", t,
-     p.fuente + ". " + p.licencia + ". Fecha: " + p.fecha].forEach(function (c) {
-      var td = document.createElement("td"); td.textContent = c; tr.appendChild(td);
+  /* ================= Marcas y rutas ================= */
+  var objetos = leer("objetos", []); // {tipo:"marca"|"ruta", nombre, coords}
+  var modo = null, ruta = [];
+  function guardarObjetos() { guardar("objetos", objetos); pintarObjetos(); }
+  function largo(c) { var t = 0; for (var i = 1; i < c.length; i++) t += G.distancia(c[i - 1], c[i]); return t; }
+  function pintarObjetos() {
+    var ul = $("lista-objetos");
+    ul.innerHTML = "";
+    if (!objetos.length) ul.appendChild(el("li", "Nada guardado."));
+    objetos.forEach(function (o, i) {
+      var li = el("li");
+      var c = o.tipo === "marca" ? o.coords : o.coords[0];
+      li.appendChild(el("span", (o.tipo === "marca" ? "◆ " : "➜ ") + o.nombre +
+        (o.tipo === "ruta" ? " — " + G.textoDistancia(largo(o.coords)) : " — " + G.textoUtm(c[0], c[1]))));
+      li.appendChild(boton("Ver", function () {
+        if (!listo) return;
+        if (o.tipo === "marca") mapa.flyTo({ center: o.coords, zoom: Math.max(mapa.getZoom(), 15) });
+        else {
+          var b = new maplibregl.LngLatBounds(o.coords[0], o.coords[0]);
+          o.coords.forEach(function (p) { b.extend(p); });
+          mapa.fitBounds(b, { padding: 60 });
+        }
+      }));
+      li.appendChild(boton("Borrar", function () {
+        if (!confirm("¿Borrar «" + o.nombre + "»? No se puede deshacer.")) return;
+        objetos.splice(i, 1);
+        guardarObjetos();
+      }));
+      ul.appendChild(li);
     });
-    document.querySelector("#tabla-paquetes tbody").appendChild(tr);
+    if (listo && mapa.getSource("objetos")) mapa.getSource("objetos").setData(geoObjetos());
+  }
+  function geoObjetos() {
+    var f = objetos.map(function (o) {
+      return { type: "Feature", properties: { nombre: o.nombre, tipo: o.tipo },
+        geometry: o.tipo === "marca" ? { type: "Point", coordinates: o.coords } : { type: "LineString", coordinates: o.coords } };
+    });
+    if (ruta.length) {
+      f.push({ type: "Feature", properties: { nombre: "Ruta en curso", tipo: "actual" }, geometry: { type: "LineString", coordinates: ruta.length > 1 ? ruta : [ruta[0], ruta[0]] } });
+      ruta.forEach(function (p, i) { f.push({ type: "Feature", properties: { nombre: String(i + 1), tipo: "vertice" }, geometry: { type: "Point", coordinates: p } }); });
+    }
+    return { type: "FeatureCollection", features: f };
+  }
+  function ponModo(m) {
+    modo = modo === m ? null : m;
+    $("b-marca").setAttribute("aria-pressed", modo === "marca");
+    $("b-ruta").setAttribute("aria-pressed", modo === "ruta");
+    $("ruta-actual").hidden = modo !== "ruta";
+    $("b-punto-centro").hidden = modo !== "ruta";
+    $("ayuda-modo").textContent = modo === "marca" ? "Toca el mapa donde quieres la marca. O usa «Marca en la cruz»." :
+      modo === "ruta" ? "Toca el mapa para añadir puntos. O mueve el mapa y pulsa «Punto en la cruz». Al terminar, «Guardar ruta»." :
+      "Pulsa «+ Marca» o «+ Ruta».";
+    if (mapa) mapa.getCanvas().style.cursor = modo ? "crosshair" : "";
+    if (modo !== "ruta") { ruta = []; pintarRuta(); }
+  }
+  function nuevaMarca(c) {
+    var nombre = prompt("Nombre de la marca:", "Marca " + (objetos.filter(function (o) { return o.tipo === "marca"; }).length + 1));
+    if (nombre === null) return;
+    objetos.push({ tipo: "marca", nombre: nombre.trim() || "Marca", coords: [+c[0].toFixed(6), +c[1].toFixed(6)] });
+    guardarObjetos();
+    if (modo === "marca") ponModo("marca");
+  }
+  function pintarRuta() {
+    var ol = $("ruta-tramos");
+    ol.innerHTML = "";
+    for (var i = 1; i < ruta.length; i++) {
+      var r = G.rumbo(ruta[i - 1], ruta[i]);
+      ol.appendChild(el("li", G.textoDistancia(G.distancia(ruta[i - 1], ruta[i])) + " · rumbo " + Math.round(r) + "° " + G.cardinal(r)));
+    }
+    $("ruta-total").textContent = "Total: " + G.textoDistancia(largo(ruta)) + " · " + ruta.length + " puntos";
+    if (listo && mapa.getSource("objetos")) mapa.getSource("objetos").setData(geoObjetos());
+  }
+  function puntoRuta(c) { ruta.push([+c[0].toFixed(6), +c[1].toFixed(6)]); pintarRuta(); }
+  $("b-marca").addEventListener("click", function () { ponModo("marca"); });
+  $("b-ruta").addEventListener("click", function () { ponModo("ruta"); });
+  $("b-marca-centro").addEventListener("click", function () { nuevaMarca(centro()); });
+  $("b-punto-centro").addEventListener("click", function () { puntoRuta(centro()); });
+  $("b-deshacer").addEventListener("click", function () { ruta.pop(); pintarRuta(); });
+  $("b-cancelar").addEventListener("click", function () { ponModo("ruta"); });
+  $("b-terminar").addEventListener("click", function () {
+    if (ruta.length < 2) { alert("Una ruta necesita al menos 2 puntos."); return; }
+    var nombre = prompt("Nombre de la ruta:", "Ruta " + (objetos.filter(function (o) { return o.tipo === "ruta"; }).length + 1));
+    if (nombre === null) return;
+    objetos.push({ tipo: "ruta", nombre: nombre.trim() || "Ruta", coords: ruta.slice() });
+    guardarObjetos();
+    ponModo("ruta");
   });
 
-  /* ---------- Visor ---------- */
-  function estado(t) { $("estado-mapa").textContent = t; }
+  /* Exportar e importar */
+  function descargar(nombre, tipo, texto) {
+    var a = el("a");
+    a.href = URL.createObjectURL(new Blob([texto], { type: tipo }));
+    a.download = nombre;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  function esc(s) { return String(s).replace(/[<>&"]/g, function (c) { return { "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]; }); }
+  $("b-geojson").addEventListener("click", function () {
+    var g = geoObjetos();
+    g.features = g.features.filter(function (f) { return f.properties.tipo === "marca" || f.properties.tipo === "ruta"; });
+    descargar("usb72h-marcas-rutas.geojson", "application/geo+json", JSON.stringify(g, null, 1));
+  });
+  $("b-gpx").addEventListener("click", function () {
+    var x = ['<?xml version="1.0" encoding="UTF-8"?>', '<gpx version="1.1" creator="USB 72H" xmlns="http://www.topografix.com/GPX/1/1">'];
+    objetos.forEach(function (o) {
+      if (o.tipo === "marca") x.push('<wpt lat="' + o.coords[1] + '" lon="' + o.coords[0] + '"><name>' + esc(o.nombre) + "</name></wpt>");
+    });
+    objetos.forEach(function (o) {
+      if (o.tipo !== "ruta") return;
+      x.push("<trk><name>" + esc(o.nombre) + "</name><trkseg>");
+      o.coords.forEach(function (p) { x.push('<trkpt lat="' + p[1] + '" lon="' + p[0] + '"></trkpt>'); });
+      x.push("</trkseg></trk>");
+    });
+    x.push("</gpx>");
+    descargar("usb72h-marcas-rutas.gpx", "application/gpx+xml", x.join("\n"));
+  });
+  function numOk(c) { return isFinite(c[0]) && isFinite(c[1]) && Math.abs(c[0]) <= 180 && Math.abs(c[1]) <= 90; }
+  $("importar").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var lector = new FileReader();
+    lector.onload = function () {
+      var nuevos = [];
+      try {
+        if (/\.gpx$/i.test(f.name)) {
+          var d = new DOMParser().parseFromString(lector.result, "application/xml");
+          if (d.querySelector("parsererror")) throw new Error("GPX no válido");
+          var nom = function (n, def) { var e = n.querySelector("name"); return e ? e.textContent : def; };
+          d.querySelectorAll("wpt").forEach(function (w) {
+            nuevos.push({ tipo: "marca", nombre: nom(w, "Marca"), coords: [+w.getAttribute("lon"), +w.getAttribute("lat")] });
+          });
+          d.querySelectorAll("trk, rte").forEach(function (t) {
+            var c = [];
+            t.querySelectorAll("trkpt, rtept").forEach(function (p) { c.push([+p.getAttribute("lon"), +p.getAttribute("lat")]); });
+            if (c.length > 1) nuevos.push({ tipo: "ruta", nombre: nom(t, "Ruta"), coords: c });
+          });
+        } else {
+          var g = JSON.parse(lector.result);
+          (g.features || []).forEach(function (ft) {
+            var gm = ft.geometry || {}, n = (ft.properties && (ft.properties.nombre || ft.properties.name)) || "";
+            if (gm.type === "Point") nuevos.push({ tipo: "marca", nombre: n || "Marca", coords: gm.coordinates.slice(0, 2) });
+            if (gm.type === "LineString") nuevos.push({ tipo: "ruta", nombre: n || "Ruta", coords: gm.coordinates.map(function (p) { return p.slice(0, 2); }) });
+          });
+        }
+        nuevos = nuevos.filter(function (o) { return o.tipo === "marca" ? numOk(o.coords) : o.coords.every(numOk); });
+        objetos = objetos.concat(nuevos);
+        guardarObjetos();
+        alert("Importado: " + nuevos.length + " marcas y rutas.");
+      } catch (e) {
+        alert("No se ha podido leer el archivo: " + e.message);
+      }
+    };
+    lector.readAsText(f);
+    this.value = "";
+  });
+  pintarObjetos();
+
+  /* ================= Visor ================= */
   if (!window.maplibregl || !window.pmtiles || !window.KIT_MAPA) {
-    estado("El visor no se puede cargar en este navegador. Usa el callejero en PDF o la búsqueda.");
+    estado("El visor no funciona en este navegador. Usa la búsqueda, el callejero PDF y las fichas.");
+    $("d-abrir").hidden = true;
     return;
   }
-
-  function b64(s) {
-    var bin = atob(s), u = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-    return u.buffer;
-  }
+  function b64(s) { var bin = atob(s), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; }
   // Protocolo propio "kit://": sirve fuentes e iconos desde la memoria (sin fetch, sin red).
   maplibregl.addProtocol("kit", function (params) {
     var ruta = decodeURIComponent(params.url.replace("kit://", ""));
@@ -96,7 +336,7 @@
       if (!datos) datos = window.KIT_MAPA.fuentes["Noto Sans Regular/" + m[2]];
       return Promise.resolve({ data: datos ? b64(datos) : new ArrayBuffer(0) });
     }
-    var s = ruta.match(/^sprite\/(light(?:@2x)?)\.(json|png)$/);
+    var s = ruta.match(/^sprite\/((?:light|dark)(?:@2x)?)\.(json|png)$/);
     if (s) {
       var sp = window.KIT_MAPA.sprite[s[1]];
       return Promise.resolve({ data: s[2] === "json" ? sp.json : b64(sp.png) });
@@ -105,113 +345,182 @@
   });
   var protocolo = new pmtiles.Protocol();
   maplibregl.addProtocol("pmtiles", protocolo.tile);
+  var clave = null;
 
-  function crearMapa(clave) {
-    var estilo = {
-      version: 8,
-      glyphs: "kit://fuentes/{fontstack}/{range}.pbf",
-      sprite: "kit://sprite/light",
-      sources: {
-        protomaps: {
-          type: "vector",
-          url: "pmtiles://" + clave,
-          attribution: "© colaboradores de OpenStreetMap (ODbL) · Protomaps"
-        }
-      },
-      layers: window.KIT_MAPA.capas
-    };
-    if (mapa) { mapa.setStyle(estilo); return; }
-    mapa = new maplibregl.Map({
-      container: "mapa", style: estilo, center: [-0.181, 38.968], zoom: 12,
-      maxBounds: [[-0.6, 38.7], [0.15, 39.3]], attributionControl: { compact: false }
-    });
-    window.kitMapa = mapa; // para pruebas automáticas
-    mapa.addControl(new maplibregl.NavigationControl(), "top-right");
-    mapa.addControl(new maplibregl.ScaleControl({ unit: "metric" }));
-    mapa.on("load", function () {
-      mapaListo = true;
-      anadirCapasUtiles();
-      estado("Mapa cargado. Usa + y − para acercar. Arrastra para mover. Con teclado: flechas y teclas + y −.");
-      if (pendiente) { verEnMapa(pendiente); pendiente = null; }
-    });
-    mapa.on("error", function (e) { console.warn("Mapa:", e && e.error ? e.error.message : e); });
-  }
-
-  function geojson(items) {
+  function estilo() {
+    var f = noche ? "dark" : "light";
     return {
-      type: "FeatureCollection",
-      features: items.map(function (it) {
-        return { type: "Feature", geometry: { type: "Point", coordinates: [it[5], it[4]] },
-          properties: { nombre: it[0], cat: it[1], tipo: it[2], municipio: it[3], dir: it[7] } };
-      })
+      version: 8, glyphs: "kit://fuentes/{fontstack}/{range}.pbf", sprite: "kit://sprite/" + f,
+      sources: { protomaps: { type: "vector", url: "pmtiles://" + clave, attribution: "© colaboradores de OpenStreetMap (ODbL) · Protomaps" } },
+      layers: window.KIT_MAPA.capas[f]
     };
   }
-  function anadirCapasUtiles() {
-    var utiles = INDICE ? INDICE.items.filter(function (it) { return it[1] !== "calle"; }) : [];
-    mapa.addSource("utiles", { type: "geojson", data: geojson(utiles) });
-    mapa.addLayer({ id: "utiles", type: "circle", source: "utiles", paint: {
-      "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 3, 15, 8],
-      "circle-color": ["match", ["get", "cat"], "farmacia", COLOR.farmacia, "sanitario", COLOR.sanitario,
-        "agua", COLOR.agua, COLOR.alimentacion],
-      "circle-stroke-color": "#fff", "circle-stroke-width": 1.5 } });
-    mapa.addSource("resultados", { type: "geojson", data: geojson([]) });
+  function capasPropias() {
+    mapa.addSource("puntos", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+    mapa.addLayer({ id: "puntos", type: "circle", source: "puntos", minzoom: 12, paint: {
+      "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 4, 17, 9],
+      "circle-color": ["match", ["get", "cat"]].concat(Object.keys(COLOR).reduce(function (a, k) { return a.concat([k, COLOR[k]]); }, []), ["#fff"]),
+      "circle-stroke-color": "#000", "circle-stroke-width": 1.5 } });
+    mapa.addLayer({ id: "puntos-txt", type: "symbol", source: "puntos", minzoom: 16, layout: {
+      "text-field": ["get", "nombre"], "text-font": ["Noto Sans Medium"], "text-size": 12, "text-offset": [0, 1.2], "text-anchor": "top" },
+      paint: { "text-color": noche ? "#fff" : "#000", "text-halo-color": noche ? "#000" : "#fff", "text-halo-width": 1.5 } });
+    mapa.addSource("resultados", { type: "geojson", data: geoResultados(ultimos) });
     mapa.addLayer({ id: "resultados", type: "circle", source: "resultados", paint: {
-      "circle-radius": 9, "circle-color": "#000", "circle-stroke-color": "#ffbf00", "circle-stroke-width": 3 } });
-    ["utiles", "resultados"].forEach(function (capa) {
-      mapa.on("click", capa, function (e) {
-        var p = e.features[0].properties;
-        new maplibregl.Popup().setLngLat(e.lngLat).setText(p.nombre + " — " + (CATS[p.cat] || p.cat) + " — " + p.municipio +
-          (p.dir ? " — " + p.dir : "")).addTo(mapa);
-      });
-    });
-    $("ver-utiles").addEventListener("change", function () {
-      mapa.setLayoutProperty("utiles", "visibility", this.checked ? "visible" : "none");
-    });
+      "circle-radius": 9, "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": "#ffd400", "circle-stroke-width": 3 } });
+    mapa.addSource("objetos", { type: "geojson", data: geoObjetos() });
+    mapa.addLayer({ id: "rutas", type: "line", source: "objetos", filter: ["==", ["geometry-type"], "LineString"], paint: {
+      "line-color": ["match", ["get", "tipo"], "actual", "#ff5a4f", "#ffb627"], "line-width": 4,
+      "line-dasharray": ["match", ["get", "tipo"], "actual", ["literal", [2, 1]], ["literal", [1, 0]]] } });
+    mapa.addLayer({ id: "marcas", type: "circle", source: "objetos", filter: ["==", ["geometry-type"], "Point"], paint: {
+      "circle-radius": ["match", ["get", "tipo"], "vertice", 5, 8], "circle-color": ["match", ["get", "tipo"], "vertice", "#ff5a4f", "#ffb627"],
+      "circle-stroke-color": "#000", "circle-stroke-width": 2 } });
+    mapa.addLayer({ id: "marcas-txt", type: "symbol", source: "objetos", filter: ["all", ["==", ["geometry-type"], "Point"], ["!=", ["get", "tipo"], "vertice"]],
+      layout: { "text-field": ["get", "nombre"], "text-font": ["Noto Sans Medium"], "text-size": 13, "text-offset": [0, 1.1], "text-anchor": "top" },
+      paint: { "text-color": "#ffb627", "text-halo-color": "#000", "text-halo-width": 2 } });
+    actualizarPuntos();
+  }
+  function geoResultados(items) {
+    return { type: "FeatureCollection", features: items.map(function (it) {
+      return { type: "Feature", properties: { nombre: it.nombre }, geometry: { type: "Point", coordinates: [it.lon, it.lat] } };
+    }) };
   }
   var ultimos = [];
-  function mostrarResultados(items) {
+  function pintarResultados(items) {
     ultimos = items;
-    if (mapaListo && mapa.getSource("resultados")) mapa.getSource("resultados").setData(geojson(items));
-  }
-  var pendiente = null;
-  function verEnMapa(it) {
-    if (!mapaListo) {
-      pendiente = it;
-      estado("Primero abre el archivo del mapa (más abajo). Después se mostrará: " + it[0] + ".");
-      $("visor").scrollIntoView();
-      return;
-    }
-    mapa.getSource("resultados").setData(geojson(ultimos.indexOf(it) >= 0 ? ultimos : [it]));
-    mapa.flyTo({ center: [it[5], it[4]], zoom: it[1] === "calle" ? 16 : 17 });
-    new maplibregl.Popup().setLngLat([it[5], it[4]]).setText(it[0] + " — " + it[3]).addTo(mapa);
-    $("mapa").scrollIntoView();
+    if (listo && mapa.getSource("resultados")) mapa.getSource("resultados").setData(geoResultados(items));
   }
 
-  function abrirPMTiles(fuente, descripcion) {
+  /* Capas de puntos útiles */
+  var activas = leer("capas", Object.keys(COLOR));
+  Object.keys(CATS).forEach(function (c) {
+    var lab = el("label"), chk = el("input"), p = el("span");
+    lab.className = "capa";
+    chk.type = "checkbox";
+    chk.checked = activas.indexOf(c) >= 0;
+    chk.addEventListener("change", function () {
+      activas = Object.keys(CATS).filter(function (k) { return document.querySelector('[data-cat="' + k + '"]').checked; });
+      guardar("capas", activas);
+      actualizarPuntos();
+    });
+    chk.setAttribute("data-cat", c);
+    p.className = "punto";
+    p.style.background = COLOR[c];
+    lab.appendChild(chk); lab.appendChild(p); lab.appendChild(document.createTextNode(CATS[c]));
+    $("capas").appendChild(lab);
+  });
+  function actualizarPuntos() {
+    if (!listo || !mapa.getSource("puntos")) return;
+    var feats = [];
+    Object.keys(celdas).forEach(function (id) {
+      celdas[id].puntos.forEach(function (k) {
+        if (activas.indexOf(k[1]) < 0) return;
+        feats.push({ type: "Feature", properties: { nombre: k[0], cat: k[1], dir: k[4], cerca: lugarTxt(k[5]) },
+          geometry: { type: "Point", coordinates: [k[3], k[2]] } });
+      });
+    });
+    mapa.getSource("puntos").setData({ type: "FeatureCollection", features: feats });
+  }
+
+  /* Coordenadas de la cruz */
+  function coords() {
+    var c = centro();
+    $("c-dec").textContent = c[1].toFixed(5) + ", " + c[0].toFixed(5);
+    $("c-gms").textContent = G.gms(c[1], "N", "S") + " · " + G.gms(c[0], "E", "O");
+    $("c-utm").textContent = G.textoUtm(c[0], c[1]);
+    $("c-zoom").textContent = mapa ? mapa.getZoom().toFixed(1) : "—";
+  }
+
+  function crearMapa() {
+    if (mapa) { mapa.setStyle(estilo(), { diff: false }); return; }
+    var inicio = leer("vista", { c: [-3.7038, 40.4168], z: 6 });
+    mapa = new maplibregl.Map({
+      container: "mapa", style: estilo(), center: inicio.c, zoom: inicio.z, hash: true,
+      minZoom: 4, maxZoom: 19, maxBounds: [[-22, 25], [8, 46]], attributionControl: { compact: false },
+      canvasContextAttributes: { preserveDrawingBuffer: true }
+    });
+    window.kitMapa = mapa; // para pruebas automáticas
+    mapa.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
+    mapa.addControl(new maplibregl.ScaleControl({ unit: "metric", maxWidth: 150 }), "bottom-left");
+    mapa.addControl(new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: false }), "top-right");
+    mapa.on("style.load", function () {
+      capasPropias();
+      if (!listo) {
+        listo = true;
+        estado("Mapa listo. Acerca con + y −, la rueda o los dedos. Flechas para mover.");
+        if (pendiente) { ver(pendiente); pendiente = null; }
+      }
+    });
+    mapa.on("moveend", function () {
+      var c = mapa.getCenter();
+      guardar("vista", { c: [c.lng, c.lat], z: mapa.getZoom() });
+      guardar("centro", [c.lng, c.lat]);
+      if (mapa.getZoom() >= 11) {
+        var b = mapa.getBounds(), p = [];
+        for (var x = Math.floor(b.getWest()); x <= Math.floor(b.getEast()); x++)
+          for (var y = Math.floor(b.getSouth()); y <= Math.floor(b.getNorth()); y++) p.push(cargarCelda("c" + x + "_" + y));
+        Promise.all(p).then(actualizarPuntos);
+      }
+    });
+    mapa.on("move", coords);
+    mapa.on("click", function (e) {
+      if (modo === "marca") { nuevaMarca([e.lngLat.lng, e.lngLat.lat]); return; }
+      if (modo === "ruta") { puntoRuta([e.lngLat.lng, e.lngLat.lat]); return; }
+      var f = mapa.queryRenderedFeatures(e.point, { layers: ["puntos", "marcas"] })[0];
+      if (!f) return;
+      var p = f.properties;
+      new maplibregl.Popup().setLngLat(e.lngLat).setText(p.cat ? p.nombre + " — " + CATS[p.cat] + (p.dir ? " — " + p.dir : "") +
+        (p.cerca ? " — cerca de " + p.cerca : "") + ". Dato de OpenStreetMap: puede estar cerrado o no ser correcto." : p.nombre).addTo(mapa);
+    });
+    mapa.on("error", function (e) { console.warn("Mapa:", e && e.error ? e.error.message : e); });
+    coords();
+  }
+  $("b-noche").setAttribute("aria-pressed", noche);
+  $("b-noche").addEventListener("click", function () {
+    noche = !noche;
+    guardar("noche", noche);
+    this.setAttribute("aria-pressed", noche);
+    if (mapa && clave) mapa.setStyle(estilo(), { diff: false });
+  });
+
+  /* Imprimir vista */
+  $("b-imprimir").addEventListener("click", function () {
+    if (!listo) { alert("Primero abre el mapa."); return; }
+    var c = centro(), d = $("impresion");
+    d.innerHTML = "";
+    d.appendChild(el("h1", "USB 72H · Mapa · " + new Date().toLocaleDateString("es-ES")));
+    var img = el("img");
+    img.alt = "Vista del mapa";
+    img.src = mapa.getCanvas().toDataURL("image/png");
+    d.appendChild(img);
+    var t = el("table"), filas = [["Centro (cruz)", c[1].toFixed(5) + ", " + c[0].toFixed(5) + " · " + G.textoUtm(c[0], c[1])],
+      ["Escala", "Mira la barra de escala del mapa. Norte arriba si la brújula marca norte."],
+      ["Datos", "© colaboradores de OpenStreetMap (ODbL) · Protomaps"]];
+    filas.forEach(function (f) { var tr = el("tr"); tr.appendChild(el("th", f[0])); tr.appendChild(el("td", f[1])); t.appendChild(tr); });
+    d.appendChild(t);
+    img.onload = function () { window.print(); };
+  });
+
+  /* Abrir el archivo del mapa */
+  function abrir(fuente, desc) {
     var p = new pmtiles.PMTiles(fuente);
     return p.getHeader().then(function () {
       protocolo.add(p);
-      crearMapa(p.source.getKey());
-      estado("Cargando " + descripcion + "…");
+      clave = p.source.getKey();
+      crearMapa();
+      estado("Cargando " + desc + "…");
+      $("d-abrir").open = false;
     });
   }
-
-  // 1) Intento automático: solo funciona en algunos navegadores con file:// (no usa internet).
-  var paquete = (window.KIT_PAQUETES || []).filter(function (p) { return p.estado === "incluido"; })[0];
-  var urlLocal = new URL(paquete.archivo, location.href).href;
-  var intento = location.protocol === "file:" || location.protocol === "http:" || location.protocol === "https:"
-    ? abrirPMTiles(new pmtiles.FetchSource(urlLocal), "el mapa del USB")
-    : Promise.reject(new Error("protocolo"));
-  intento.catch(function () {
-    // 2) Plan B: el usuario elige el archivo. Lo lee el navegador desde el disco.
-    estado("Elige el archivo del mapa para verlo (pasos abajo). La búsqueda y los PDF funcionan sin el visor.");
-    $("elegir").hidden = false;
-  });
+  var urlLocal = new URL("../mapas/espana/espana.pmtiles", location.href).href;
+  // 1) Intento automático: funciona si la página se sirve por http (no con doble clic en Edge o Chrome).
+  (location.protocol === "file:" ? Promise.reject(new Error("file")) : abrir(new pmtiles.FetchSource(urlLocal), "el mapa"))
+    .catch(function () { estado("Paso 1: elige el archivo del mapa. La búsqueda funciona sin el mapa."); });
   $("archivo").addEventListener("change", function () {
     var f = this.files && this.files[0];
     if (!f) return;
-    abrirPMTiles(new pmtiles.FileSource(f), f.name).catch(function (e) {
-      estado("No se ha podido leer ese archivo. Elige gandia-safor.pmtiles. Detalle: " + e.message);
+    abrir(new pmtiles.FileSource(f), f.name).catch(function (e) {
+      estado("No se ha podido leer ese archivo. Elige espana.pmtiles. Detalle: " + e.message);
     });
   });
+  coords();
 })();

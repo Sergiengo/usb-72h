@@ -3,64 +3,116 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mapas - USB 72H</title>
+<title>Mapa táctico - USB 72H</title>
 <link rel="stylesheet" href="estilo.css">
 <link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="mapas.css">
 </head>
-<body>
-<a class="saltar" href="#contenido">Saltar al contenido</a>
-<nav class="migas"><a href="../EMPIEZA_AQUI.html">Inicio</a> › Mapas</nav>
-<main id="contenido">
-<h1>Mapas sin internet</h1>
-<p class="aviso"><strong>Aviso.</strong> Las tiendas, farmacias y centros sanitarios del mapa no son puntos oficiales de ayuda. Pueden estar cerrados. El mapa no muestra refugios, puntos de reunión ni centros de evacuación porque no hemos encontrado una lista publicada por la autoridad civil. Sigue las instrucciones de las autoridades.</p>
-
-<h2>Si el visor no funciona</h2>
-<ul>
-<li><a href="../mapas/gandia-safor/callejero.html">Callejero de Gandia y puntos útiles de la Safor</a> (página para imprimir) · <a href="../mapas/gandia-safor/callejero.pdf">PDF</a></li>
-<li><a href="../imprimir/ficha-2-mapa-local.pdf">Ficha 2: mapa local (PDF A4)</a></li>
-<li>La búsqueda de abajo funciona sin el visor.</li>
-</ul>
-
-<h2 id="buscar">Buscar</h2>
-<form class="buscador" id="form-buscar" onsubmit="return false">
-  <div><label for="q">Nombre (calle, farmacia…)</label><input id="q" type="search" autocomplete="off" placeholder="Ej.: Mayor"></div>
-  <div><label for="mun">Municipio</label><select id="mun"><option value="">Todos</option></select></div>
-  <div><label for="cat">Categoría</label><select id="cat"><option value="">Todas</option></select></div>
-  <div><button id="btn-buscar" type="submit">Buscar</button></div>
-</form>
-<p id="estado-busqueda" aria-live="polite"></p>
-<ol id="resultados"></ol>
-
-<h2 id="visor">Visor de mapa</h2>
-<div id="estado-mapa" class="estado" aria-live="polite">Preparando el visor…</div>
-<div id="elegir" hidden>
-  <p>Tu navegador no deja abrir el archivo del mapa de forma automática. Esto es normal al abrir páginas desde un USB.</p>
-  <ol>
-    <li>Pulsa el botón «Elegir archivo» de abajo.</li>
-    <li>Ve a la carpeta del USB: <strong>USB_72H › mapas › gandia-safor</strong>.</li>
-    <li>Elige el archivo <strong>gandia-safor.pmtiles</strong>.</li>
-  </ol>
-  <label for="archivo"><strong>Archivo de mapa (.pmtiles):</strong></label>
-  <input id="archivo" type="file" accept=".pmtiles">
+<body class="pagina-mapa">
+<a class="saltar" href="#q">Saltar a la búsqueda</a>
+<div class="barra">
+  <span><a href="../EMPIEZA_AQUI.html">◀ Panel</a> · <b>MAPA TÁCTICO</b> // España</span>
+  <span id="estado-mapa" role="status">Cargando…</span>
 </div>
-<p class="no-imprimir"><label><input type="checkbox" id="ver-utiles" checked> Mostrar farmacias, centros sanitarios, fuentes y tiendas de alimentación</label></p>
-<div id="mapa" role="region" aria-label="Mapa interactivo"></div>
-<p class="leyenda"><span class="ley" style="background:#080">+</span> Farmacia · <span class="ley" style="background:#c00">H</span> Centro sanitario · <span class="ley" style="background:#06c">A</span> Fuente potable (según OSM) · <span class="ley" style="background:#a60">T</span> Alimentación · <span class="ley" style="background:#000">●</span> Resultado de búsqueda</p>
+<div class="tactico">
+<aside class="lateral" aria-label="Herramientas del mapa">
 
-<h2 id="paquetes">Paquetes de mapa</h2>
-<table id="tabla-paquetes"><thead><tr><th>Paquete</th><th>Estado</th><th>Tamaño</th><th>Fuente, licencia y fecha</th></tr></thead><tbody></tbody></table>
-<p>Límite del USB para mapas y contenido: 12 GB decimales. Los paquetes pendientes no se han descargado.</p>
+  <details open id="d-abrir">
+    <summary>1 · Abrir el mapa</summary>
+    <div id="elegir">
+      <p>El navegador pide que elijas el archivo del mapa. Hazlo una vez cada vez que abres esta página.</p>
+      <ol>
+        <li>Pulsa el botón de abajo.</li>
+        <li>Ve a la carpeta del USB: <code>USB_72H › mapas › espana</code>.</li>
+        <li>Elige <strong>espana.pmtiles</strong> y pulsa «Abrir».</li>
+      </ol>
+      <label class="campo">Archivo del mapa <input type="file" id="archivo" accept=".pmtiles"></label>
+    </div>
+    <p><button type="button" id="b-noche" aria-pressed="false">Modo noche</button></p>
+  </details>
 
-<div class="meta">
-<p><strong>Datos del mapa:</strong> © colaboradores de OpenStreetMap, licencia ODbL 1.0. Teselas Protomaps Basemap (estilo BSD-3-Clause). Visor: MapLibre GL JS (BSD-3-Clause) y PMTiles (BSD-3-Clause). Fuentes Noto Sans (SIL OFL 1.1). Detalle en <a href="fuentes.html">Fuentes</a>.</p>
+  <details open id="d-buscar">
+    <summary>2 · Buscar</summary>
+    <form id="form-buscar" onsubmit="return false">
+      <label class="campo" for="q">Lugar, calle o sitio</label>
+      <input id="q" type="search" autocomplete="off" placeholder="Ejemplo: Gandia · Calle Mayor, Gandia">
+      <p class="etiqueta">Para una calle de otro pueblo escribe «calle, pueblo».</p>
+      <button type="submit" id="btn-buscar">Buscar</button>
+    </form>
+    <form id="form-cerca" onsubmit="return false">
+      <label class="campo" for="cat">Lo más cercano al centro del mapa (cruz)</label>
+      <select id="cat"></select>
+      <button type="submit" id="btn-cerca">Buscar cerca</button>
+    </form>
+    <p id="estado-busqueda" class="etiqueta" role="status"></p>
+    <ol id="resultados" class="resultados"></ol>
+  </details>
+
+  <details open id="d-herr">
+    <summary>3 · Marcas y rutas</summary>
+    <div class="fila">
+      <button type="button" id="b-marca" aria-pressed="false">+ Marca</button>
+      <button type="button" id="b-ruta" aria-pressed="false">+ Ruta</button>
+    </div>
+    <p id="ayuda-modo" class="etiqueta">Pulsa «+ Marca» y después toca el mapa. Con teclado: mueve el mapa con las flechas y pulsa «Marca en la cruz».</p>
+    <div class="fila">
+      <button type="button" id="b-marca-centro">Marca en la cruz</button>
+      <button type="button" id="b-punto-centro" hidden>Punto en la cruz</button>
+    </div>
+    <div id="ruta-actual" hidden>
+      <p class="dato" id="ruta-total">0 m</p>
+      <ol id="ruta-tramos" class="tramos"></ol>
+      <div class="fila">
+        <button type="button" id="b-deshacer">Quitar último punto</button>
+        <button type="button" id="b-terminar">Guardar ruta</button>
+        <button type="button" id="b-cancelar">Cancelar</button>
+      </div>
+    </div>
+    <h3>Guardado</h3>
+    <ul id="lista-objetos" class="objetos"></ul>
+    <div class="fila">
+      <button type="button" id="b-gpx">Exportar GPX</button>
+      <button type="button" id="b-geojson">Exportar GeoJSON</button>
+    </div>
+    <label class="campo">Importar GPX o GeoJSON <input type="file" id="importar" accept=".gpx,.geojson,.json"></label>
+    <p class="etiqueta">Las marcas y rutas se guardan solo en este navegador. Exporta un archivo para llevarlas a otro equipo o a un GPS.</p>
+  </details>
+
+  <details open id="d-capas">
+    <summary>4 · Puntos útiles</summary>
+    <p class="etiqueta">Se ven al acercar el mapa (zoom 12 o más). Datos de OpenStreetMap: pueden estar incompletos o cerrados.</p>
+    <div id="capas"></div>
+  </details>
+
+  <details open id="d-coord">
+    <summary>5 · Coordenadas de la cruz</summary>
+    <p class="coord"><span class="etiqueta">Lat, lon</span><br><span id="c-dec">—</span></p>
+    <p class="coord"><span class="etiqueta">Grados</span><br><span id="c-gms">—</span></p>
+    <p class="coord"><span class="etiqueta">UTM (WGS84)</span><br><span id="c-utm">—</span></p>
+    <p class="coord"><span class="etiqueta">Zoom</span> <span id="c-zoom">—</span></p>
+    <p><button type="button" id="b-imprimir">Imprimir vista</button></p>
+  </details>
+
+  <details id="d-info">
+    <summary>Información del mapa</summary>
+    <p>Mapa de España con calles (zoom hasta 15; se puede acercar más). Archivo <code>espana.pmtiles</code>, 2,42 GB.</p>
+    <p>Fuente: Protomaps Basemap v4 (build 20261211) a partir de OpenStreetMap y Natural Earth. Datos © colaboradores de OpenStreetMap, licencia ODbL 1.0.</p>
+    <p>Índice de búsqueda: OpenStreetMap, descargado el 11/12/2026.</p>
+    <p>Si el visor no funciona: <a href="../mapas/gandia-safor/callejero.pdf">callejero de Gandia en PDF</a> (ejemplo) y las <a href="../EMPIEZA_AQUI.html#fichas">fichas en papel</a>.</p>
+    <p>Este mapa no marca refugios ni puntos de reunión oficiales. Sigue las instrucciones de las autoridades.</p>
+  </details>
+</aside>
+<div class="zona-mapa">
+  <div id="mapa" role="application" aria-label="Mapa. Usa las flechas para mover y las teclas + y − para acercar."></div>
+  <div class="cruz" aria-hidden="true"></div>
 </div>
-</main>
-
+</div>
+<div id="impresion" aria-hidden="true"></div>
 <script src="lib/maplibre-gl.js"></script>
 <script src="lib/pmtiles.js"></script>
 <script src="lib/recursos-mapa.js"></script>
-<script src="../mapas/gandia-safor/indice.js"></script>
-<script src="../mapas/paquetes.js"></script>
+<script src="geo.js"></script>
+<script src="datos/lugares.js"></script>
 <script src="mapas.js"></script>
 </body>
 </html>

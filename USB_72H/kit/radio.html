@@ -8,11 +8,12 @@
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<nav class="migas"><a href="../EMPIEZA_AQUI.html">Inicio</a> › Radio</nav>
+<nav class="migas"><a href="../EMPIEZA_AQUI.html">◀ Panel</a> › Radio</nav>
 <main id="contenido">
 <h1>Radio y walkies</h1>
 <ul class="indice-fichas">
-<li><a href="#escucha">Escuchar la radio (FM)</a></li>
+<li><a href="#escucha">Escuchar la radio (por provincia)</a></li>
+<li><a href="#es-alert">Alertas en el móvil (ES-Alert)</a></li>
 <li><a href="#pmr446">Walkies PMR446 para la familia</a></li>
 <li><a href="#radioaficion">Radioafición</a></li>
 <li><a href="#emergencias">112 y emergencias</a></li>
@@ -21,24 +22,41 @@
 
 <!-- ================= ESCUCHA ================= -->
 <section class="ficha" id="escucha">
-<h2>Escuchar la radio (FM) · solo recepción</h2>
+<h2>Escuchar la radio · por comunidad y provincia</h2>
 <p>Estas emisoras son <strong>solo para escuchar</strong>. Con una radio normal no puedes transmitir.</p>
-<table>
-<thead><tr><th>Emisora</th><th>Frecuencia</th><th>Zona</th><th>Estado de la verificación</th></tr></thead>
-<tbody>
-<tr><td>À Punt Ràdio (radio pública valenciana)</td><td><strong>103.5 MHz</strong></td><td>la Safor</td><td>Confirmada por el emisor: apuntmedia.es/sintonitza, consulta 11/12/2026. La página no nombra Gandia; indica «la Safor».</td></tr>
-<tr><td>RNE (Radio Nacional de España)</td><td class="vacio"></td><td>Gandia</td><td>Pendiente. No hemos podido leer la página de frecuencias de RTVE. Comprueba en rtve.es y escribe la frecuencia.</td></tr>
-<tr><td>Cadena SER · Radio Gandia</td><td class="vacio"></td><td>Gandia</td><td>Pendiente. No hemos podido leer la página del emisor. Comprueba en cadenaser.com.</td></tr>
-<tr><td>Otra emisora local</td><td class="vacio"></td><td></td><td>Escribe aquí una emisora que funciona en tu casa.</td></tr>
-</tbody>
-</table>
+<div class="dos-col no-imprimir">
+<label class="campo">Comunidad autónoma <select id="r-ca"></select></label>
+<label class="campo">Provincia <select id="r-prov"></select></label>
+</div>
+<div id="r-salida"><p>Elige tu comunidad y tu provincia.</p></div>
 <h3 class="hacer">Qué hacer</h3>
 <ol>
-<li>Prueba las frecuencias en tu casa antes de una emergencia.</li>
-<li>Escribe en la tabla las emisoras que se oyen bien.</li>
+<li>Prueba las frecuencias en tu casa antes de una emergencia. Cada repetidor cubre una zona: prueba primero el de tu comarca y después los de más potencia.</li>
+<li>Escribe en la ficha 3 las emisoras que se oyen bien.</li>
+<li>De noche, la onda media (AM) suele llegar desde más lejos (criterio general de radio, sin fuente oficial en este kit). Prueba también la onda media de RNE.</li>
 <li>En una emergencia, escucha a horas fijas (por ejemplo, a las horas en punto). Así ahorras pilas.</li>
 </ol>
-<div class="meta"><p><strong>Fuente:</strong> À Punt Mèdia, página «Sintonitza» (apuntmedia.es/sintonitza), consulta 11/12/2026. No incluimos frecuencias de agregadores de radio porque no las confirma el emisor.</p><p><strong>País:</strong> España (la Safor). <strong>Revisión:</strong> 11/12/2026.</p></div>
+<p class="aviso">Las listas del Ministerio no dicen qué programa emite cada frecuencia de RNE (Radio Nacional, Radio Clásica, Radio 3, Radio 5…). Todas son de la radio pública estatal. Una frecuencia de la lista puede no oírse en tu casa.</p>
+<div class="meta">
+<p><strong>Fuente:</strong> Ministerio para la Transformación Digital y de la Función Pública, listados oficiales «Emisoras FM de Radio Nacional de España», «Estaciones de OM correspondientes al servicio público estatal» y «Emisoras FM autonómicas» de cada comunidad (archivos XLSX y PDF), consulta 11/12/2026. La fecha de cada listado aparece en la tabla.</p>
+<p class="url">https://digital.gob.es/telecomunicaciones-infraestructuras-digitales/areas-interes/espectro-radioelectrico/servicio-radiodifusion-sonora-tv/estaciones-radiodifusion-fm/</p>
+<p><strong>Comunitat Valenciana:</strong> el listado del Ministerio (2015) tiene 3 repetidores. À Punt publica más frecuencias por comarca en apuntmedia.es/sintonitza (consulta 11/12/2026): por ejemplo, la Safor 103.5, València 102.2, Alacant 96.5, Castelló 103.7.</p>
+<p><strong>País:</strong> España. <strong>Revisión:</strong> 11/12/2026.</p>
+</div>
+</section>
+
+<!-- ================= ES-ALERT ================= -->
+<section class="ficha" id="es-alert">
+<h2>Alertas en el móvil (ES-Alert)</h2>
+<ul>
+<li>ES-Alert envía avisos de Protección Civil a <strong>todos los móviles encendidos</strong> de la zona afectada.</li>
+<li><strong>No necesita aplicación ni registro.</strong> Usa la conexión con la antena de telefonía (4G y 5G).</li>
+<li>Un móvil <strong>apagado</strong> o <strong>sin cobertura</strong> no recibe la alerta.</li>
+<li>El aviso suena aunque el móvil esté en silencio o en «no molestar».</li>
+<li>Android 8 o anterior no recibe las alertas. Se ven bien en iOS 15.6 o posterior y Android 11 o posterior.</li>
+<li>ES-Alert no sustituye a las sirenas.</li>
+</ul>
+<div class="meta"><p><strong>Fuente:</strong> Protección Civil (Ministerio del Interior), página «Public Warning System / ES-Alert», proteccioncivil.es/coordinacion/redes/ran/public-warning-system, consulta 11/12/2026.</p><p><strong>País:</strong> España. <strong>Revisión:</strong> 11/12/2026.</p></div>
 </section>
 
 <!-- ================= PMR446 ================= -->
@@ -158,15 +176,17 @@
 <h2>Mensaje de ejemplo</h2>
 <p>Di el mensaje despacio. Repite la ubicación.</p>
 <ol>
-<li><strong>Dónde:</strong> «Estoy en [calle y número / pueblo / punto del mapa, por ejemplo cuadro C4 del mapa de Gandia]».</li>
+<li><strong>Dónde:</strong> «Estoy en [calle y número / pueblo / coordenadas UTM de la cruz del mapa táctico]».</li>
 <li><strong>Qué pasa:</strong> «Hay [agua dentro de casa / una persona herida / fuego]».</li>
 <li><strong>Cuántas personas:</strong> «Somos [número] personas. [Número] necesitan ayuda».</li>
 <li><strong>Estado:</strong> «[Una persona no puede caminar / un bebé / una persona dependiente]».</li>
 </ol>
-<p class="caja">Ejemplo: «Estoy en la calle Mayor 10, segundo piso, en Gandia. El agua entra en el primer piso. Somos tres personas. Una persona mayor no puede caminar.»</p>
+<p class="caja">Ejemplo: «Estoy en la calle Mayor 10, segundo piso, en [pueblo]. El agua entra en el primer piso. Somos tres personas. Una persona mayor no puede caminar.»</p>
 </section>
 
-<p><a href="../imprimir/ficha-3-plan-familiar-radio.html">Ficha 3 para imprimir: plan familiar, radio y contactos</a> · <a href="../EMPIEZA_AQUI.html">Inicio</a></p>
+<p><a href="../imprimir/ficha-3-plan-familiar-radio.html">Ficha 3 para imprimir: plan familiar, radio y contactos</a> · <a href="../EMPIEZA_AQUI.html">Panel</a></p>
 </main>
+<script src="datos/radio.js"></script>
+<script src="radio.js"></script>
 </body>
 </html>

@@ -22,8 +22,9 @@ fs.copyFileSync(path.join(npmDir, "LICENSE_basemaps"), path.join(lic, "protomaps
 fs.copyFileSync(path.join(fontsDir, "OFL.txt"), path.join(lic, "noto-sans_OFL-1.1.txt"));
 fs.copyFileSync(path.join(spritesDir, "LICENSE_tangrams_icons.md"), path.join(lic, "iconos-tangrams_MIT.md"));
 
-// Estilo: capas de Protomaps "light" con nombres en español.
-const capas = basemaps.layers("protomaps", basemaps.namedFlavor("light"), { lang: "es" });
+// Estilo: capas de Protomaps "light" (día) y "dark" (noche) con nombres en español.
+const capas = {};
+for (const f of ["light", "dark"]) capas[f] = basemaps.layers("protomaps", basemaps.namedFlavor(f), { lang: "es" });
 
 // Fuentes incrustadas en base64.
 const fuentes = {};
@@ -36,7 +37,7 @@ for (const f of fs.readdirSync(fontsDir)) {
 
 // Iconos (sprite) incrustados.
 const sprite = {};
-for (const s of ["light", "light@2x"]) {
+for (const s of ["light", "light@2x", "dark", "dark@2x"]) {
   sprite[s] = {
     json: JSON.parse(fs.readFileSync(path.join(spritesDir, `v4_${s}.json`), "utf8")),
     png: fs.readFileSync(path.join(spritesDir, `v4_${s}.png`)).toString("base64"),
@@ -53,4 +54,4 @@ window.KIT_MAPA = {
 };
 `;
 fs.writeFileSync(path.join(lib, "recursos-mapa.js"), salida);
-console.log("capas", capas.length, "fuentes", Object.keys(fuentes).length, "bytes", salida.length);
+console.log("capas", capas.light.length, capas.dark.length, "fuentes", Object.keys(fuentes).length, "bytes", salida.length);

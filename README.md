@@ -1,17 +1,19 @@
 # USB 72H · Kit de emergencia sin internet
 
-Kit de emergencia para un USB: guías en español con lenguaje simple, fichas A4 para imprimir, plan de radio y walkies, y mapas sin conexión de Gandia y la Safor (Comunitat Valenciana, España). Se abre con doble clic en `USB_72H/EMPIEZA_AQUI.html`, sin internet, cuenta, instalación ni servidor.
+Kit de emergencia para un USB, para toda España: panel principal, guías en español con lenguaje simple, fichas A4 para imprimir, emisoras públicas por comunidad y provincia, walkies, y un mapa táctico de España con calles, búsqueda, marcas y rutas. Todo sin conexión. Se abre con doble clic en `USB_72H/EMPIEZA_AQUI.html`, sin internet, cuenta, instalación ni servidor.
 
-- **El kit para copiar al USB:** carpeta [`USB_72H/`](USB_72H/) (21 MB). Léase [`USB_72H/README.md`](USB_72H/README.md).
+- **El kit para copiar al USB:** carpeta [`USB_72H/`](USB_72H/) (2,48 GB con el mapa). Léase [`USB_72H/README.md`](USB_72H/README.md).
 - **Fuentes y licencias:** [`USB_72H/FUENTES_Y_LICENCIAS.md`](USB_72H/FUENTES_Y_LICENCIAS.md).
 - **Pruebas:** [`USB_72H/PRUEBAS.md`](USB_72H/PRUEBAS.md) y carpeta [`pruebas/`](pruebas/).
 - **Herramientas de compilación** (no van al USB): [`herramientas/`](herramientas/).
 
-> Este kit no sustituye las instrucciones de las autoridades. Estado: primera versión (v0.1, 11/12/2026). Probado solo en Windows 10 con Edge y Chrome.
+> Este kit no sustituye las instrucciones de las autoridades. Estado: v0.2 (11/12/2026). Probado solo en Windows 10 con Edge y Chrome.
 
 ## Copiar al USB
 
-Copia la carpeta `USB_72H` completa a la raíz del USB. No hace falta formatear el USB. Para mapas grandes (más de 4 GB por archivo) el USB necesita exFAT o NTFS; la versión actual no tiene archivos grandes.
+Copia la carpeta `USB_72H` completa a la raíz del USB. No hace falta formatear el USB: el archivo más grande ocupa 2,42 GB (FAT32 admite hasta 4 GB por archivo).
+
+**El archivo del mapa (`USB_72H/mapas/espana/espana.pmtiles`) no está en el repositorio** (pesa demasiado para git). Se genera con el paso 2.
 
 ## Reconstruir el kit
 
@@ -21,28 +23,34 @@ Requisitos: Python 3.12, Node.js 22 o superior, Microsoft Edge o Google Chrome, 
 # 1. Dependencias del visor (en una carpeta temporal, fuera del USB)
 npm i maplibre-gl@5.24.1 pmtiles@4.5.0 @protomaps/basemaps@5.7.2
 
-# 2. Extracto de teselas de la Safor (unos 12 MB; descarga solo lo necesario con peticiones de rango)
-pmtiles extract https://build.protomaps.com/AAAAMMDD.pmtiles safor.pmtiles --bbox=-0.42,38.82,-0.02,39.18
+# 2. Mapa de España (unos 2,4 GB; descarga solo las teselas de la región con peticiones de rango)
+pmtiles extract https://build.protomaps.com/AAAAMMDD.pmtiles USB_72H/mapas/espana/espana.pmtiles --region=herramientas/region_espana.geojson --maxzoom=15
 
-# 3. Datos OSM (Overpass, consultas pequeñas)
-python -I herramientas/1_descargar_osm.py CARPETA_TEMPORAL/osm
-
-# 4. Visor: MapLibre, PMTiles, estilo, fuentes e iconos incrustados
+# 3. Visor: MapLibre, PMTiles, estilos día/noche, fuentes e iconos incrustados
 node herramientas/2_preparar_visor.mjs CARPETA_NPM CARPETA_FUENTES CARPETA_SPRITES USB_72H
 
-# 5. Índice de búsqueda, callejero y SVG
+# 4. Radio: listados oficiales del Ministerio (FM y OM de RNE, FM autonómicas)
+python herramientas/7_radio.py CARPETA_TEMPORAL/radio USB_72H/kit/datos/radio.js   # PYPDF_DIR = carpeta con pypdf
+
+# 5. Índice de búsqueda de España, sacado del propio mapa (sin descargas)
+node herramientas/6_indice_desde_mapa.mjs CARPETA_NPM USB_72H/mapas/espana/espana.pmtiles herramientas/region_espana.geojson USB_72H/kit/datos/radio.js USB_72H
+
+# 6. (Ejemplo de Gandia) datos OSM de la Safor, callejero y SVG
+python -I herramientas/1_descargar_osm.py CARPETA_TEMPORAL/osm
 python -I herramientas/3_procesar_osm.py CARPETA_TEMPORAL/osm USB_72H/mapas/gandia-safor AAAA-MM-DD
 
-# 6. PDF A4
+# 7. PDF A4
 python -I herramientas/4_generar_pdf.py USB_72H
 
-# 7. Prueba sin conexión sobre una copia
+# 8. Pruebas: cálculos y prueba sin conexión sobre una copia
+node herramientas/pruebas_unitarias/geo.test.mjs
+node herramientas/pruebas_unitarias/sol.test.mjs
 node herramientas/5_probar_offline.mjs RUTA_COPIA "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" edge INFORME
 ```
 
-Fuentes Noto Sans y sprites: `github.com/protomaps/basemaps-assets` (`fonts/Noto Sans {Regular,Medium,Italic}/{0-255,256-511,8192-8447}.pbf`, `sprites/v4/light*`).
+Fuentes Noto Sans y sprites: `github.com/protomaps/basemaps-assets` (`fonts/Noto Sans {Regular,Medium,Italic}/{0-255,256-511,8192-8447}.pbf`, `sprites/v4/light*` y `sprites/v4/dark*`).
 
-**No descargues masivamente teselas del servidor público de OpenStreetMap.** Este proyecto usa extractos de los builds de Protomaps y consultas pequeñas a Overpass.
+**No descargues masivamente teselas del servidor público de OpenStreetMap.** Este proyecto usa extractos de los builds de Protomaps.
 
 ## Licencias
 

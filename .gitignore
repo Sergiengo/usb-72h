@@ -5,3 +5,6 @@ node_modules/
 __pycache__/
 *.tmp
 netlog-*.json
+
+# Archivo del mapa de España (2,4 GB): se genera con pmtiles extract (ver README)
+USB_72H/mapas/espana/*.pmtiles

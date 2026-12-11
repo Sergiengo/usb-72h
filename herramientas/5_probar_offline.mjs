@@ -101,60 +101,96 @@ try {
     ok("Carga " + path.relative(usb, p), !!titulo && res.errores_js.length === antes, res.errores_js.slice(antes).join(" | "));
   }
 
-  // Portada: 4 botones y navegación con teclado.
+  // Panel: 6 botones, teclado y «Mi zona».
   await ir(pathToFileURL(path.join(usb, "EMPIEZA_AQUI.html")).href);
+  const esperados = ["Primeras acciones", "Guías", "Mapa táctico", "Radio", "Fichas A4", "Mi plan"];
   const botones = await evalua("[...document.querySelectorAll('nav.botones a.boton')].map(a=>a.firstChild.textContent.trim())");
-  ok("Portada con 4 botones", JSON.stringify(botones) === JSON.stringify(["Primeras acciones", "Guías", "Mapas", "Radio"]), JSON.stringify(botones));
+  ok("Panel con 6 botones", JSON.stringify(botones) === JSON.stringify(esperados), JSON.stringify(botones));
   const foco = [];
   for (let i = 0; i < 6; i++) {
     await cdp("Input.dispatchKeyEvent", { type: "keyDown", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9 });
     await cdp("Input.dispatchKeyEvent", { type: "keyUp", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9 });
     foco.push(await evalua("(document.activeElement.innerText||'').split('\\n')[0].trim()"));
   }
-  ok("Teclado: Tab recorre saltar + 4 botones", foco.slice(1, 5).join("|") === "Primeras acciones|Guías|Mapas|Radio", foco.join(" | "));
+  ok("Teclado: Tab recorre saltar + botones", foco.slice(1, 6).join("|").toLowerCase() === esperados.slice(0, 5).join("|").toLowerCase(), foco.join(" | "));
+  await evalua("document.querySelector('nav.botones a.boton').focus();true");
   const destinoFoco = await evalua("document.activeElement.href");
   await cdp("Input.dispatchKeyEvent", { type: "keyDown", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13, text: "\r" });
   await cdp("Input.dispatchKeyEvent", { type: "keyUp", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13 });
   await espera(1500);
   ok("Teclado: Intro abre el enlace enfocado", (await evalua("location.href")) === destinoFoco, await evalua("location.pathname"));
+  await ir(pathToFileURL(path.join(usb, "EMPIEZA_AQUI.html")).href);
+  const zona = await evalua(`(()=>{const s=document.getElementById('provincia');const i=[...s.options].findIndex(o=>o.text.startsWith('Valencia'));s.selectedIndex=i;s.dispatchEvent(new Event('change'));
+    return {n:s.options.length-1, sol:document.getElementById('z-sale').textContent, radio:document.querySelectorAll('#z-radio li').length, txt:document.getElementById('z-radio').innerText}})()`);
+  ok("Panel: Mi zona (Valencia) con sol y radio", zona.n === 52 && /^\d\d:\d\d$/.test(zona.sol) && zona.radio > 0, JSON.stringify(zona));
 
-  // Mapas: búsqueda.
+  // Radio por provincia
+  await ir(pathToFileURL(path.join(usb, "kit", "radio.html")).href + "#p=Madrid");
+  await espera(500);
+  const radio = await evalua("({filas:document.querySelectorAll('#r-salida tbody tr').length, onda:document.getElementById('r-salida').innerText.includes('101,3')})");
+  ok("Radio: Madrid muestra emisoras (Onda Madrid 101,3)", radio.filas > 3 && radio.onda, JSON.stringify(radio));
+
+  // Mapa táctico: búsqueda sin mapa.
   await ir(pathToFileURL(path.join(usb, "kit", "mapas.html")).href);
   await espera(1500);
-  const n1 = await evalua("document.getElementById('q').value='farmacia';document.getElementById('mun').value='Gandia';document.getElementById('btn-buscar').click();document.querySelectorAll('#resultados li').length");
-  ok("Búsqueda: 'farmacia' en Gandia", n1 > 0, n1 + " resultados");
-  const n2 = await evalua("document.getElementById('q').value='blasco ibanez';document.getElementById('mun').value='';document.getElementById('btn-buscar').click();document.querySelectorAll('#resultados li').length");
-  ok("Búsqueda sin tildes: 'blasco ibanez'", n2 > 0, n2 + " resultados");
-  const n3 = await evalua("document.getElementById('q').value='';document.getElementById('cat').value='agua';document.getElementById('btn-buscar').click();document.querySelectorAll('#resultados li').length");
-  ok("Búsqueda por categoría: fuentes potables", n3 > 0, n3 + " resultados");
+  const buscar = async (q) => { await evalua(`document.getElementById('q').value=${JSON.stringify(q)};document.getElementById('btn-buscar').click();true`);
+    for (let i = 0; i < 40; i++) { await espera(250); const n = await evalua("document.querySelectorAll('#resultados li').length"); if (n) return n; } return 0; };
+  const n1 = await buscar("gandia");
+  ok("Búsqueda de lugar: 'gandia'", n1 > 0, n1 + " resultados");
+  const n2 = await buscar("blasco ibanez, gandia");
+  ok("Búsqueda de calle sin tildes: 'blasco ibanez, gandia'", n2 > 0, n2 + " resultados");
+  const n3 = await buscar("mayor, ourense");
+  ok("Búsqueda en Galicia: 'mayor, ourense'", n3 > 0, n3 + " resultados");
 
-  // Mapas: intento automático (file://) y plan B con selector de archivo.
+  // Mapa táctico: abrir el archivo con el selector.
   const estadoIni = await evalua("document.getElementById('estado-mapa').textContent");
-  const elegirVisible = await evalua("!document.getElementById('elegir').hidden");
-  ok("Visor: aviso claro si no puede abrir el archivo solo", elegirVisible || /cargado|Cargando/.test(estadoIni), estadoIni);
-  if (elegirVisible) {
-    const doc = await cdp("DOM.getDocument");
-    const nodo = await cdp("DOM.querySelector", { nodeId: doc.result.root.nodeId, selector: "#archivo" });
-    await cdp("DOM.setFileInputFiles", { nodeId: nodo.result.nodeId, files: [path.join(usb, "mapas", "gandia-safor", "gandia-safor.pmtiles")] });
-  }
-  let cargado = false, feats = 0;
-  for (let i = 0; i < 120 && !(cargado && feats > 0); i++) {
-    await espera(500);
-    cargado = await evalua("!!(window.kitMapa && kitMapa.loaded())");
-    feats = cargado ? await evalua("kitMapa.queryRenderedFeatures().length") : 0;
-  }
-  ok("Visor MapLibre + PMTiles carga y dibuja teselas", cargado && feats > 0, `elementos dibujados: ${feats}; estado: ${await evalua("document.getElementById('estado-mapa').textContent")}`);
+  ok("Visor: pide elegir el archivo con un aviso claro", /elige el archivo|abre el mapa/i.test(estadoIni) && await evalua("!!document.getElementById('archivo')"), estadoIni);
+  const doc = await cdp("DOM.getDocument");
+  const nodo = await cdp("DOM.querySelector", { nodeId: doc.result.root.nodeId, selector: "#archivo" });
+  await cdp("DOM.setFileInputFiles", { nodeId: nodo.result.nodeId, files: [path.join(usb, "mapas", "espana", "espana.pmtiles")] });
+  const dibuja = async () => {
+    let c = false, f = 0;
+    for (let i = 0; i < 120 && !(c && f > 0); i++) { await espera(500); c = await evalua("!!(window.kitMapa && kitMapa.loaded())"); f = c ? await evalua("kitMapa.queryRenderedFeatures().length") : 0; }
+    return f;
+  };
+  let feats = await dibuja();
+  ok("Visor: mapa de España carga y dibuja teselas", feats > 0, `elementos dibujados: ${feats}`);
   const etiquetas = await evalua("kitMapa.queryRenderedFeatures().filter(f=>f.layer.type==='symbol').length");
   ok("Visor: rótulos con fuentes locales", etiquetas > 0, etiquetas + " rótulos");
-  await evalua("document.getElementById('q').value='blasco ibanez';document.getElementById('cat').value='';document.getElementById('btn-buscar').click();document.querySelector('#resultados button').click();true");
-  await espera(4000);
+  await buscar("blasco ibanez, gandia");
+  await evalua("document.querySelector('#resultados button').click();true");
+  await espera(5000);
   const centro = await evalua("kitMapa.getCenter().toArray().map(x=>x.toFixed(3)).join(',')+' z'+kitMapa.getZoom().toFixed(1)");
-  ok("Búsqueda -> 'Ver en el mapa' mueve el mapa", /z1[5-7]/.test(centro), centro);
-  const shot = await cdp("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
-  await evalua("document.getElementById('mapa').scrollIntoView();true");
-  await espera(800);
+  ok("Búsqueda -> «Ver» mueve el mapa a la calle", /z1[5-7]/.test(centro), centro);
+  feats = await dibuja();
+  const puntos = await evalua("kitMapa.querySourceFeatures('puntos').length");
+  ok("Puntos útiles cargados alrededor (zoom 12+)", puntos > 0, puntos + " puntos");
+  const utm = await evalua("document.getElementById('c-utm').textContent");
+  ok("Coordenadas UTM de la cruz (Gandia = zona 30S)", /^30S /.test(utm), utm);
+  await evalua("kitMapa.jumpTo({zoom:18.5});true");
+  feats = await dibuja();
+  ok("Zoom 18,5 (más allá del zoom 15 del archivo) dibuja calles", feats > 0, feats + " elementos");
+  await evalua("kitMapa.jumpTo({zoom:16});true");
+  // Marcas y rutas
+  await evalua("window.prompt=()=> 'Prueba';window.confirm=()=>true;window.alert=()=>{};document.getElementById('b-marca-centro').click();true");
+  await evalua("document.getElementById('b-ruta').click();document.getElementById('b-punto-centro').click();kitMapa.jumpTo({center:kitMapa.getCenter().toArray().map((v,i)=>v+(i?0.002:0.003))});document.getElementById('b-punto-centro').click();true");
+  const tramo = await evalua("document.getElementById('ruta-total').textContent");
+  await evalua("document.getElementById('b-terminar').click();true");
+  const objs = await evalua("[...document.querySelectorAll('#lista-objetos li')].map(l=>l.firstChild.textContent)");
+  ok("Marca y ruta guardadas (con distancia)", objs.length === 2 && /Total: \d/.test(tramo), JSON.stringify(objs) + " · " + tramo);
+  await evalua("document.getElementById('b-noche').click();true");
+  await espera(1500);
+  feats = await dibuja();
+  const capasOk = await evalua("!!kitMapa.getLayer('marcas') && !!kitMapa.getLayer('puntos')");
+  ok("Modo día/noche cambia el estilo y mantiene marcas y puntos", feats > 0 && capasOk, feats + " elementos");
+  await evalua("document.getElementById('b-noche').click();true");
+  await espera(1500);
+  await dibuja();
   const shot2 = await cdp("Page.captureScreenshot", { format: "png" });
   fs.writeFileSync(path.join(informeDir, `captura-mapa-${nombre}.png`), Buffer.from(shot2.result.data, "base64"));
+  await ir(pathToFileURL(path.join(usb, "EMPIEZA_AQUI.html")).href);
+  const shot3 = await cdp("Page.captureScreenshot", { format: "png" });
+  fs.writeFileSync(path.join(informeDir, `captura-panel-${nombre}.png`), Buffer.from(shot3.result.data, "base64"));
 
   // PDF: abre un PDF local en el navegador.
   await ir(pathToFileURL(path.join(usb, "imprimir", "ficha-1-primeras-24-horas.pdf")).href);
@@ -177,7 +213,7 @@ try {
     const urls = [...new Set([...net.matchAll(/(?:https?|wss?):\/\/[^"\s]+/g)].map((m) => m[0]))]
       .filter((u) => !/^(https?|wss?):\/\/127\.0\.0\.1/.test(u));
     // Servicios internos del propio navegador (hora de red, cuentas, experimentos). No los pide el kit.
-    const internos = /^(https?|wss?):\/\/(~notfound|([a-z0-9-]+\.)*(microsoft\.com|msn\.com|bing\.com|google\.com|googleapis\.com|gstatic\.com|gvt1\.com))(\/|$|:|[;,&])/i;
+    const internos = /^(https?|wss?):\/\/(~notfound|([a-z0-9-]+\.)*(microsoft\.com|msn\.com|bing\.com|google\.com|googleapis\.com|gstatic\.com|gvt1\.com|edge-consumer-static\.azureedge\.net))(\/|$|:|[;,&])/i;
     const delNavegador = urls.filter((u) => internos.test(u)), otras = urls.filter((u) => !internos.test(u));
     res.netlog_servicios_navegador = delNavegador.map((u) => u.split("?")[0]);
     ok("Netlog: ninguna URL externa salvo servicios del propio navegador (bloqueados)", otras.length === 0,

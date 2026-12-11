@@ -1,21 +1,31 @@
-USB 72H - KIT DE EMERGENCIA SIN INTERNET
-=========================================
+USB 72H - KIT DE EMERGENCIA SIN INTERNET (ESPAÑA)
+==================================================
 
 1. Abre el archivo EMPIEZA_AQUI.html con doble clic.
-   Se abre en el navegador. No necesitas internet, cuenta ni instalación.
+   Se abre el panel principal en el navegador.
+   No necesitas internet, cuenta ni instalación.
 
 2. Si no se abre:
    - Pulsa con el botón derecho en EMPIEZA_AQUI.html.
-   - Elige "Abrir con" y elige un navegador (Edge, Chrome o Firefox).
+   - Elige "Abrir con" y elige un navegador (Edge o Chrome).
 
-3. Si el navegador no funciona, usa los PDF:
+3. Mapa de España:
+   - En el panel, pulsa "Mapa táctico".
+   - Pulsa el botón para elegir archivo.
+   - Elige mapas\espana\espana.pmtiles (2,42 GB).
+   - Hay que elegirlo cada vez que abres la página.
+
+4. Si el navegador no funciona, usa los PDF:
    - imprimir\ficha-1-primeras-24-horas.pdf
-   - imprimir\ficha-2-mapa-local.pdf
+   - imprimir\ficha-2-mapa-local.pdf (ejemplo: Gandia)
    - imprimir\ficha-3-plan-familiar-radio.pdf
-   - mapas\gandia-safor\callejero.pdf
+   - mapas\gandia-safor\callejero.pdf (ejemplo: Gandia)
 
-4. Imprime las tres fichas cuando tengas electricidad.
+5. Imprime las tres fichas cuando tengas electricidad.
    El USB necesita un equipo con batería. El papel no.
+
+6. El archivo del mapa ocupa 2,42 GB. Cabe en un USB con formato
+   FAT32, exFAT o NTFS (FAT32 admite archivos de hasta 4 GB).
 
 PELIGRO PARA LA VIDA: llama al 112 si hay red.
 Un walkie no llama al 112.
@@ -23,5 +33,6 @@ Un walkie no llama al 112.
 Probado en Windows 10 con Microsoft Edge y Google Chrome (11/12/2026).
 No probado en otros sistemas. No garantizamos que funcione en cualquier equipo.
 
-Mapa: (c) colaboradores de OpenStreetMap, ODbL 1.0.
+Mapa: (c) colaboradores de OpenStreetMap, ODbL 1.0. Protomaps.
+Radio: listados del Ministerio para la Transformación Digital.
 Revisión del contenido: 11/12/2026.

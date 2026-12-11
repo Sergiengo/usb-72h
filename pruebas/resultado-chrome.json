@@ -1,7 +1,7 @@
 {
   "navegador": "chrome",
   "ruta": "C:/Program Files/Google/Chrome/Application/chrome.exe",
-  "fecha": "2026-12-11T19:26:19.415Z",
+  "fecha": "2026-12-11T20:15:40.767Z",
   "pruebas": [
     {
       "prueba": "Enlaces locales (14 páginas)",
@@ -84,54 +84,89 @@
       "detalle": ""
     },
     {
-      "prueba": "Portada con 4 botones",
+      "prueba": "Panel con 6 botones",
       "resultado": "OK",
-      "detalle": "[\"Primeras acciones\",\"Guías\",\"Mapas\",\"Radio\"]"
+      "detalle": "[\"Primeras acciones\",\"Guías\",\"Mapa táctico\",\"Radio\",\"Fichas A4\",\"Mi plan\"]"
     },
     {
-      "prueba": "Teclado: Tab recorre saltar + 4 botones",
+      "prueba": "Teclado: Tab recorre saltar + botones",
       "resultado": "OK",
-      "detalle": "Saltar al contenido | Primeras acciones | Guías | Mapas | Radio | Ficha 1: primeras 24 horas"
+      "detalle": "Saltar al contenido | PRIMERAS ACCIONES | GUÍAS | MAPA TÁCTICO | RADIO | FICHAS A4"
     },
     {
       "prueba": "Teclado: Intro abre el enlace enfocado",
       "resultado": "OK",
-      "detalle": "/SCRATCH/prueba/otra%20ruta/USB_72H_copia/imprimir/ficha-1-primeras-24-horas.html"
+      "detalle": "/SCRATCH/prueba/otra%20ruta/USB_72H_copia/kit/primeras-acciones.html"
     },
     {
-      "prueba": "Búsqueda: 'farmacia' en Gandia",
+      "prueba": "Panel: Mi zona (Valencia) con sol y radio",
       "resultado": "OK",
-      "detalle": "26 resultados"
+      "detalle": "{\"n\":52,\"sol\":\"08:11\",\"radio\":4,\"txt\":\"106,6 MHz · RNE · repetidor Picayo\\n88,2 MHz · RNE · repetidor Picayo\\n102,2 MHz · À Punt Ràdio · repetidor Picayo\\n103,5 MHz · À Punt Ràdio · repetidor Monduber\"}"
     },
     {
-      "prueba": "Búsqueda sin tildes: 'blasco ibanez'",
+      "prueba": "Radio: Madrid muestra emisoras (Onda Madrid 101,3)",
       "resultado": "OK",
-      "detalle": "18 resultados"
+      "detalle": "{\"filas\":11,\"onda\":true}"
     },
     {
-      "prueba": "Búsqueda por categoría: fuentes potables",
+      "prueba": "Búsqueda de lugar: 'gandia'",
       "resultado": "OK",
-      "detalle": "146 resultados"
+      "detalle": "14 resultados"
     },
     {
-      "prueba": "Visor: aviso claro si no puede abrir el archivo solo",
+      "prueba": "Búsqueda de calle sin tildes: 'blasco ibanez, gandia'",
       "resultado": "OK",
-      "detalle": "Elige el archivo del mapa para verlo (pasos abajo). La búsqueda y los PDF funcionan sin el visor."
+      "detalle": "8 resultados"
     },
     {
-      "prueba": "Visor MapLibre + PMTiles carga y dibuja teselas",
+      "prueba": "Búsqueda en Galicia: 'mayor, ourense'",
       "resultado": "OK",
-      "detalle": "elementos dibujados: 1024; estado: Mapa cargado. Usa + y − para acercar. Arrastra para mover. Con teclado: flechas y teclas + y −."
+      "detalle": "1 resultados"
+    },
+    {
+      "prueba": "Visor: pide elegir el archivo con un aviso claro",
+      "resultado": "OK",
+      "detalle": "Busca sin mapa. Para ver un resultado, abre el mapa (paso 1)."
+    },
+    {
+      "prueba": "Visor: mapa de España carga y dibuja teselas",
+      "resultado": "OK",
+      "detalle": "elementos dibujados: 184"
     },
     {
       "prueba": "Visor: rótulos con fuentes locales",
       "resultado": "OK",
-      "detalle": "61 rótulos"
+      "detalle": "31 rótulos"
     },
     {
-      "prueba": "Búsqueda -> 'Ver en el mapa' mueve el mapa",
+      "prueba": "Búsqueda -> «Ver» mueve el mapa a la calle",
       "resultado": "OK",
-      "detalle": "-0.224,38.921 z16.0"
+      "detalle": "-0.182,38.976 z17.0"
+    },
+    {
+      "prueba": "Puntos útiles cargados alrededor (zoom 12+)",
+      "resultado": "OK",
+      "detalle": "17 puntos"
+    },
+    {
+      "prueba": "Coordenadas UTM de la cruz (Gandia = zona 30S)",
+      "resultado": "OK",
+      "detalle": "30S 744.103 E 4.317.894 N"
+    },
+    {
+      "prueba": "Zoom 18,5 (más allá del zoom 15 del archivo) dibuja calles",
+      "resultado": "OK",
+      "detalle": "50 elementos"
+    },
+    {
+      "prueba": "Marca y ruta guardadas (con distancia)",
+      "resultado": "OK",
+      "detalle": "[\"◆ Prueba — 30S 744.103 E 4.317.894 N\",\"➜ Prueba — 342 m\"] · Total: 342 m · 2 puntos"
+    },
+    {
+      "prueba": "Modo día/noche cambia el estilo y mantiene marcas y puntos",
+      "resultado": "OK",
+      "detalle": "491 elementos"
     },
     {
       "prueba": "PDF se abre en el navegador",
@@ -141,7 +176,7 @@
     {
       "prueba": "Sin peticiones a internet",
       "resultado": "OK",
-      "detalle": "57 peticiones registradas; externas: 0 "
+      "detalle": "101 peticiones registradas; externas: 0 "
     },
     {
       "prueba": "Sin errores de JavaScript",
@@ -151,26 +186,26 @@
     {
       "prueba": "Netlog: ninguna URL externa salvo servicios del propio navegador (bloqueados)",
       "resultado": "OK",
-      "detalle": "otras: 0 ; del navegador (bloqueadas por la prueba): clients2.google.com, www.google.com, accounts.google.com, google.com, google.com;, ~notfound, www.gstatic.com, update.googleapis.com"
+      "detalle": "otras: 0 ; del navegador (bloqueadas por la prueba): clients2.google.com, ~notfound, www.google.com, accounts.google.com, google.com, google.com;, www.gstatic.com, update.googleapis.com"
     }
   ],
   "peticiones_externas": [],
-  "peticiones_total": 57,
+  "peticiones_total": 101,
   "errores_js": [],
   "internas": 1,
   "netlog_servicios_navegador": [
     "http://clients2.google.com/time/1/current",
     "http://clients2.google.com",
+    "http://~notfound",
     "https://www.google.com",
     "https://accounts.google.com/ListAccounts",
     "https://google.com",
     "https://google.com;",
-    "http://~notfound",
     "https://www.google.com/async/folae",
     "https://www.gstatic.com/ohttp_gateway/hpke_public_keys/v1/sbc_prod",
     "https://www.gstatic.com",
-    "https://~notfound",
     "https://www.google.com/",
+    "https://~notfound",
     "https://accounts.google.com",
     "https://update.googleapis.com/service/update2/json",
     "https://update.googleapis.com"

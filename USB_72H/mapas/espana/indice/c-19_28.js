@@ -1,0 +1,1 @@
+window.KIT_CELDA&&KIT_CELDA("c-19_28",{"calles":[["Pista del Puerto",28.7595,-18.00145,8103],["PR LP 12.2",28.75965,-18.00332,76085],["PR LP 11.2",28.76216,-18.00119,76085]],"puntos":[["Agua potable (según OSM)","agua",28.75329,-18.0045,"",8103],["Agua potable (según OSM)","agua",28.75371,-18.00424,"",8103]]});

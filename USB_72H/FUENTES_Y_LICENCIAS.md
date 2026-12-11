@@ -15,7 +15,11 @@ Fecha de consulta de todas las fuentes: 11/12/2026. La misma información está 
 | 7 | Decreto 91/2023, reglamento forestal CV · `dogv.gva.es/auto/dogv/docvpub/rlgv/2023/D_2023_091_ca_C_20231229.pdf` | Generalitat Valenciana · España | 29/12/2023 | Fuego (verificado solo por resumen) |
 | 8 | BOE-A-2018-8017, interfaces IR-4 e IR-97 (PMR446) · `www.boe.es/diario_boe/txt.php?id=BOE-A-2018-8017` | BOE · España | 15/06/2018 | PMR446 |
 | 9 | Radioaficionados y CB-27 · `digital.gob.es/.../espectro-radioelectrico/radioaficionados-cb27` | Ministerio para la Transformación Digital y de la Función Pública · España | Consulta 11/12/2026 | Radioafición |
-| 10 | Sintonitza À Punt · `www.apuntmedia.es/sintonitza` | À Punt Mèdia (emisor) · España | Consulta 11/12/2026 | FM la Safor 103.5 |
+| 10 | Sintonitza À Punt · `www.apuntmedia.es/sintonitza` | À Punt Mèdia (emisor) · España | Consulta 11/12/2026 | Nota de radio de la Comunitat Valenciana |
+| 11 | Emisoras FM de Radio Nacional de España (XLSX) · `digital.gob.es/content/dam/portal-mtdfp/avance-digital/telecomunicacion-e-infraestructuras-digitales/areas_interes/espectro-radioelectrico/radiodifusion-fm/documents/fm-rne/EmisorasFMdeRadioNacionaldeEspana.xlsx` | Ministerio para la Transformación Digital y de la Función Pública · España | Archivo de 06/10/2026 | Radio por provincia, panel (904 frecuencias) |
+| 12 | Estaciones de OM del servicio público estatal (XLSX) · `digital.gob.es/.../radiodifusion-om/documents/om-rne/emisorasomderadionacionaldeespana.xlsx` | Mismo ministerio · España | Archivo de 14/04/2015 | RNE onda media (124 estaciones) |
+| 13 | Emisoras FM autonómicas, un archivo por comunidad · `digital.gob.es/telecomunicaciones-infraestructuras-digitales/areas-interes/espectro-radioelectrico/servicio-radiodifusion-sonora-tv/estaciones-radiodifusion-fm/fm-autonomico` | Mismo ministerio · España | 2015 a 25/11/2026 según la comunidad | Radio autonómica de 13 comunidades |
+| 14 | Public Warning System (ES-Alert) · `www.proteccioncivil.es/coordinacion/redes/ran/public-warning-system` | Protección Civil, Ministerio del Interior · España | Sin fecha | Alertas en el móvil |
 
 **Sin fuente oficial verificada (indicado en cada ficha):** orientación sin GPS, señales, encender y apagar un fuego pequeño. **Criterio propio del kit:** linterna antes que velas; no usar hornillos, braseros ni generadores en interiores; no comer plantas ni setas sin identificación experta.
 
@@ -23,14 +27,14 @@ Fecha de consulta de todas las fuentes: 11/12/2026. La misma información está 
 
 | Componente | Licencia | Versión / fecha | Ubicación |
 |---|---|---|---|
-| Datos OpenStreetMap (teselas, índice, callejero, SVG) | ODbL 1.0 · © colaboradores de OpenStreetMap | 11/12/2026 | `mapas/gandia-safor/` |
-| Protomaps Basemap, extracto del build 20261211 (bbox -0.42,38.82,-0.02,39.18; z0-15) | Datos ODbL 1.0; Natural Earth dominio público | esquema 4.15.2 | `gandia-safor.pmtiles` |
-| Datos Overpass API (POI, calles, límites municipales) | ODbL 1.0 | 11/12/2026 | `indice.js`, `callejero.*`, `*.svg` |
+| Protomaps Basemap, extracto del build 20261211 recortado a España (península, Baleares, Canarias, Ceuta y Melilla; z0-15) | Datos ODbL 1.0 · © colaboradores de OpenStreetMap; Natural Earth dominio público | esquema 4.15.2 | `mapas/espana/espana.pmtiles` |
+| Índice de búsqueda de España (lugares, calles, puntos útiles), sacado del mismo archivo de teselas | ODbL 1.0 | build 20261211 | `kit/datos/lugares.js`, `mapas/espana/indice/` |
+| Datos Overpass API de la Safor (callejero de ejemplo, SVG) | ODbL 1.0 | 11/12/2026 | `mapas/gandia-safor/` |
 | @protomaps/basemaps (estilo) | BSD-3-Clause | 5.7.2 | `kit/lib/recursos-mapa.js` |
 | MapLibre GL JS | BSD-3-Clause | 5.24.1 | `kit/lib/maplibre-gl.js` |
 | PMTiles JS | BSD-3-Clause | 4.5.0 | `kit/lib/pmtiles.js` |
 | Noto Sans (Regular, Medium, Italic; rangos 0-511 y 8192-8447) | SIL OFL 1.1 | basemaps-assets | `kit/lib/recursos-mapa.js` |
-| Iconos (sprite v4 «light») | MIT (tangrams/icons) | basemaps-assets | `kit/lib/recursos-mapa.js` |
+| Iconos (sprite v4 «light» y «dark») | MIT (tangrams/icons) | basemaps-assets | `kit/lib/recursos-mapa.js` |
 
 Textos completos de las licencias: `kit/lib/licencias/`. Atribución visible en el visor, en el callejero, en la ficha 2 y en `kit/fuentes.html`.
 
@@ -38,5 +42,5 @@ Textos completos de las licencias: `kit/lib/licencias/`. Atribución visible en 
 
 - Refugios, puntos de reunión y centros de evacuación: solo se incluirán si los publica la autoridad civil. Los `emergency=assembly_point` de OpenStreetMap no se usan.
 - Bases militares: no se marcan como refugios.
-- Fuentes: solo las que constan como agua potable en OSM (`amenity=drinking_water` o `drinking_water=yes`). No se garantiza que funcionen.
+- Fuentes: solo las que constan como agua potable en OSM (en el mapa de España, tipo `drinking_water` de Protomaps). No se garantiza que funcionen ni que el agua sea potable hoy.
 - Extractos brutos y herramientas de compilación: no están en el USB (están en `herramientas/` del repositorio y en una carpeta temporal).
