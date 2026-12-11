@@ -712,4 +712,5 @@
       estado("No se ha podido leer ese archivo. Elige espana.pmtiles. Detalle: " + e.message);
     });
   });
+  $("archivo").disabled = false;
 })();
