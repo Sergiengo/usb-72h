@@ -40,6 +40,13 @@
 
 **Nota sobre el registro de red.** El propio navegador intentó contactar con sus servicios (Edge: `edge.microsoft.com`, `bing.com`, `edge-consumer-static.azureedge.net`; Chrome: `clients2.google.com`, `accounts.google.com`). Son peticiones del navegador, no del kit. La prueba las bloqueó.
 
+## Plan familiar desde archivo local
+
+Prueba en Chrome para Windows con perfil temporal, red desactivada en el navegador y datos ficticios. Desde el botón «Imprimir mi plan y la lista pendiente» se obtuvieron estos resultados:
+
+- El PDF de una página contenía los siete campos del plan y los siete artículos pendientes. Los seis artículos preparados quedaron fuera.
+- En una segunda prueba se abrió la vista previa nativa y se pulsó «Cancelar». Volvió el panel y se vació el resumen de impresión.
+
 ## Comprobaciones adicionales
 
 - PDF: `ficha-1`, `ficha-2` y `ficha-3` de 1 página cada una; `callejero` de Gandia, 23 páginas. Al imprimir, el estilo oscuro pasa a blanco y negro.

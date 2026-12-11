@@ -51,13 +51,13 @@
   <details open id="d-herr">
     <summary>3 · Marcas y rutas</summary>
     <div class="fila">
-      <button type="button" id="b-marca" aria-pressed="false">+ Marca</button>
-      <button type="button" id="b-ruta" aria-pressed="false">+ Ruta</button>
+      <button type="button" id="b-marca" disabled aria-pressed="false">+ Marca</button>
+      <button type="button" id="b-ruta" disabled aria-pressed="false">+ Ruta</button>
     </div>
-    <p id="ayuda-modo" class="etiqueta">Pulsa «+ Marca» y después toca el mapa. Con teclado: mueve el mapa con las flechas y pulsa «Marca en la cruz».</p>
+    <p id="ayuda-modo" class="etiqueta">Abre el archivo del mapa en el paso 1 para colocar marcas y dibujar rutas.</p>
     <div class="fila">
-      <button type="button" id="b-marca-centro">Marca en la cruz</button>
-      <button type="button" id="b-punto-centro" hidden>Punto en la cruz</button>
+      <button type="button" id="b-marca-centro" disabled>Marca en la cruz</button>
+      <button type="button" id="b-punto-centro" disabled hidden>Punto en la cruz</button>
     </div>
     <div id="ruta-actual" hidden>
       <p class="dato" id="ruta-total">0 m</p>
@@ -90,7 +90,7 @@
     <p class="coord"><span class="etiqueta">Grados</span><br><span id="c-gms">—</span></p>
     <p class="coord"><span class="etiqueta">UTM (WGS84)</span><br><span id="c-utm">—</span></p>
     <p class="coord"><span class="etiqueta">Zoom</span> <span id="c-zoom">—</span></p>
-    <p><button type="button" id="b-imprimir">Imprimir vista</button></p>
+    <p><button type="button" id="b-imprimir" disabled>Imprimir vista</button></p>
   </details>
 
   <details id="d-info">

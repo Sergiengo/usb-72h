@@ -109,6 +109,11 @@
     if (cambio) guardar("kit72", est);
     var solo = filtro.getAttribute("aria-pressed") === "true";
     cajas.forEach(function (c) { c.closest("li").hidden = solo && c.checked; });
+    var siguiente = document.querySelector("#kit-lista input:not(:checked)");
+    $("kit-siguiente").hidden = false;
+    $("kit-siguiente").textContent = siguiente
+      ? "Por preparar: " + siguiente.labels[0].textContent
+      : "Lista completada. Puedes imprimir el plan familiar.";
     $("kit-cuenta").textContent = n + " de " + cajas.length + " preparados";
     $("kit-barra").style.width = Math.round(100 * n / cajas.length) + "%";
   }
@@ -121,7 +126,7 @@
   cuenta();
 
   /* Mi plan */
-  var campos = ["p-punto1", "p-punto2", "p-canal", "p-horas", "p-contacto"];
+  var campos = ["p-punto1", "p-punto2", "p-canal", "p-horas", "p-contacto", "p-apoyo", "p-encargos"];
   var plan = leer("plan", {});
   campos.forEach(function (id) {
     $(id).value = plan[id] || "";
@@ -169,6 +174,6 @@
     if (lista.children.length) resumen.appendChild(lista);
     else linea("p", "Todos los elementos están marcados.");
     document.body.classList.add("con-resumen");
-    try { window.print(); } finally { limpiarResumen(); }
+    try { window.print(); } catch (error) { limpiarResumen(); throw error; }
   });
 })();

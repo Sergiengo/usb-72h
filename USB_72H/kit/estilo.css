@@ -183,6 +183,14 @@ input[type=checkbox] { accent-color: var(--verde); }
 .barra { gap: 0.4rem 1.5rem; }
 a:focus, button:focus, input:focus, select:focus, textarea:focus, summary:focus, [tabindex]:focus { outline: 3px solid var(--foco); outline-offset: 2px; }
 
+@media screen {
+  .situaciones ul { list-style: none; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+  .situaciones li { position: relative; border-inline-start: .25rem solid var(--verde); padding: .65rem .8rem; background: var(--panel2); }
+  .situaciones a { display: block; font-weight: bold; }
+  .situaciones a::after { content: ""; position: absolute; inset: 0; }
+  .situaciones li:focus-within { outline: 2px solid var(--azul); }
+  #kit-siguiente { border-inline-start: .25rem solid var(--ambar); padding-inline-start: .65rem; }
+}
 @media print {
   :root { --fondo: #fff; --panel: #fff; --panel2: #eee; --linea: #000; --texto: #000; --tenue: #000; --verde: #000; --ambar: #000; --peligro: #000; --azul: #000; }
   html { font-size: 11pt; }

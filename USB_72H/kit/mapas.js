@@ -446,6 +446,10 @@
       capasPropias();
       if (!listo) {
         listo = true;
+        ["b-marca", "b-ruta", "b-marca-centro", "b-punto-centro", "b-imprimir"].forEach(function (id) {
+          $(id).disabled = false;
+        });
+        $("ayuda-modo").textContent = "Pulsa «+ Marca» y toca el mapa. Con teclado, mueve el mapa con las flechas y pulsa «Marca en la cruz».";
         estado("Mapa listo. Acerca con + y −, la rueda o los dedos. Flechas para mover.");
         if (pendiente) { ver(pendiente); pendiente = null; }
       }

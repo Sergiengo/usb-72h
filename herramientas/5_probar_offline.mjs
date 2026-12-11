@@ -147,7 +147,7 @@ try {
   ok("Visor: pide elegir el archivo con un aviso claro", /elige el archivo|abre el mapa/i.test(estadoIni) && await evalua("!!document.getElementById('archivo')"), estadoIni);
   const doc = await cdp("DOM.getDocument");
   const nodo = await cdp("DOM.querySelector", { nodeId: doc.result.root.nodeId, selector: "#archivo" });
-  await cdp("DOM.setFileInputFiles", { nodeId: nodo.result.nodeId, files: [path.join(usb, "mapas", "espana", "espana.pmtiles")] });
+  await cdp("DOM.setFileInputFiles", { nodeId: nodo.result.nodeId, files: [path.resolve(usb, "mapas", "espana", "espana.pmtiles")] });
   const dibuja = async () => {
     let c = false, f = 0;
     for (let i = 0; i < 120 && !(c && f > 0); i++) { await espera(500); c = await evalua("!!(window.kitMapa && kitMapa.loaded())"); f = c ? await evalua("kitMapa.queryRenderedFeatures().length") : 0; }
