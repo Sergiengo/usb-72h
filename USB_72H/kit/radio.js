@@ -38,14 +38,15 @@
   function provincias() {
     var ca = $("r-ca").value, sel = $("r-prov");
     sel.innerHTML = "";
-    sel.add(new Option("Todas", ""));
+    sel.disabled = !ca;
+    sel.add(new Option(ca ? "Todas" : "Elige primero la comunidad", ""));
     if (ca) Object.keys(porCa[ca]).sort().forEach(function (p) { sel.add(new Option(p, p)); });
   }
   function pintar() {
     var ca = $("r-ca").value, prov = $("r-prov").value, out = $("r-salida");
     out.innerHTML = "";
-    if (!ca) { out.innerHTML = "<p>Elige tu comunidad y tu provincia.</p>"; return; }
     try { localStorage.setItem("kit.radio", JSON.stringify([ca, prov])); } catch (e) { /* sin almacenamiento */ }
+    if (!ca) { out.innerHTML = "<p>Elige tu comunidad y tu provincia.</p>"; return; }
     var enZona = function (e) { return !prov || e.prov === prov; };
     var nodos = [];
     var aut = R.autonomicas[ca];
@@ -63,12 +64,19 @@
       R.rne_fm.filter(function (e) { return e.ca === ca && enZona(e); }).sort(porPotencia)));
     nodos.forEach(function (n) { out.appendChild(n); });
   }
-  $("r-ca").addEventListener("change", function () { provincias(); pintar(); });
-  $("r-prov").addEventListener("change", pintar);
+  function cambiarZona() {
+    pintar();
+    if (location.hash.startsWith("#p=")) {
+      var provincia = $("r-prov").value;
+      location.replace(provincia ? "#p=" + encodeURIComponent(provincia) : "#escucha");
+    }
+  }
+  $("r-ca").addEventListener("change", function () { provincias(); cambiarZona(); });
+  $("r-prov").addEventListener("change", cambiarZona);
+  provincias();
   // Selección inicial: #p=Provincia (desde el panel) o la última usada
-  var inicial = null, m = location.hash.match(/p=([^&]+)/);
-  if (m) {
-    var pv = decodeURIComponent(m[1]);
+  var inicial = null, pv = new URLSearchParams(location.hash.slice(1)).get("p");
+  if (pv) {
     R.rne_fm.some(function (e) { if (e.prov === pv) { inicial = [e.ca, pv]; return true; } return false; });
   }
   if (!inicial) { try { inicial = JSON.parse(localStorage.getItem("kit.radio")); } catch (e) { inicial = null; } }
@@ -77,6 +85,6 @@
     provincias();
     $("r-prov").value = inicial[1] || "";
     pintar();
-    if (m) $("escucha").scrollIntoView();
+    if (pv) $("escucha").scrollIntoView();
   }
 })();
