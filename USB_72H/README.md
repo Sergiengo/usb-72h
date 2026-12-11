@@ -2,7 +2,7 @@
 
 Kit para un apagón, un corte de agua o una caída de las comunicaciones. Funciona desde un USB, sin internet, sin cuenta, sin instalación y sin servidor.
 
-**Cómo se usa:** doble clic en `EMPIEZA_AQUI.html` (panel principal). Para el mapa, pulsa «Mapa táctico» y elige el archivo `mapas/espana/espana.pmtiles`. Si el navegador no funciona, usa los PDF de `imprimir/`. **Imprime las tres fichas:** el USB necesita un equipo con batería; el papel es el respaldo.
+Abre el panel con doble clic en `EMPIEZA_AQUI.html`. Para tener el kit en papel, imprime la ficha de primeras 24 horas, tu plan familiar y un mapa de tu zona. La ficha 2 contiene el mapa de Gandia. Para otro municipio, abre «Mapa táctico», elige `mapas/espana/espana.pmtiles`, busca el municipio, ajusta la vista y pulsa «Imprimir vista». Comprueba en la vista previa que se leen los nombres de las calles y que aparecen los puntos de encuentro que necesitas.
 
 > Este kit no sustituye las instrucciones de las autoridades. Revisión del contenido: 11/12/2026.
 
