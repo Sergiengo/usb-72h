@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>USB 72H - Panel principal</title>
 <link rel="stylesheet" href="kit/estilo.css">
+<style>
+  #resumen { display: none; }
+  @media print {
+    body.con-resumen main { display: none; }
+    body.con-resumen #resumen { display: block; color: black; font: 11pt/1.35 sans-serif; overflow-wrap: anywhere; }
+    #resumen h1 { color: black; font-size: 18pt; }
+    #resumen h2 { font-size: 14pt; color: black; border-bottom: 1px solid; }
+    #resumen p, #resumen li { margin: 0.3em 0; break-inside: avoid; }
+  }
+</style>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -49,6 +59,7 @@
   <a class="boton" href="#plan" accesskey="6">Mi plan<small>Punto de encuentro y canal · <span class="tecla">6</span></small></a>
 </nav>
 
+<p class="aviso" role="alert" id="fallo-zona" hidden></p>
 <section class="modulo" aria-labelledby="h-zona">
   <h2 id="h-zona">Mi zona</h2>
   <label class="campo">Elige tu provincia
@@ -77,7 +88,9 @@
   <section class="modulo" aria-labelledby="h-kit">
     <h2 id="h-kit">Kit de 72 horas</h2>
     <div class="progreso" aria-hidden="true"><span id="kit-barra" style="width:0"></span></div>
-    <p id="kit-cuenta" class="etiqueta">0 de 0 preparados</p>
+    <p id="kit-cuenta" role="status" class="etiqueta">0 de 0 preparados</p>
+    <p id="fallo-kit" class="aviso" role="alert" hidden></p>
+    <button type="button" class="no-imprimir" id="pendientes" aria-pressed="false" aria-controls="kit-lista" hidden>Solo pendientes</button>
     <ul class="marcar" id="kit-lista">
       <li><label><input type="checkbox"><span>Agua para beber.</span></label></li>
       <li><label><input type="checkbox"><span>Alimentos que no necesitan frío.</span></label></li>
@@ -103,8 +116,10 @@
     <label class="campo">Canal PMR446 acordado / reserva<input id="p-canal" autocomplete="off" placeholder="Ejemplo: canal 3 / canal 7"></label>
     <label class="campo">Horas de escucha<input id="p-horas" autocomplete="off" placeholder="Ejemplo: en punto, 5 minutos"></label>
     <label class="campo">Contacto fuera de la zona<input id="p-contacto" autocomplete="off"></label>
-    <p class="aviso">Esto se guarda solo en este navegador de este equipo. No se guarda en el USB. Copia el plan en papel: <a href="imprimir/ficha-3-plan-familiar-radio.html">ficha 3</a>.</p>
-    <p><button type="button" id="p-borrar">Borrar mi plan de este equipo</button></p>
+    <p class="aviso">El guardado automático usa este navegador y este equipo. El USB no recibe los cambios. Para rellenar a mano, usa la <a href="imprimir/ficha-3-plan-familiar-radio.html">ficha 3</a>.</p>
+    <p id="fallo-plan" role="alert" class="aviso" hidden></p>
+    <p class="no-imprimir"><button type="button" id="imprimir-plan" hidden>Imprimir mi plan y la lista pendiente</button></p>
+    <p class="no-imprimir"><button type="button" id="p-borrar">Borrar mi plan de este equipo</button></p>
   </section>
 </div>
 
@@ -130,6 +145,7 @@
 <p class="aviso"><strong>Importante.</strong> Este kit no sustituye las instrucciones de las autoridades. Si las autoridades dan una orden, sigue la orden de las autoridades.</p>
 <p class="pie"><a href="kit/fuentes.html">Fuentes, licencias y fechas</a> · <a href="LEEME.txt">LEEME.txt</a> (texto simple) · Datos de mapas © colaboradores de OpenStreetMap.</p>
 </main>
+<section id="resumen" class="a4"></section>
 <script src="kit/sol.js"></script>
 <script src="kit/datos/radio.js"></script>
 <script src="kit/datos/provincias.js"></script>
