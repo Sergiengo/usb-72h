@@ -355,7 +355,17 @@
     $("ruta-total").textContent = "Total: " + G.textoDistancia(largo(ruta)) + " · " + ruta.length + " puntos";
     if (listo && mapa.getSource("objetos")) mapa.getSource("objetos").setData(geoObjetos());
   }
-  function puntoRuta(c) { ruta.push([+c[0].toFixed(6), +c[1].toFixed(6)]); pintarRuta(); }
+  function puntoRuta(c) {
+    var punto = [+c[0].toFixed(6), +c[1].toFixed(6)];
+    var anterior = ruta[ruta.length - 1];
+    if (anterior && anterior[0] === punto[0] && anterior[1] === punto[1]) {
+      pintarRuta();
+      $("ruta-total").append(" · Este es el último punto añadido. Mueve la cruz o toca otro punto del mapa.");
+      return;
+    }
+    ruta.push(punto);
+    pintarRuta();
+  }
   $("b-marca").addEventListener("click", function () { ponModo(modo === "marca" ? null : "marca"); });
   $("b-ruta").addEventListener("click", function () { ponModo(modo === "ruta" ? null : "ruta"); });
   $("b-marca-centro").addEventListener("click", function () { nuevaMarca(centro()); });
