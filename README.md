@@ -46,7 +46,9 @@ pmtiles extract https://build.protomaps.com/AAAAMMDD.pmtiles USB_72H/mapas/espan
 node herramientas/2_preparar_visor.mjs CARPETA_NPM CARPETA_FUENTES CARPETA_SPRITES USB_72H
 
 # 4. Radio: listados oficiales del Ministerio (FM de RNE, FM autonómicas)
-python herramientas/7_radio.py CARPETA_TEMPORAL/radio USB_72H/kit/datos/radio.js   # PYPDF_DIR = carpeta con pypdf
+python herramientas/7_radio.py CARPETA_TEMPORAL/radio CARPETA_TEMPORAL/radio-generada/radio.js   # PYPDF_DIR = carpeta con pypdf
+if ($LASTEXITCODE -ne 0) { throw "No se han podido generar los listados de radio." }
+Copy-Item -LiteralPath 'CARPETA_TEMPORAL/radio-generada/radio.js','CARPETA_TEMPORAL/radio-generada/radio-fm.txt' -Destination 'USB_72H/kit/datos'
 
 # 5. Índice de búsqueda de España, sacado del propio mapa (sin descargas)
 node herramientas/6_indice_desde_mapa.mjs CARPETA_NPM USB_72H/mapas/espana/espana.pmtiles herramientas/region_espana.geojson USB_72H/kit/datos/radio.js USB_72H

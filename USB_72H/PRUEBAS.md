@@ -95,6 +95,8 @@ En Chrome sin red se abrió el archivo de España, se giró el mapa 45° y se ge
 
 ## Comprobaciones adicionales
 
+- Radio: se regeneraron el selector y el listado de texto usando los archivos oficiales conservados, con las descargas bloqueadas. El contenido de ambos coincidió con el distribuido (904 registros de RNE y 13 listados autonómicos).
+
 - Reconstrucción del callejero en otra carpeta con los cinco extractos originales de Overpass. La fecha leída fue 11/12/2026. El proceso obtuvo 4.230 entradas y el contenido de los dos mapas SVG coincidió con el del kit.
 
 - En Chrome sin conexión, con permiso de ubicación y coordenadas simuladas en Valencia, «Mi posición» centró el mapa en la ubicación de prueba. Los botones de ubicación, zoom y orientación mostraron su nombre en español.
