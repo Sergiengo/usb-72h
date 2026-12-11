@@ -662,7 +662,14 @@
     window.kitMapa = mapa; // para pruebas automáticas
     mapa.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
     mapa.addControl(new maplibregl.ScaleControl({ unit: "metric", maxWidth: 150 }), "bottom-left");
-    mapa.addControl(new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: false }), "top-right");
+    var ubicacion = new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: false });
+    ubicacion.on("error", function () {
+      estado("El equipo no ha podido indicar tu posición. Busca tu localidad en el paso 2 o introduce tus coordenadas en el paso 5.");
+    });
+    ubicacion.on("outofmaxbounds", function () {
+      estado("La posición del equipo está fuera de los límites del mapa. Busca un lugar de España en el paso 2.");
+    });
+    mapa.addControl(ubicacion, "top-right");
     mapa.on("style.load", function () {
       capasPropias();
       if (!listo) {
