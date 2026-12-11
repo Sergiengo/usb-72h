@@ -112,11 +112,12 @@
     var archivos = ids.filter(function (id) { return !celdas[id]; }).map(function (id) { return id + ".js"; });
     return archivos.length ? " Búsqueda incompleta. Vuelve a copiar desde el kit original estos archivos de mapas/espana/indice/ y repite la búsqueda: " + archivos.join(", ") + "." : "";
   }
-  function buscar(elegida) {
+  function buscar() {
     var turno = ++ultimaBusqueda;
     if (!L) return;
     var bruto = $("q").value, partes = bruto.split(","), q = norm(partes[0]), sitio = norm(partes.slice(1).join(" "));
     var selector = $("localidad-calle");
+    var elegida = selector.value === "" ? null : Number(selector.value);
     $("elegir-localidad").hidden = true;
     selector.replaceChildren();
     if (!q) { mostrar([], "Escribe un nombre."); return; }
@@ -209,8 +210,8 @@
       mostrar(res, mensaje + avisoIndice(ids));
     });
   }
-  $("form-buscar").addEventListener("submit", function () { buscar(); });
-  $("localidad-calle").addEventListener("change", function () { buscar(Number(this.value)); });
+  $("form-buscar").addEventListener("submit", buscar);
+  $("localidad-calle").addEventListener("change", buscar);
   $("form-cerca").addEventListener("submit", buscarCerca);
   var pendiente = null;
   function conMapa(nombre, mostrarLugar) {
