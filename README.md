@@ -29,7 +29,7 @@ pmtiles extract https://build.protomaps.com/AAAAMMDD.pmtiles USB_72H/mapas/espan
 # 3. Visor: MapLibre, PMTiles, estilos día/noche, fuentes e iconos incrustados
 node herramientas/2_preparar_visor.mjs CARPETA_NPM CARPETA_FUENTES CARPETA_SPRITES USB_72H
 
-# 4. Radio: listados oficiales del Ministerio (FM y OM de RNE, FM autonómicas)
+# 4. Radio: listados oficiales del Ministerio (FM de RNE, FM autonómicas)
 python herramientas/7_radio.py CARPETA_TEMPORAL/radio USB_72H/kit/datos/radio.js   # PYPDF_DIR = carpeta con pypdf
 
 # 5. Índice de búsqueda de España, sacado del propio mapa (sin descargas)

@@ -4,7 +4,7 @@
   var R = window.KIT_RADIO, $ = function (id) { return document.getElementById(id); };
   if (!R) { $("r-salida").textContent = "No se han podido cargar los datos de radio."; return; }
   var porCa = {};
-  R.rne_fm.concat(R.rne_om).forEach(function (e) {
+  R.rne_fm.forEach(function (e) {
     (porCa[e.ca] = porCa[e.ca] || {})[e.prov] = true;
   });
   var cas = Object.keys(porCa).sort(function (a, b) { return a.localeCompare(b, "es"); });
@@ -57,9 +57,6 @@
     nodos = nodos.concat(tabla("RNE · Radio Nacional de España (FM)",
       "Listado del Ministerio con fecha " + fecha(R.fecha_rne_fm) + ". Ordenado de más a menos potencia.",
       R.rne_fm.filter(function (e) { return e.ca === ca && enZona(e); }).sort(porPotencia)));
-    nodos = nodos.concat(tabla("RNE · onda media (AM), toda la comunidad",
-      "Listado del Ministerio con fecha " + fecha(R.fecha_rne_om) + ".",
-      R.rne_om.filter(function (e) { return e.ca === ca; }).sort(porPotencia)));
     nodos.forEach(function (n) { out.appendChild(n); });
   }
   $("r-ca").addEventListener("change", function () { provincias(); pintar(); });

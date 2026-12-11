@@ -47,6 +47,10 @@ Prueba en Chrome para Windows con perfil temporal, red desactivada en el navegad
 - El PDF de una página contenía los siete campos del plan y los siete artículos pendientes. Los seis artículos preparados quedaron fuera.
 - En una segunda prueba se abrió la vista previa nativa y se pulsó «Cancelar». Volvió el panel y se vació el resumen de impresión.
 
+## Radio en pantalla y en el plan impreso
+
+En Chrome sin red se recorrieron las 52 opciones de «Mi zona». Cada enlace abrió la ficha de radio con la provincia correcta y frecuencias en MHz. Con Madrid seleccionado, el PDF del plan incluyó las tres frecuencias que mostraba el panel y solo los artículos pendientes. Tras quitar la provincia, el siguiente PDF omitió las emisoras anteriores. La prueba comprueba la navegación y el contenido impreso. La recepción depende del lugar y se comprueba con un receptor.
+
 ## Copia de marcas y rutas
 
 En Chrome sin red se importó un GPX con una marca y dos tramos separados. Se descargaron las copias GPX y GeoJSON desde el visor y cada archivo se abrió en un perfil vacío. Al recargar se conservaron los nombres, las coordenadas y los tramos. Un GPX con una coordenada ausente dejó intacta la lista previa. Al simular un fallo de escritura en el navegador apareció el aviso para exportar antes de cerrar.

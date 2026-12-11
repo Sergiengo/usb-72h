@@ -22,7 +22,7 @@ Para comprobar el panel en una copia de prueba, usa datos ficticios. Marca un ar
 | `LEEME.txt` | Instrucciones en texto simple (Bloc de notas) |
 | `kit/primeras-acciones.html` | Qué hacer ahora, en la primera hora y en las primeras 24 h |
 | `kit/guias/` | Guías: urbana (apagón, agua, comunicaciones, inundación, kit 72 h, botiquín, alimentos, evacuación, plantilla familiar), aire libre, agua, fuego |
-| `kit/radio.html` | Emisoras públicas por comunidad y provincia (RNE FM y onda media, radio autonómica), ES-Alert, walkies PMR446, radioafición, 112, mensaje de ejemplo |
+| `kit/radio.html` | Emisoras públicas por comunidad y provincia (RNE FM, radio autonómica), ES-Alert, walkies PMR446, radioafición, 112, mensaje de ejemplo |
 | `kit/mapas.html` | Mapa táctico: toda España con calles, zoom hasta 19, modo día/noche, búsqueda sin internet, «lo más cercano», marcas, rutas con distancia y rumbo, coordenadas (decimal, grados y UTM), exportar/importar GPX y GeoJSON, imprimir la vista |
 | `kit/datos/` | Radio (listados del Ministerio), lugares de España, provincias y capitales |
 | `kit/lib/` | MapLibre GL JS, PMTiles, estilos día/noche, fuentes e iconos incrustados + `licencias/` |
@@ -46,7 +46,7 @@ Para comprobar el panel en una copia de prueba, usa datos ficticios. Marca un ar
 
 **Funciona (probado en Edge y Chrome, sin red):**
 - Panel con 6 botones y navegación con teclado; «Mi zona» para las 52 provincias.
-- Radio: 904 frecuencias FM de RNE, 124 de onda media y 13 comunidades con radio autonómica, de listados oficiales.
+- Radio: 904 frecuencias FM de RNE, 13 comunidades con radio autonómica, de listados oficiales.
 - Mapa de España: carga desde el archivo elegido, rótulos con fuentes locales, zoom 18,5 con calles, modo noche.
 - Búsqueda sin tildes de lugares («gandia»), calles («blasco ibanez, gandia», «mayor, ourense») y puntos útiles cercanos.
 - Marcas y rutas con distancia; coordenadas UTM correctas.

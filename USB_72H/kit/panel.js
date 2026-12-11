@@ -170,6 +170,14 @@
       var campo = $(id);
       linea("p", campo.labels[0].textContent + ": " + (campo.value.trim() || "________________________"));
     });
+    var seleccion = $("provincia").value;
+    if (seleccion !== "") {
+      linea("h2", "Radio FM · " + PROV[+seleccion].p);
+      Array.from($("z-radio").children).forEach(function (emisora) {
+        linea("p", emisora.textContent);
+      });
+      linea("p", "Emisora que recibimos en casa: ____________________ MHz");
+    }
     linea("h2", "Kit de 72 horas · Pendiente");
     var lista = document.createElement("ul");
     cajas.forEach(function (c) {

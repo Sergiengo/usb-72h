@@ -19,10 +19,7 @@ BASE = ("https://digital.gob.es/content/dam/portal-mtdfp/avance-digital/"
         "telecomunicacion-e-infraestructuras-digitales/areas_interes/espectro-radioelectrico/")
 PAGINA_FM = ("https://digital.gob.es/telecomunicaciones-infraestructuras-digitales/areas-interes/"
              "espectro-radioelectrico/servicio-radiodifusion-sonora-tv/estaciones-radiodifusion-fm/")
-PAGINA_OM = ("https://digital.gob.es/telecomunicaciones-infraestructuras-digitales/areas-interes/"
-             "espectro-radioelectrico/servicio-radiodifusion-sonora-tv/estaciones-radiodifusion-om/om-estatal")
 RNE_FM = "radiodifusion-fm/documents/fm-rne/EmisorasFMdeRadioNacionaldeEspana.xlsx"
-RNE_OM = "radiodifusion-om/documents/om-rne/emisorasomderadionacionaldeespana.xlsx"
 A = "radiodifusion-fm/fmautonomico/"
 # comunidad -> (archivo oficial, emisora pública autonómica)
 AUTONOMICAS = {
@@ -120,14 +117,11 @@ def filas_pdf(f: Path):
 
 def main(carpeta: Path, salida: Path) -> None:
     carpeta.mkdir(parents=True, exist_ok=True)
-    datos = {"consultado": "2026-12-11", "pagina_fm": PAGINA_FM, "pagina_om": PAGINA_OM,
-             "rne_fm": [], "rne_om": [], "autonomicas": {}}
+    datos = {"consultado": "2026-12-11", "pagina_fm": PAGINA_FM,
+             "rne_fm": [], "autonomicas": {}}
     f = bajar(RNE_FM, carpeta)
     datos["fecha_rne_fm"] = fecha_xlsx(f)
     datos["rne_fm"] = [d for fila in filas_xlsx(f) if (d := parsear_fila(fila, True))]
-    f = bajar(RNE_OM, carpeta)
-    datos["fecha_rne_om"] = fecha_xlsx(f)
-    datos["rne_om"] = [d for fila in filas_xlsx(f) if (d := parsear_fila(fila, True))]
     for ca, (rel, nombre) in AUTONOMICAS.items():
         f = bajar(rel, carpeta)
         if f.suffix == ".pdf":
@@ -136,12 +130,11 @@ def main(carpeta: Path, salida: Path) -> None:
             filas, fecha = list(filas_xlsx(f)), fecha_xlsx(f)
         lista = [d for fila in filas if (d := parsear_fila(fila, False))]
         datos["autonomicas"][ca] = {"emisora": nombre, "fecha": fecha, "url": BASE + rel, "lista": lista}
-    for k in ("rne_fm", "rne_om"):
-        assert len(datos[k]) > 100 if k == "rne_fm" else len(datos[k]) > 50, k
+    assert len(datos["rne_fm"]) > 100, "rne_fm"
     for ca, v in datos["autonomicas"].items():
         assert len(v["lista"]) >= 1, (ca, len(v["lista"]))  # Madrid solo tiene 1
         print(ca, len(v["lista"]), v["fecha"])
-    print("RNE FM", len(datos["rne_fm"]), "RNE OM", len(datos["rne_om"]))
+    print("RNE FM", len(datos["rne_fm"]))
     salida.parent.mkdir(parents=True, exist_ok=True)
     salida.write_text("window.KIT_RADIO=" + json.dumps(datos, ensure_ascii=False, separators=(",", ":")) + ";\n",
                       encoding="utf-8")

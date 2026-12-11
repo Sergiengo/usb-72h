@@ -10,6 +10,8 @@ USB 72H - KIT DE EMERGENCIA SIN INTERNET (ESPAÑA)
    - Elige "Abrir con" y elige un navegador (Edge o Chrome).
 
 3. Prepara una copia de tu plan familiar antes de necesitarla.
+   - En «Mi zona», elige tu provincia para incluir sus frecuencias
+     de radio FM en el plan impreso.
    - En el panel, abre «Mi plan». Acuerda dos lugares de encuentro,
      un contacto fuera de la zona y quién ayuda a cada persona.
    - En «Kit de 72 horas», marca lo que ya tienes preparado.
