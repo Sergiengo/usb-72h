@@ -6,6 +6,7 @@ Datos (c) colaboradores de OpenStreetMap, licencia ODbL 1.0.
 """
 import json
 import sys
+import tempfile
 import time
 import urllib.parse
 import urllib.request
@@ -56,27 +57,43 @@ out geom tags;""",
 }
 
 
+def validar_respuesta(contenido: bytes) -> None:
+    datos = json.loads(contenido)
+    if not isinstance(datos, dict) or not isinstance(datos.get("elements"), list):
+        raise ValueError("La respuesta de Overpass no contiene una lista de elementos")
+    if datos.get("remark"):
+        raise ValueError(f"Overpass devolvió un aviso: {datos['remark']}")
+
+
 def main(salida: Path) -> None:
     salida.mkdir(parents=True, exist_ok=True)
     for nombre, q in CONSULTAS.items():
         destino = salida / f"{nombre}.json"
         if destino.exists():
-            print("ya existe", destino)
-            continue
+            try:
+                validar_respuesta(destino.read_bytes())
+            except ValueError as error:
+                print("Se repetirá la descarga de", destino, error, flush=True)
+            else:
+                print("ya existe", destino)
+                continue
         datos = urllib.parse.urlencode({"data": q}).encode()
         for intento in range(3):
             try:
                 req = urllib.request.Request(URL, data=datos, headers={"User-Agent": UA})
                 with urllib.request.urlopen(req, timeout=700) as r:
                     contenido = r.read()
-                json.loads(contenido)  # valida
+                validar_respuesta(contenido)
                 break
             except Exception as e:  # noqa: BLE001
                 print(nombre, "intento", intento + 1, "fallo:", e, flush=True)
                 time.sleep(30)
         else:
             raise SystemExit(f"No se pudo descargar {nombre}")
-        destino.write_bytes(contenido)
+        with tempfile.TemporaryDirectory(dir=salida) as carpeta:
+            provisional = Path(carpeta) / destino.name
+            provisional.write_bytes(contenido)
+            provisional.replace(destino)
         print(nombre, len(contenido), "bytes", flush=True)
         time.sleep(5)  # respeta el servidor
 
