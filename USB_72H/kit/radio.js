@@ -2,7 +2,11 @@
 (function () {
   "use strict";
   var R = window.KIT_RADIO, $ = function (id) { return document.getElementById(id); };
-  if (!R) { $("r-salida").textContent = "No se han podido cargar los datos de radio."; return; }
+  if (!R) {
+    $("r-ca").disabled = $("r-prov").disabled = true;
+    $("r-salida").textContent = "Abre el listado de frecuencias en texto simple y busca tu provincia. Para recuperar los selectores, vuelve a copiar kit/datos/radio.js desde el kit original y abre de nuevo esta página.";
+    return;
+  }
   var porCa = {};
   R.rne_fm.forEach(function (e) {
     (porCa[e.ca] = porCa[e.ca] || {})[e.prov] = true;

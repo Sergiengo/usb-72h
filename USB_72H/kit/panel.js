@@ -88,13 +88,16 @@
       rne.forEach(function (e) { linea("RNE", e); });
       autL.forEach(function (e) { linea(aut.emisora, e); });
       if (!rne.length && !autL.length) lista.innerHTML = "<li>Sin datos para esta provincia.</li>";
+    } else {
+      lista.innerHTML = "<li>Consulta tu provincia en el listado del USB: kit/datos/radio-fm.txt.</li>";
     }
     function linea(quien, e) {
       var li = document.createElement("li");
       li.textContent = e.f.toLocaleString("es-ES") + " " + e.u + " · " + quien + " · repetidor " + e.nombre;
       lista.appendChild(li);
     }
-    $("z-radio-mas").href = "kit/radio.html#p=" + encodeURIComponent(p.p);
+    $("z-radio-mas").href = R ? "kit/radio.html#p=" + encodeURIComponent(p.p) : "kit/datos/radio-fm.txt";
+    $("z-radio-mas").textContent = R ? "Todas las emisoras de tu provincia" : "Abrir el listado de frecuencias en texto simple";
     $("z-mapa").href = "kit/mapas.html#12/" + p.lat.toFixed(4) + "/" + p.lon.toFixed(4);
   }
   $("provincia").value = leer("provincia", "");
