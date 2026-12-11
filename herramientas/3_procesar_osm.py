@@ -332,6 +332,7 @@ def callejero_html(datos, svg_g, svg_s):
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <nav class="migas no-imprimir"><a href="../../EMPIEZA_AQUI.html">Inicio</a> › <a href="../../kit/mapas.html">Mapas</a> › Callejero</nav>
 <main id="contenido">
+<nav class="no-imprimir" aria-label="Secciones del callejero"><a href="#cuadricula">Mapa con cuadrícula</a> · <a href="#calles">Índice de calles</a> · <a href="#municipios">Puntos por municipio</a></nav>
 <section class="hoja">
 <h1>Gandia y la Safor: mapa general</h1>
 <p class="aviso"><strong>Aviso.</strong> Este mapa no muestra refugios ni puntos oficiales. Las tiendas no son puntos de ayuda. No supongas que un lugar está abierto o es seguro durante una emergencia. Sigue las instrucciones de las autoridades.</p>
@@ -339,18 +340,19 @@ def callejero_html(datos, svg_g, svg_s):
 <p class="pie-mapa">El rectángulo rojo es la zona del mapa de Gandia. Datos: © colaboradores de OpenStreetMap, licencia ODbL 1.0. Fecha de los datos: {e(datos['fecha_datos'])}.</p>
 </section>
 <section class="hoja">
-<h1>Gandia: mapa con cuadrícula</h1>
+<h1 id="cuadricula">Gandia: mapa con cuadrícula</h1>
 <p class="leyenda"><span class="ley" style="background:#080">+</span> Farmacia &nbsp; <span class="ley" style="background:#c00">H</span> Centro sanitario &nbsp; <span class="ley" style="background:#06c">A</span> Fuente que consta como potable en OSM &nbsp; Línea discontinua negra: tren.</p>
 {svg_g}
 <p class="pie-mapa">Busca el cuadro (por ejemplo, C4) en los índices. Datos: © colaboradores de OpenStreetMap, ODbL 1.0. Fecha: {e(datos['fecha_datos'])}.</p>
 </section>
 <section class="hoja">
-<h2>Índice de calles de Gandia</h2>
+<h2 id="calles">Índice de calles de Gandia</h2>
+<p class="no-imprimir">Busca el nombre con Ctrl+F, anota su cuadro y abre el <a href="#cuadricula">mapa con cuadrícula</a>.</p>
 <p>Una calle puede ocupar varios cuadros.</p>
 <div class="lista-calles">{filas_calles}</div>
 </section>
 <section class="hoja">
-<h2>Puntos útiles por municipio</h2>
+<h2 id="municipios">Puntos útiles por municipio</h2>
 <p class="aviso">Las farmacias, los centros sanitarios y las tiendas pueden estar cerrados. Una fuente marcada como potable en OpenStreetMap puede no funcionar o no ser segura después de una inundación. Comprueba los avisos de tu ayuntamiento.</p>
 {''.join(bloques)}
 </section>
