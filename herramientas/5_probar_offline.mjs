@@ -216,7 +216,7 @@ try {
 } catch (e) {
   ok("Ejecución de la prueba", false, String(e && e.stack || e));
 } finally {
-  ok("Sin peticiones a internet", res.peticiones_externas.length === 0,
+  ok("Sin peticiones a internet", res.peticiones_total > 0 && res.peticiones_externas.length === 0,
     `${res.peticiones_total} peticiones registradas; externas: ${res.peticiones_externas.length} ${res.peticiones_externas.slice(0, 5).join(" ")}`);
   ok("Sin errores de JavaScript", res.errores_js.length === 0, res.errores_js.slice(0, 3).join(" | "));
   fs.writeFileSync(path.join(informeDir, `resultado-${nombre}.json`), JSON.stringify(res, null, 2));
