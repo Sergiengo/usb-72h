@@ -53,7 +53,7 @@
   .pagina-mapa { height: auto; overflow: visible; display: block; }
   .tactico, .barra { display: none !important; }
   #impresion { display: block; color: #000; font-size: 10pt; }
-  #impresion img { width: 100%; border: 2px solid #000; }
+  #impresion canvas { display: block; max-width: 100%; max-height: 65vh; width: auto; height: auto; border: 2px solid #000; }
   #impresion h1 { font-size: 15pt; margin: 0 0 4pt; color: #000; text-transform: none; }
   #impresion table { margin-top: 4pt; }
 }

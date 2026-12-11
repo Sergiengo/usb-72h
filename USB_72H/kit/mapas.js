@@ -647,13 +647,12 @@
   });
 
   /* Imprimir vista */
-  $("b-imprimir").addEventListener("click", function () {
-    if (!listo) { alert("Primero abre el mapa."); return; }
+  $("b-imprimir").addEventListener("click", function () { window.print(); });
+  window.addEventListener("beforeprint", function () {
+    if (!listo) return;
     var c = centro(), d = $("impresion");
     d.innerHTML = "";
     d.appendChild(el("h1", "USB 72H · Mapa · " + new Date().toLocaleDateString("es-ES")));
-    var img = el("img");
-    img.alt = "Vista del mapa";
     var original = mapa.getCanvas();
     var copia = document.createElement("canvas");
     copia.width = original.width;
@@ -675,14 +674,14 @@
       ctx.fillText(escala.textContent, 14, base - 7);
       ctx.fillRect(14, base - 2, ancho, 2);
     }
-    img.src = copia.toDataURL("image/png");
-    d.appendChild(img);
+    copia.setAttribute("role", "img");
+    copia.setAttribute("aria-label", "Vista del mapa centrada en las coordenadas de la tabla");
+    d.appendChild(copia);
     var t = el("table"), filas = [["Centro (cruz)", c[1].toFixed(5) + ", " + c[0].toFixed(5) + " · " + G.textoUtm(c[0], c[1])],
       ["Orientación", "Dirección del borde superior: " + Math.round((mapa.getBearing() + 360) % 360) % 360 + "° desde el norte."],
       ["Datos", "© colaboradores de OpenStreetMap (ODbL) · Protomaps"]];
     filas.forEach(function (f) { var tr = el("tr"); tr.appendChild(el("th", f[0])); tr.appendChild(el("td", f[1])); t.appendChild(tr); });
     d.appendChild(t);
-    img.onload = function () { window.print(); };
   });
 
   /* Abrir el archivo del mapa */
