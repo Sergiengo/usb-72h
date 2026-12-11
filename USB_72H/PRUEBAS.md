@@ -95,6 +95,8 @@ En Chrome sin red se abrió el archivo de España, se giró el mapa 45° y se ge
 
 ## Comprobaciones adicionales
 
+- Reconstrucción del callejero en otra carpeta con los cinco extractos originales de Overpass. La fecha leída fue 11/12/2026. El proceso obtuvo 4.230 entradas y el contenido de los dos mapas SVG coincidió con el del kit.
+
 - En Chrome sin conexión, con permiso de ubicación y coordenadas simuladas en Valencia, «Mi posición» centró el mapa en la ubicación de prueba. Los botones de ubicación, zoom y orientación mostraron su nombre en español.
 
 - Los tres PDF de fichas tienen una página cada uno. El callejero de Gandia incluido tiene 22 páginas. Al imprimir, el estilo oscuro pasa a blanco y negro.
