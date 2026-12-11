@@ -23,6 +23,14 @@ python -I herramientas/8_verificar_copia.py USB_72H "E:\USB_72H"
 
 La comprobación lee ambas carpetas y compara el contenido mediante SHA-256. Si indica un fallo, vuelve a copiar el archivo señalado y repite la comprobación. Puedes conservar archivos personales adicionales en el pendrive.
 
+**Comprobar el mapa en Windows sin instalar Python.** Conecta el pendrive de nuevo y abre PowerShell. Este comando comprueba el archivo grande de la edición preparada el 11/12/2026. Sustituye `E:` por la letra que muestra el Explorador para el USB.
+
+```powershell
+(Get-FileHash -LiteralPath 'E:\USB_72H\mapas\espana\espana.pmtiles' -Algorithm SHA256 -ErrorAction Stop).Hash -eq '6F8162DDC2F94734848B78FC70B2B8D4A7901B84F2AB61883F99D59759208AB6'
+```
+
+`True` confirma que el mapa coincide con esta edición. Si aparece `False`, compara la copia con el mapa de tu ordenador, especialmente si lo has regenerado. Si PowerShell indica que el archivo no existe, revisa la letra de la unidad y la carpeta de destino. Para probar el uso cotidiano, abre `EMPIEZA_AQUI.html` desde el pendrive, busca tu municipio en el visor y abre una ficha en PDF.
+
 ## Reconstruir el kit
 
 Requisitos: Python 3.12, Node.js 22 o superior, Microsoft Edge o Google Chrome, y la CLI [`pmtiles`](https://github.com/protomaps/go-pmtiles) (no se incluye).
