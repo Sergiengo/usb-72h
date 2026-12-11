@@ -11,9 +11,24 @@
   var COLOR = { farmacia: "#3ddc84", hospital: "#ff4d4d", salud: "#ff8a80", agua: "#4fc3f7", alimentacion: "#ffb627",
     bomberos: "#ff6d00", policia: "#7c8cff", ayuntamiento: "#e0e0e0", gasolinera: "#b388ff",
     desfibrilador: "#ff4081", refugio: "#a1887f" };
-  var mapa = null, listo = false, noche = leer("noche", true);
-  function guardar(k, v) { try { localStorage.setItem("kit.mapa." + k, JSON.stringify(v)); if (k === "objetos") $("aviso-guardado").hidden = true; } catch (e) { if (k === "objetos") $("aviso-guardado").hidden = false; } }
-  function leer(k, d) { try { var v = localStorage.getItem("kit.mapa." + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  var centroInicial = [-3.7038, 40.4168];
+  var mapa = null, listo = false, noche = leer("noche", true, function (v) { return typeof v === "boolean"; });
+  function guardar(k, v) {
+    try {
+      localStorage.setItem("kit.mapa." + k, JSON.stringify(v));
+      if (k === "objetos") $("aviso-guardado").hidden = true;
+    } catch (e) {
+      if (k === "objetos") $("aviso-guardado").hidden = false;
+    }
+  }
+  function leer(k, defecto, validar) {
+    try {
+      var bruto = localStorage.getItem("kit.mapa." + k);
+      if (bruto === null) return defecto;
+      var valor = JSON.parse(bruto);
+      return validar(valor) ? valor : defecto;
+    } catch (e) { return defecto; }
+  }
   function estado(t) { $("estado-mapa").textContent = t; }
   function norm(s) {
     return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9ñ ]/g, " ").replace(/\s+/g, " ").trim();
@@ -58,7 +73,7 @@
   } else {
     $("estado-busqueda").textContent = "No se ha podido cargar el índice de búsqueda.";
   }
-  function centro() { return mapa ? [mapa.getCenter().lng, mapa.getCenter().lat] : leer("centro", [-3.7038, 40.4168]); }
+  function centro() { return mapa ? [mapa.getCenter().lng, mapa.getCenter().lat] : leer("centro", centroInicial, numOk); }
   function coincide(clave, palabras) {
     for (var j = 0; j < palabras.length; j++) if (clave.indexOf(palabras[j]) < 0) return false;
     return true;
@@ -197,9 +212,41 @@
     });
   }
   /* ================= Marcas y rutas ================= */
-  var objetos = leer("objetos", []); // {tipo:"marca"|"ruta", nombre, coords}
+  var copiaPendiente = null;
+  function objetoValido(o) {
+    if (!o || typeof o.nombre !== "string") return false;
+    if (o.tipo === "marca") return numOk(o.coords);
+    return o.tipo === "ruta" && Array.isArray(o.coords) && o.coords.length >= 2 && o.coords.every(numOk);
+  }
+  function leerObjetos() {
+    var bruto;
+    try { bruto = localStorage.getItem("kit.mapa.objetos"); }
+    catch (e) { $("aviso-guardado").hidden = false; return []; }
+    if (bruto === null) return [];
+    var datos;
+    try { datos = JSON.parse(bruto); } catch (e) { datos = null; }
+    var validos = Array.isArray(datos) ? datos.filter(objetoValido) : [];
+    if (!Array.isArray(datos) || validos.length !== datos.length) {
+      copiaPendiente = bruto;
+      $("aviso-recuperacion").hidden = false;
+    }
+    return validos;
+  }
+  var objetos = leerObjetos();
   var modo = null, ruta = [];
-  function guardarObjetos() { guardar("objetos", objetos); pintarObjetos(); }
+  function guardarObjetos() {
+    pintarObjetos();
+    if (copiaPendiente !== null) {
+      try {
+        localStorage.setItem("kit.mapa.copia." + Date.now(), copiaPendiente);
+        copiaPendiente = null;
+      } catch (e) {
+        $("aviso-guardado").hidden = false;
+        return;
+      }
+    }
+    guardar("objetos", objetos);
+  }
   function largo(c) { var t = 0; for (var i = 1; i < c.length; i++) t += G.distancia(c[i - 1], c[i]); return t; }
   function pintarObjetos() {
     var ul = $("lista-objetos");
@@ -365,9 +412,7 @@
           });
         }
         if (!nuevos.length) throw new Error("No contiene marcas ni rutas compatibles.");
-        var validos = nuevos.every(function (o) {
-          return o.tipo === "marca" ? numOk(o.coords) : o.coords.length >= 2 && o.coords.every(numOk);
-        });
+        var validos = nuevos.every(objetoValido);
         if (!validos) throw new Error("Hay coordenadas incompletas o una ruta con menos de dos puntos. No se ha añadido nada.");
         objetos = objetos.concat(nuevos);
         guardarObjetos();
@@ -461,7 +506,7 @@
   }
 
   /* Capas de puntos útiles */
-  var activas = leer("capas", Object.keys(COLOR));
+  var activas = leer("capas", Object.keys(COLOR), Array.isArray);
   Object.keys(CATS).forEach(function (c) {
     var lab = el("label"), chk = el("input"), p = el("span");
     lab.className = "capa";
@@ -526,7 +571,9 @@
 
   function crearMapa() {
     if (mapa) { mapa.setStyle(estilo(), { diff: false }); return; }
-    var inicio = leer("vista", { c: [-3.7038, 40.4168], z: 6 });
+    var inicio = leer("vista", { c: centroInicial, z: 6 }, function (v) {
+      return v && numOk(v.c) && Number.isFinite(v.z) && v.z >= 4 && v.z <= 19;
+    });
     mapa = new maplibregl.Map({
       container: "mapa", style: estilo(), center: inicio.c, zoom: inicio.z, hash: true,
       minZoom: 4, maxZoom: 19, maxBounds: limitesVisor, attributionControl: { compact: false },

@@ -67,6 +67,10 @@ En Chrome y Edge sin red se introdujeron las coordenadas de Las Palmas con coma 
 
 En Chrome y Edge sin red se dibujó una ruta de dos puntos, se pasó a «+ Marca» y se nombró un punto de encuentro. Al continuar la ruta se conservaron los dos puntos y la distancia. Se canceló el diálogo del nombre, se añadió y quitó un tercer punto y se guardó la ruta. Al descartar otro borrador y recargar, la marca y la ruta guardadas seguían disponibles.
 
+## Recuperación de datos del mapa
+
+En perfiles temporales de Chrome y Edge sin red se probaron una lista con registros válidos y dañados, texto JSON truncado y el valor nulo. Con preferencias de vista y capas también nulas, el mapa de España abrió en los seis casos. Tras añadir otra marca y recargar, las marcas válidas siguieron disponibles. En cada caso se comparó la copia local del registro original con el texto anterior a la edición.
+
 ## Copia de marcas y rutas
 
 En Chrome sin red se importó un GPX con una marca y dos tramos separados. Se descargaron las copias GPX y GeoJSON desde el visor y cada archivo se abrió en un perfil vacío. Al recargar se conservaron los nombres, las coordenadas y los tramos. Un GPX con una coordenada ausente dejó intacta la lista previa. Al simular un fallo de escritura en el navegador apareció el aviso para exportar antes de cerrar.
