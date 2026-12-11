@@ -271,6 +271,16 @@
       });
       verGuardado.hidden = $("d-abrir").hidden;
       li.appendChild(verGuardado);
+      var renombrar = boton("Cambiar nombre", function () {
+        var nombre = prompt("Nuevo nombre para «" + o.nombre + "»:", o.nombre);
+        if (!nombre || !nombre.trim() || nombre.trim() === o.nombre) return;
+        o.nombre = nombre.trim();
+        guardarObjetos();
+        ul.children[i].querySelector(".renombrar").focus();
+      });
+      renombrar.className = "renombrar";
+      renombrar.setAttribute("aria-label", "Cambiar nombre de " + o.nombre);
+      li.appendChild(renombrar);
       li.appendChild(boton("Borrar", function () {
         if (!confirm("¿Borrar «" + o.nombre + "»? No se puede deshacer.")) return;
         objetos.splice(i, 1);
