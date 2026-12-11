@@ -1,6 +1,6 @@
 # Inventario de fuentes y licencias · USB 72H
 
-Fecha de consulta de todas las fuentes: 11/12/2026. La misma información está en `kit/fuentes.html`.
+Las fuentes se consultaron el 11 y el 12 de diciembre de 2026. La misma información está en `kit/fuentes.html`.
 
 ## Fuentes de contenido
 
@@ -24,6 +24,8 @@ Fecha de consulta de todas las fuentes: 11/12/2026. La misma información está 
 | 16 | Prepara’t per a les emergències, apartado 4.2, pág. 19 · `interior.gencat.cat/web/.content/home/030_arees_dactuacio/proteccio_civil/consells_autoproteccio_emergencies/1.preparat_emergencies/2.subcanal_equip_emergies/documents/Preparat-per-a-les-emergencies.pdf#page=19` | Generalitat de Catalunya · España | Consulta 11/12/2026 | Reserva doméstica de agua (p. 19) y kit para mascotas (p. 18) |
 
 **Sin fuente oficial verificada (indicado en cada ficha):** orientación sin GPS, señales, encender y apagar un fuego pequeño. **Criterio propio del kit:** linterna antes que velas; no usar hornillos, braseros ni generadores en interiores; no comer plantas ni setas sin identificación experta.
+
+La guía de primeras acciones y la sección de radio también utilizan *Ante cualquier emergencia llama al 112*, Comunidad de Madrid, consultado el 12/12/2026. Folleto: `www.comunidad.madrid/sites/default/files/folletos_lectura_112_v7.pdf`.
 
 ## Datos de mapa y software
 
