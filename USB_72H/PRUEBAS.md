@@ -69,6 +69,10 @@ Chrome mostró localidades sin cargar el mapa y encontró calles en Gandia y Our
 
 En Chrome de escritorio sin red, con interacción táctil emulada, se abrió el archivo de España, se buscó Gandia y se guardó una marca en la cruz. Se comprobó que el mapa y las herramientas eran accesibles a 320 × 568, 360 × 740 y 740 × 360 píxeles. Al volver a abrir la página, «Ver» llevó al selector de archivo y, tras elegir el mapa, a la marca guardada.
 
+## Consulta sin gráficos WebGL
+
+En Chrome y Edge sin red se desactivó WebGL. Un archivo de mapa inválido permitió volver al selector. Al elegir el archivo válido de España, la aplicación identificó la limitación del visor y mostró las coordenadas de los resultados ya encontrados. Se buscó otra calle en Ourense y se llegó a las fichas imprimibles desde el aviso. La consulta se probó en una ventana de 360 píxeles de ancho.
+
 ## Vista del mapa en papel
 
 En Chrome sin red se abrió el archivo de España, se giró el mapa 45° y se generó un PDF A4 con el estilo de impresión. Se comprobaron la orientación escrita y los píxeles de la cruz central y la escala en la imagen imprimible.
@@ -85,6 +89,6 @@ En Chrome sin red se abrió el archivo de España, se giró el mapa 45° y se ge
 - **Desconexión real** del Wi-Fi o del cable: no se hizo; la red se bloqueó en el navegador.
 - **Doble clic manual** con el navegador predeterminado.
 - Botón «Mi posición» en un dispositivo con GPS.
-- Firefox, Safari, macOS, Linux, Android, iOS y equipos antiguos o sin WebGL.
+- Firefox, Safari, macOS, Linux, Android, iOS y equipos antiguos físicos.
 - Lectores de pantalla.
 - Impresión real en papel (solo PDF).

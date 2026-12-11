@@ -82,7 +82,11 @@
     items.forEach(function (it) {
       var li = el("li");
       li.appendChild(el("span", it.txt));
-      li.appendChild(boton("Ver", function () { ver(it); }));
+      if ($("d-abrir").hidden) {
+        li.appendChild(el("span", " · Latitud " + it.lat.toFixed(5) + ", longitud " + it.lon.toFixed(5)));
+      } else {
+        li.appendChild(boton("Ver", function () { ver(it); }));
+      }
       ol.appendChild(li);
     });
     pintarResultados(items);
@@ -144,7 +148,7 @@
       if (res.length === 150) mensaje += " Se muestran los 150 primeros.";
       if (vistas.length < ids.length) mensaje += indiceIncompleto;
       mostrar(res, mensaje);
-      estado(listo ? "Mapa listo." : "Busca sin mapa. Para ver un resultado, abre el mapa (paso 1).");
+      if (!$("d-abrir").hidden) estado(listo ? "Mapa listo." : "Busca sin mapa. Para ver un resultado, abre el mapa (paso 1).");
     });
   }
   function buscarCerca() {
@@ -206,7 +210,7 @@
       var c = o.tipo === "marca" ? o.coords : o.coords[0];
       li.appendChild(el("span", (o.tipo === "marca" ? "◆ " : "➜ ") + o.nombre +
         (o.tipo === "ruta" ? " — " + G.textoDistancia(largo(o.coords)) : " — " + G.textoUtm(c[0], c[1]))));
-      li.appendChild(boton("Ver", function () {
+      var verGuardado = boton("Ver", function () {
         conMapa(o.nombre, function () {
           if (o.tipo === "marca") mapa.flyTo({ center: o.coords, zoom: Math.max(mapa.getZoom(), 15) });
           else {
@@ -215,7 +219,9 @@
             mapa.fitBounds(b, { padding: 60 });
           }
         });
-      }));
+      });
+      verGuardado.hidden = $("d-abrir").hidden;
+      li.appendChild(verGuardado);
       li.appendChild(boton("Borrar", function () {
         if (!confirm("¿Borrar «" + o.nombre + "»? No se puede deshacer.")) return;
         objetos.splice(i, 1);
@@ -369,9 +375,17 @@
   pintarObjetos();
 
   /* ================= Visor ================= */
-  if (!window.maplibregl || !window.pmtiles || !window.KIT_MAPA) {
-    estado("El visor no funciona en este navegador. Usa la búsqueda, el callejero PDF y las fichas.");
+  function usarIndiceSinVisor() {
+    estado("Mapa no disponible. Puedes buscar por nombre.");
     $("d-abrir").hidden = true;
+    $("aviso-visor").hidden = false;
+    document.body.classList.add("solo-indice");
+    $("ayuda-modo").textContent = "Puedes importar o exportar las marcas y rutas guardadas.";
+    pintarObjetos();
+    if (ultimos && ultimos.length) mostrar(ultimos, $("estado-busqueda").textContent);
+  }
+  if (!window.maplibregl || !window.pmtiles || !window.KIT_MAPA) {
+    usarIndiceSinVisor();
     return;
   }
   function b64(s) { var bin = atob(s), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; }
@@ -582,7 +596,12 @@
     return p.getHeader().then(function () {
       protocolo.add(p);
       clave = p.source.getKey();
-      crearMapa();
+      try {
+        crearMapa();
+      } catch (error) {
+        usarIndiceSinVisor();
+        return;
+      }
       estado("Cargando " + desc + "…");
       $("d-abrir").open = false;
     });

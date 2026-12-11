@@ -43,6 +43,10 @@
   .lateral { flex: 0 1 43%; min-height: 0; width: auto; max-width: none; padding-bottom: .6rem; border-right: 0; border-bottom: 1px solid var(--linea); }
   .zona-mapa { min-height: 0; }
 }
+.solo-indice .zona-mapa, .solo-indice #form-cerca, .solo-indice #d-capas, .solo-indice #d-coord,
+.solo-indice #b-marca, .solo-indice #b-ruta, .solo-indice #b-marca-centro { display: none; }
+.solo-indice .lateral { flex: 1; width: auto; max-width: none; }
+
 /* Impresión de la vista */
 #impresion { display: none; }
 @media print {

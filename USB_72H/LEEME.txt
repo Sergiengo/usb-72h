@@ -29,6 +29,9 @@ USB 72H - KIT DE EMERGENCIA SIN INTERNET (ESPAÑA)
      y guarda el archivo en el USB. En el otro equipo usa «Importar
      GPX o GeoJSON». Para el papel, pulsa «Imprimir vista».
 
+   Si el equipo no puede dibujar el mapa, el buscador todavía
+   permite consultar nombres y coordenadas sin conexión.
+
 5. Si el navegador no funciona, abre directamente estos PDF:
    - imprimir\ficha-1-primeras-24-horas.pdf
    - imprimir\ficha-3-plan-familiar-radio.pdf (para rellenar a mano)
