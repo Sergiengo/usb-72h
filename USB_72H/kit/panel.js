@@ -99,6 +99,7 @@
     $("z-radio-mas").href = R ? "kit/radio.html#p=" + encodeURIComponent(p.p) : "kit/datos/radio-fm.txt";
     $("z-radio-mas").textContent = R ? "Todas las emisoras de tu provincia" : "Abrir el listado de frecuencias en texto simple";
     $("z-mapa").href = "kit/mapas.html#12/" + p.lat.toFixed(4) + "/" + p.lon.toFixed(4);
+    $("z-mapa").textContent = "Abrir el mapa en " + p.cap;
   }
   $("provincia").value = leer("provincia", "");
   $("provincia").addEventListener("change", function () {
