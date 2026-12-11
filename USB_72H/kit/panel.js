@@ -36,8 +36,13 @@
     $("reloj").textContent = hm(a);
     actualizarSol(a);
     $("fecha").textContent = a.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  }
+  function actualizarRed() {
     $("b-red").innerHTML = navigator.onLine ? 'Red del equipo: <span class="ok">activa</span> (no garantiza internet)' : 'Red del equipo: <span class="mal">sin conexión</span>';
   }
+  window.addEventListener("online", actualizarRed);
+  window.addEventListener("offline", actualizarRed);
+  actualizarRed();
   if (navigator.getBattery) {
     navigator.getBattery().then(function (b) {
       function pinta() {
