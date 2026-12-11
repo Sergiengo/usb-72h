@@ -274,7 +274,7 @@
       var li = el("li");
       var c = o.tipo === "marca" ? o.coords : o.coords[0];
       li.appendChild(el("span", (o.tipo === "marca" ? "◆ " : "➜ ") + o.nombre +
-        (o.tipo === "ruta" ? " — " + G.textoDistancia(largo(o.coords)) : " — " + G.textoUtm(c[0], c[1]))));
+        (o.tipo === "ruta" ? " — " + G.textoDistancia(largo(o.coords)) + " por los tramos dibujados" : " — " + G.textoUtm(c[0], c[1]))));
       var verGuardado = boton("Ver", function () {
         conMapa(o.nombre, function () {
           if (o.tipo === "marca") mapa.flyTo({ center: o.coords, zoom: Math.max(mapa.getZoom(), 15) });
