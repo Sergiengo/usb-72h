@@ -98,9 +98,10 @@
     items.forEach(function (it) {
       var li = el("li");
       li.appendChild(el("span", it.txt));
-      if ($("d-abrir").hidden) {
+      if (!listo) {
         li.appendChild(el("span", " · Latitud " + it.lat.toFixed(5) + ", longitud " + it.lon.toFixed(5)));
-      } else {
+      }
+      if (!$("d-abrir").hidden) {
         li.appendChild(boton("Ver", function () { ver(it); }));
       }
       ol.appendChild(li);
