@@ -51,6 +51,10 @@ Prueba en Chrome para Windows con perfil temporal, red desactivada en el navegad
 
 En Chrome sin red se importó un GPX con una marca y dos tramos separados. Se descargaron las copias GPX y GeoJSON desde el visor y cada archivo se abrió en un perfil vacío. Al recargar se conservaron los nombres, las coordenadas y los tramos. Un GPX con una coordenada ausente dejó intacta la lista previa. Al simular un fallo de escritura en el navegador apareció el aviso para exportar antes de cerrar.
 
+## Vista del mapa en papel
+
+En Chrome sin red se abrió el archivo de España, se giró el mapa 45° y se generó un PDF A4 con el estilo de impresión. Se comprobaron la orientación escrita y los píxeles de la cruz central y la escala en la imagen imprimible.
+
 ## Comprobaciones adicionales
 
 - PDF: `ficha-1`, `ficha-2` y `ficha-3` de 1 página cada una; `callejero` de Gandia, 23 páginas. Al imprimir, el estilo oscuro pasa a blanco y negro.
@@ -62,7 +66,7 @@ En Chrome sin red se importó un GPX con una marca y dos tramos separados. Se de
 - **USB físico:** no se ha probado en un USB físico. La prueba se hizo en el disco del equipo, en otra ruta. La lectura del mapa desde un USB lento puede ser más lenta.
 - **Desconexión real** del Wi-Fi o del cable: no se hizo; la red se bloqueó en el navegador.
 - **Doble clic manual** con el navegador predeterminado.
-- Imprimir la vista del mapa y el botón «Mi posición» (necesita GPS o red).
+- Botón «Mi posición» en un dispositivo con GPS.
 - Firefox, Safari, macOS, Linux, Android, iOS y equipos antiguos o sin WebGL.
 - Lectores de pantalla.
 - Impresión real en papel (solo PDF).

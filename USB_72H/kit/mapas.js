@@ -511,10 +511,31 @@
     d.appendChild(el("h1", "USB 72H · Mapa · " + new Date().toLocaleDateString("es-ES")));
     var img = el("img");
     img.alt = "Vista del mapa";
-    img.src = mapa.getCanvas().toDataURL("image/png");
+    var original = mapa.getCanvas();
+    var copia = document.createElement("canvas");
+    copia.width = original.width;
+    copia.height = original.height;
+    var ctx = copia.getContext("2d");
+    ctx.drawImage(original, 0, 0);
+    ctx.scale(copia.width / original.clientWidth, copia.height / original.clientHeight);
+    var x = original.clientWidth / 2, y = original.clientHeight / 2;
+    ctx.beginPath();
+    ctx.moveTo(x - 8, y); ctx.lineTo(x + 8, y);
+    ctx.moveTo(x, y - 8); ctx.lineTo(x, y + 8);
+    ctx.lineWidth = 4; ctx.strokeStyle = "white"; ctx.stroke();
+    ctx.lineWidth = 2; ctx.strokeStyle = "black"; ctx.stroke();
+    var escala = $("mapa").querySelector(".maplibregl-ctrl-scale");
+    if (escala && escala.offsetWidth && escala.textContent) {
+      var ancho = escala.offsetWidth, base = original.clientHeight - 12;
+      ctx.fillStyle = "white"; ctx.fillRect(10, base - 23, ancho + 8, 26);
+      ctx.fillStyle = "black"; ctx.font = "14px sans-serif";
+      ctx.fillText(escala.textContent, 14, base - 7);
+      ctx.fillRect(14, base - 2, ancho, 2);
+    }
+    img.src = copia.toDataURL("image/png");
     d.appendChild(img);
     var t = el("table"), filas = [["Centro (cruz)", c[1].toFixed(5) + ", " + c[0].toFixed(5) + " · " + G.textoUtm(c[0], c[1])],
-      ["Escala", "Mira la barra de escala del mapa. Norte arriba si la brújula marca norte."],
+      ["Orientación", "Dirección del borde superior: " + Math.round((mapa.getBearing() + 360) % 360) % 360 + "° desde el norte."],
       ["Datos", "© colaboradores de OpenStreetMap (ODbL) · Protomaps"]];
     filas.forEach(function (f) { var tr = el("tr"); tr.appendChild(el("th", f[0])); tr.appendChild(el("td", f[1])); t.appendChild(tr); });
     d.appendChild(t);

@@ -9,20 +9,31 @@ USB 72H - KIT DE EMERGENCIA SIN INTERNET (ESPAÑA)
    - Pulsa con el botón derecho en EMPIEZA_AQUI.html.
    - Elige "Abrir con" y elige un navegador (Edge o Chrome).
 
-3. Mapa de España:
-   - En el panel, pulsa "Mapa táctico".
-   - Pulsa el botón para elegir archivo.
-   - Elige mapas\espana\espana.pmtiles (2,42 GB).
-   - Hay que elegirlo cada vez que abres la página.
+3. Prepara una copia de tu plan familiar antes de necesitarla.
+   - En el panel, abre «Mi plan». Acuerda dos lugares de encuentro,
+     un contacto fuera de la zona y quién ayuda a cada persona.
+   - En «Kit de 72 horas», marca lo que ya tienes preparado.
+   - Pulsa «Imprimir mi plan y la lista pendiente». Comprueba los
+     datos en la vista previa. Puedes volver al panel con «Cancelar».
+   - El plan se guarda en ese navegador. Si cambias de equipo,
+     lleva la copia en papel o el PDF que hayas guardado.
 
-4. Si el navegador no funciona, usa los PDF:
+4. Prepara un mapa de tu zona.
+   - En el panel, pulsa «Mapa táctico». Elige el archivo
+     mapas\espana\espana.pmtiles (2,42 GB) cuando lo pida.
+   - Busca tu municipio, centra el mapa en el lugar acordado y
+     pulsa «Marca en la cruz». Ponle un nombre que todos reconozcan.
+   - Para llevar las marcas a otro equipo, pulsa «Exportar GeoJSON»
+     y guarda el archivo en el USB. En el otro equipo usa «Importar
+     GPX o GeoJSON». Para el papel, pulsa «Imprimir vista».
+
+5. Si el navegador no funciona, abre directamente estos PDF:
    - imprimir\ficha-1-primeras-24-horas.pdf
-   - imprimir\ficha-2-mapa-local.pdf (ejemplo: Gandia)
-   - imprimir\ficha-3-plan-familiar-radio.pdf
-   - mapas\gandia-safor\callejero.pdf (ejemplo: Gandia)
-
-5. Imprime las tres fichas cuando tengas electricidad.
-   El USB necesita un equipo con batería. El papel no.
+   - imprimir\ficha-3-plan-familiar-radio.pdf (para rellenar a mano)
+   - imprimir\ficha-2-mapa-local.pdf (ejemplo de Gandia)
+   - mapas\gandia-safor\callejero.pdf (callejero de Gandia)
+   Si vives en otro municipio, imprime tu zona con el paso 4.
+   Guarda el papel en un lugar que conozca toda la familia.
 
 6. El archivo del mapa ocupa 2,42 GB. Cabe en un USB con formato
    FAT32, exFAT o NTFS (FAT32 admite archivos de hasta 4 GB).
