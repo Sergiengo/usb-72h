@@ -20,6 +20,7 @@ Fecha de consulta de todas las fuentes: 11/12/2026. La misma información está 
 | 12 | 88 años de onda media · `www.rtve.es/play/audios/amigos-de-la-onda-corta/amigos-onda-corta-88-anos-onda-media-26/16981902/` | RTVE · España | 14/03/2026 | Cierre de RNE en onda media |
 | 13 | Emisoras FM autonómicas, un archivo por comunidad · `digital.gob.es/telecomunicaciones-infraestructuras-digitales/areas-interes/espectro-radioelectrico/servicio-radiodifusion-sonora-tv/estaciones-radiodifusion-fm/fm-autonomico` | Mismo ministerio · España | 2015 a 25/11/2026 según la comunidad | Radio autonómica de 13 comunidades |
 | 14 | Public Warning System (ES-Alert) · `www.proteccioncivil.es/coordinacion/redes/ran/public-warning-system` | Protección Civil, Ministerio del Interior · España | Sin fecha | Alertas en el móvil |
+| 15 | Emergencias en lenguaje fácil · `www.madrid.es/UnidadesDescentralizadas/BomberosWeb/Publicaciones/Tripticoprevencion/Triptico_emergencias_en_lenguaje_facil_V2.3.pdf` | Bomberos del Ayuntamiento de Madrid | Consulta 11/12/2026 | Incendio en casa y humo en la escalera |
 
 **Sin fuente oficial verificada (indicado en cada ficha):** orientación sin GPS, señales, encender y apagar un fuego pequeño. **Criterio propio del kit:** linterna antes que velas; no usar hornillos, braseros ni generadores en interiores; no comer plantas ni setas sin identificación experta.
 
