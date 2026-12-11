@@ -188,6 +188,13 @@ try {
   await dibuja();
   const shot2 = await cdp("Page.captureScreenshot", { format: "png" });
   fs.writeFileSync(path.join(informeDir, `captura-mapa-${nombre}.png`), Buffer.from(shot2.result.data, "base64"));
+  for (const [width, height] of [[320, 568], [740, 360]]) {
+    await cdp("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
+    await evalua("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))");
+    const visible = await evalua('(() => { const r = kitMapa.getCanvas().getBoundingClientRect(); return r.width >= 200 && r.height >= 180 && r.top >= 0 && Math.round(r.bottom) <= innerHeight && document.documentElement.scrollWidth <= innerWidth; })()');
+    ok("Mapa visible con las herramientas a " + width + " × " + height, visible === true);
+  }
+  await cdp("Emulation.clearDeviceMetricsOverride");
   await ir(pathToFileURL(path.join(usb, "EMPIEZA_AQUI.html")).href);
   const shot3 = await cdp("Page.captureScreenshot", { format: "png" });
   fs.writeFileSync(path.join(informeDir, `captura-panel-${nombre}.png`), Buffer.from(shot3.result.data, "base64"));

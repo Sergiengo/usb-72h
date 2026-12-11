@@ -32,11 +32,16 @@
 .maplibregl-ctrl-scale { background: rgba(12,14,11,0.8) !important; border-radius: 0 0 6px 6px; color: #fff !important; border-color: #fff !important; font-family: var(--mono); }
 .maplibregl-ctrl-attrib { background: rgba(0,0,0,0.7) !important; color: #ddd; }
 .maplibregl-ctrl-attrib a { color: #ddd; }
-@media (max-width: 50rem) {
-  .pagina-mapa { height: auto; overflow: visible; }
+@media screen and (max-width: 50rem) {
+  .pagina-mapa { height: 100vh; height: 100dvh; }
+  .lateral { min-width: 0; overflow-wrap: anywhere; }
+  .lateral input { max-width: 100%; }
+  .resultados button, .objetos button { min-height: 2rem; }
+}
+@media screen and (max-width: 50rem) and (orientation: portrait) {
   .tactico { flex-direction: column; }
-  .lateral { width: auto; max-width: none; border-right: 0; }
-  .zona-mapa { height: 75vh; }
+  .lateral { flex: 0 1 43%; min-height: 0; width: auto; max-width: none; padding-bottom: .6rem; border-right: 0; border-bottom: 1px solid var(--linea); }
+  .zona-mapa { min-height: 0; }
 }
 /* Impresión de la vista */
 #impresion { display: none; }

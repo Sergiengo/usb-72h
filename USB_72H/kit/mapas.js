@@ -155,12 +155,20 @@
   $("form-buscar").addEventListener("submit", buscar);
   $("form-cerca").addEventListener("submit", buscarCerca);
   var pendiente = null;
-  function ver(it) {
-    if (!listo) { pendiente = it; estado("Abre el mapa (paso 1). Después se mostrará: " + it.nombre + "."); $("archivo").focus(); return; }
-    mapa.flyTo({ center: [it.lon, it.lat], zoom: it.zoom });
-    new maplibregl.Popup().setLngLat([it.lon, it.lat]).setText(it.txt).addTo(mapa);
+  function conMapa(nombre, mostrarLugar) {
+    if (listo) { mostrarLugar(); return; }
+    if ($("d-abrir").hidden) { estado("Visor no disponible. Usa la búsqueda o las fichas en papel."); return; }
+    pendiente = mostrarLugar;
+    estado("Abre el mapa (paso 1). Después se mostrará: " + nombre + ".");
+    $("d-abrir").open = true;
+    $("archivo").focus();
   }
-
+  function ver(it) {
+    conMapa(it.nombre, function () {
+      mapa.flyTo({ center: [it.lon, it.lat], zoom: it.zoom });
+      new maplibregl.Popup().setLngLat([it.lon, it.lat]).setText(it.txt).addTo(mapa);
+    });
+  }
   /* ================= Marcas y rutas ================= */
   var objetos = leer("objetos", []); // {tipo:"marca"|"ruta", nombre, coords}
   var modo = null, ruta = [];
@@ -176,13 +184,14 @@
       li.appendChild(el("span", (o.tipo === "marca" ? "◆ " : "➜ ") + o.nombre +
         (o.tipo === "ruta" ? " — " + G.textoDistancia(largo(o.coords)) : " — " + G.textoUtm(c[0], c[1]))));
       li.appendChild(boton("Ver", function () {
-        if (!listo) return;
-        if (o.tipo === "marca") mapa.flyTo({ center: o.coords, zoom: Math.max(mapa.getZoom(), 15) });
-        else {
-          var b = new maplibregl.LngLatBounds(o.coords[0], o.coords[0]);
-          o.coords.forEach(function (p) { b.extend(p); });
-          mapa.fitBounds(b, { padding: 60 });
-        }
+        conMapa(o.nombre, function () {
+          if (o.tipo === "marca") mapa.flyTo({ center: o.coords, zoom: Math.max(mapa.getZoom(), 15) });
+          else {
+            var b = new maplibregl.LngLatBounds(o.coords[0], o.coords[0]);
+            o.coords.forEach(function (p) { b.extend(p); });
+            mapa.fitBounds(b, { padding: 60 });
+          }
+        });
       }));
       li.appendChild(boton("Borrar", function () {
         if (!confirm("¿Borrar «" + o.nombre + "»? No se puede deshacer.")) return;
@@ -468,7 +477,7 @@
         });
         $("ayuda-modo").textContent = "Pulsa «+ Marca» y toca el mapa. Con teclado, mueve el mapa con las flechas y pulsa «Marca en la cruz».";
         estado("Mapa listo. Acerca con + y −, la rueda o los dedos. Flechas para mover.");
-        if (pendiente) { ver(pendiente); pendiente = null; }
+        if (pendiente) { pendiente(); pendiente = null; }
       }
     });
     mapa.on("moveend", function () {

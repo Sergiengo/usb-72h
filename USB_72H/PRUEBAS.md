@@ -55,6 +55,10 @@ En Chrome sin red se recorrieron las 52 opciones de «Mi zona». Cada enlace abr
 
 En Chrome sin red se importó un GPX con una marca y dos tramos separados. Se descargaron las copias GPX y GeoJSON desde el visor y cada archivo se abrió en un perfil vacío. Al recargar se conservaron los nombres, las coordenadas y los tramos. Un GPX con una coordenada ausente dejó intacta la lista previa. Al simular un fallo de escritura en el navegador apareció el aviso para exportar antes de cerrar.
 
+## Mapa en pantallas estrechas
+
+En Chrome de escritorio sin red, con interacción táctil emulada, se abrió el archivo de España, se buscó Gandia y se guardó una marca en la cruz. Se comprobó que el mapa y las herramientas eran accesibles a 320 × 568, 360 × 740 y 740 × 360 píxeles. Al volver a abrir la página, «Ver» llevó al selector de archivo y, tras elegir el mapa, a la marca guardada.
+
 ## Vista del mapa en papel
 
 En Chrome sin red se abrió el archivo de España, se giró el mapa 45° y se generó un PDF A4 con el estilo de impresión. Se comprobaron la orientación escrita y los píxeles de la cruz central y la escala en la imagen imprimible.
