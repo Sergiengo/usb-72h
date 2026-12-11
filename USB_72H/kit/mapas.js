@@ -112,16 +112,29 @@
     var archivos = ids.filter(function (id) { return !celdas[id]; }).map(function (id) { return id + ".js"; });
     return archivos.length ? " Búsqueda incompleta. Vuelve a copiar desde el kit original estos archivos de mapas/espana/indice/ y repite la búsqueda: " + archivos.join(", ") + "." : "";
   }
-  function buscar() {
+  function buscar(elegida) {
     var turno = ++ultimaBusqueda;
     if (!L) return;
     var bruto = $("q").value, partes = bruto.split(","), q = norm(partes[0]), sitio = norm(partes.slice(1).join(" "));
+    var selector = $("localidad-calle");
+    $("elegir-localidad").hidden = true;
+    selector.replaceChildren();
     if (!q) { mostrar([], "Escribe un nombre."); return; }
     var base = null;
     if (sitio) {
-      var cand = buscarLugares(sitio, 1);
+      var cand = buscarLugares(sitio, Infinity);
       if (!cand.length) { mostrar([], "No encuentro el lugar «" + partes.slice(1).join(",").trim() + "»."); return; }
       base = cand[0];
+      var iguales = cand.filter(function (i) { return claves[i] === claves[base]; });
+      if (iguales.length > 1) {
+        if (iguales.includes(elegida)) base = elegida;
+        iguales.forEach(function (i) {
+          var l = L.l[i];
+          selector.add(new Option(l[0] + " · " + L.tipos[l[1]] + " · " + l[2].toFixed(5) + ", " + l[3].toFixed(5), i));
+        });
+        selector.value = String(base);
+        $("elegir-localidad").hidden = false;
+      }
     }
     var c = base !== null ? [L.l[base][3], L.l[base][2]] : centro();
     mostrar([], "Buscando…");
@@ -196,7 +209,8 @@
       mostrar(res, mensaje + avisoIndice(ids));
     });
   }
-  $("form-buscar").addEventListener("submit", buscar);
+  $("form-buscar").addEventListener("submit", function () { buscar(); });
+  $("localidad-calle").addEventListener("change", function () { buscar(Number(this.value)); });
   $("form-cerca").addEventListener("submit", buscarCerca);
   var pendiente = null;
   function conMapa(nombre, mostrarLugar) {

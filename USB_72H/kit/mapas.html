@@ -41,6 +41,9 @@
       <p class="etiqueta">Puedes buscar localidades sin abrir el mapa. Para una calle escribe «calle, pueblo».</p>
       <button type="submit" id="btn-buscar">Buscar</button>
     </form>
+    <label id="elegir-localidad" class="campo" hidden>Hay varias localidades con ese nombre. Elige dónde buscar la calle.
+      <select id="localidad-calle"></select>
+    </label>
     <form id="form-cerca" onsubmit="return false">
       <label class="campo" for="cat">Buscar cerca de la cruz del mapa abierto</label>
       <select id="cat"></select>
