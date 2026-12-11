@@ -25,6 +25,8 @@ USB 72H - KIT DE EMERGENCIA SIN INTERNET (ESPAÑA)
      mapas\espana\espana.pmtiles (2,42 GB) cuando lo pida.
    - Busca tu municipio, centra el mapa en el lugar acordado y
      pulsa «Marca en la cruz». Ponle un nombre que todos reconozcan.
+   - Si ya tienes la latitud y la longitud, ve a «5 · Coordenadas»,
+     introduce los dos números y pulsa «Ir a las coordenadas».
    - Para llevar las marcas a otro equipo, pulsa «Exportar GeoJSON»
      y guarda el archivo en el USB. En el otro equipo usa «Importar
      GPX o GeoJSON». Para el papel, pulsa «Imprimir vista».

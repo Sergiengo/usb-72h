@@ -59,6 +59,10 @@ En Chrome sin red se recorrieron las 52 opciones de «Mi zona». Cada enlace abr
 
 Se cotejaron las 1.529 entradas del listado en texto con los datos del visor, comparando provincia, frecuencia, red y repetidor. Se abrió el archivo completo desde el panel y la guía de radio con Chrome y Edge sin red y con JavaScript desactivado.
 
+## Localizar un punto por coordenadas
+
+En Chrome y Edge sin red se introdujeron las coordenadas de Las Palmas con coma decimal antes de elegir el mapa. Al abrir el archivo se centró el punto indicado y se guardó una marca con la misma latitud y longitud. Se repitió la búsqueda en Madrid con punto decimal. Al intercambiar latitud y longitud, introducir letras o usar dos separadores, el visor mostró un aviso y mantuvo la vista anterior.
+
 ## Ruta en curso
 
 En Chrome y Edge sin red se dibujó una ruta de dos puntos, se pasó a «+ Marca» y se nombró un punto de encuentro. Al continuar la ruta se conservaron los dos puntos y la distancia. Se canceló el diálogo del nombre, se añadió y quitó un tercer punto y se guardó la ruta. Al descartar otro borrador y recargar, la marca y la ruta guardadas seguían disponibles.

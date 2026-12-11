@@ -88,7 +88,15 @@
   </details>
 
   <details open id="d-coord">
-    <summary>5 · Coordenadas de la cruz</summary>
+    <summary>5 · Coordenadas</summary>
+    <form id="form-coordenadas">
+      <label class="campo">Latitud en grados decimales<input id="ir-lat" type="text" required placeholder="Ejemplo: 40,4168"></label>
+      <label class="campo">Longitud en grados decimales<input id="ir-lon" type="text" required placeholder="Ejemplo: -3,7038"></label>
+      <p class="etiqueta">Copia el signo de cada número. Se admite punto o coma decimal.</p>
+      <button type="submit">Ir a las coordenadas</button>
+    </form>
+    <p id="aviso-coordenadas" role="status"></p>
+    <h3>Centro de la cruz</h3>
     <p class="coord"><span class="etiqueta">Lat, lon</span><br><span id="c-dec">—</span></p>
     <p class="coord"><span class="etiqueta">Grados</span><br><span id="c-gms">—</span></p>
     <p class="coord"><span class="etiqueta">UTM (WGS84)</span><br><span id="c-utm">—</span></p>

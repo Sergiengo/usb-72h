@@ -492,6 +492,29 @@
   }
 
   /* Coordenadas de la cruz */
+  var limitesVisor = [[-22, 25], [8, 46]];
+  function decimal(campo) {
+    var valor = campo.value.trim().replace(",", ".");
+    return /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(valor) ? Number(valor) : NaN;
+  }
+  $("form-coordenadas").addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    var lat = decimal($("ir-lat")), lon = decimal($("ir-lon"));
+    var aviso = $("aviso-coordenadas");
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+      aviso.textContent = "Escribe un número decimal en cada campo. Ejemplo: latitud 40,4168 y longitud -3,7038.";
+      return;
+    }
+    if (lat < limitesVisor[0][1] || lat > limitesVisor[1][1] || lon < limitesVisor[0][0] || lon > limitesVisor[1][0]) {
+      aviso.textContent = "El punto queda fuera de los límites del visor. Comprueba el orden y los signos.";
+      return;
+    }
+    aviso.textContent = "";
+    conMapa("el punto indicado", function () {
+      mapa.jumpTo({ center: [lon, lat], zoom: 16 });
+      aviso.textContent = "Punto localizado. Para guardarlo usa «Marca en la cruz».";
+    });
+  });
   function coords() {
     if (!mapa) return;
     var c = centro();
@@ -506,7 +529,7 @@
     var inicio = leer("vista", { c: [-3.7038, 40.4168], z: 6 });
     mapa = new maplibregl.Map({
       container: "mapa", style: estilo(), center: inicio.c, zoom: inicio.z, hash: true,
-      minZoom: 4, maxZoom: 19, maxBounds: [[-22, 25], [8, 46]], attributionControl: { compact: false },
+      minZoom: 4, maxZoom: 19, maxBounds: limitesVisor, attributionControl: { compact: false },
       canvasContextAttributes: { preserveDrawingBuffer: true }
     });
     window.kitMapa = mapa; // para pruebas automáticas
