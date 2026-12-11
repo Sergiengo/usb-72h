@@ -243,23 +243,24 @@
     return { type: "FeatureCollection", features: f };
   }
   function ponModo(m) {
-    modo = modo === m ? null : m;
+    modo = m;
     $("b-marca").setAttribute("aria-pressed", modo === "marca");
     $("b-ruta").setAttribute("aria-pressed", modo === "ruta");
-    $("ruta-actual").hidden = modo !== "ruta";
+    $("ruta-actual").hidden = modo !== "ruta" && !ruta.length;
+    $("b-ruta").textContent = modo !== "ruta" && ruta.length ? "Continuar ruta" : "+ Ruta";
     $("b-punto-centro").hidden = modo !== "ruta";
     $("ayuda-modo").textContent = modo === "marca" ? "Toca el mapa donde quieres la marca. O usa «Marca en la cruz»." :
       modo === "ruta" ? "Toca el mapa para añadir puntos. O mueve el mapa y pulsa «Punto en la cruz». Al terminar, «Guardar ruta»." :
       "Pulsa «+ Marca» o «+ Ruta».";
     if (mapa) mapa.getCanvas().style.cursor = modo ? "crosshair" : "";
-    if (modo !== "ruta") { ruta = []; pintarRuta(); }
+    pintarRuta();
   }
   function nuevaMarca(c) {
     var nombre = prompt("Nombre de la marca:", "Marca " + (objetos.filter(function (o) { return o.tipo === "marca"; }).length + 1));
     if (nombre === null) return;
     objetos.push({ tipo: "marca", nombre: nombre.trim() || "Marca", coords: [+c[0].toFixed(6), +c[1].toFixed(6)] });
     guardarObjetos();
-    if (modo === "marca") ponModo("marca");
+    if (modo === "marca") ponModo(null);
   }
   function pintarRuta() {
     var ol = $("ruta-tramos");
@@ -268,23 +269,29 @@
       var r = G.rumbo(ruta[i - 1], ruta[i]);
       ol.appendChild(el("li", G.textoDistancia(G.distancia(ruta[i - 1], ruta[i])) + " · rumbo " + Math.round(r) + "° " + G.cardinal(r)));
     }
+    $("b-terminar").disabled = ruta.length < 2;
+    $("b-deshacer").disabled = !ruta.length;
     $("ruta-total").textContent = "Total: " + G.textoDistancia(largo(ruta)) + " · " + ruta.length + " puntos";
     if (listo && mapa.getSource("objetos")) mapa.getSource("objetos").setData(geoObjetos());
   }
   function puntoRuta(c) { ruta.push([+c[0].toFixed(6), +c[1].toFixed(6)]); pintarRuta(); }
-  $("b-marca").addEventListener("click", function () { ponModo("marca"); });
-  $("b-ruta").addEventListener("click", function () { ponModo("ruta"); });
+  $("b-marca").addEventListener("click", function () { ponModo(modo === "marca" ? null : "marca"); });
+  $("b-ruta").addEventListener("click", function () { ponModo(modo === "ruta" ? null : "ruta"); });
   $("b-marca-centro").addEventListener("click", function () { nuevaMarca(centro()); });
   $("b-punto-centro").addEventListener("click", function () { puntoRuta(centro()); });
-  $("b-deshacer").addEventListener("click", function () { ruta.pop(); pintarRuta(); });
-  $("b-cancelar").addEventListener("click", function () { ponModo("ruta"); });
+  $("b-deshacer").addEventListener("click", function () { ruta.pop(); ponModo(modo); });
+  function cerrarBorrador() {
+    ruta = [];
+    ponModo(modo === "ruta" ? null : modo);
+  }
+  $("b-cancelar").addEventListener("click", cerrarBorrador);
   $("b-terminar").addEventListener("click", function () {
     if (ruta.length < 2) { alert("Una ruta necesita al menos 2 puntos."); return; }
     var nombre = prompt("Nombre de la ruta:", "Ruta " + (objetos.filter(function (o) { return o.tipo === "ruta"; }).length + 1));
     if (nombre === null) return;
     objetos.push({ tipo: "ruta", nombre: nombre.trim() || "Ruta", coords: ruta.slice() });
     guardarObjetos();
-    ponModo("ruta");
+    cerrarBorrador();
   });
 
   /* Exportar e importar */

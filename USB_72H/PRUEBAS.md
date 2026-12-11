@@ -57,6 +57,10 @@ En Chrome y Edge sin conexión, a 320 píxeles de ancho, se activó «Solo pendi
 
 En Chrome sin red se recorrieron las 52 opciones de «Mi zona». Cada enlace abrió la ficha de radio con la provincia correcta y frecuencias en MHz. Con Madrid seleccionado, el PDF del plan incluyó las tres frecuencias que mostraba el panel y solo los artículos pendientes. Tras quitar la provincia, el siguiente PDF omitió las emisoras anteriores. La prueba comprueba la navegación y el contenido impreso. La recepción depende del lugar y se comprueba con un receptor.
 
+## Ruta en curso
+
+En Chrome y Edge sin red se dibujó una ruta de dos puntos, se pasó a «+ Marca» y se nombró un punto de encuentro. Al continuar la ruta se conservaron los dos puntos y la distancia. Se canceló el diálogo del nombre, se añadió y quitó un tercer punto y se guardó la ruta. Al descartar otro borrador y recargar, la marca y la ruta guardadas seguían disponibles.
+
 ## Copia de marcas y rutas
 
 En Chrome sin red se importó un GPX con una marca y dos tramos separados. Se descargaron las copias GPX y GeoJSON desde el visor y cada archivo se abrió en un perfil vacío. Al recargar se conservaron los nombres, las coordenadas y los tramos. Un GPX con una coordenada ausente dejó intacta la lista previa. Al simular un fallo de escritura en el navegador apareció el aviso para exportar antes de cerrar.

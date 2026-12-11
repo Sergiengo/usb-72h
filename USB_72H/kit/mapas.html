@@ -61,12 +61,13 @@
       <button type="button" id="b-punto-centro" disabled hidden>Punto en la cruz</button>
     </div>
     <div id="ruta-actual" hidden>
-      <p class="dato" id="ruta-total">0 m</p>
+      <p class="etiqueta">Ruta sin guardar. Guárdala antes de cerrar el mapa.</p>
+      <p class="dato" id="ruta-total" role="status">0 m</p>
       <ol id="ruta-tramos" class="tramos"></ol>
       <div class="fila">
         <button type="button" id="b-deshacer">Quitar último punto</button>
         <button type="button" id="b-terminar">Guardar ruta</button>
-        <button type="button" id="b-cancelar">Cancelar</button>
+        <button type="button" id="b-cancelar">Descartar borrador</button>
       </div>
     </div>
     <h3>Mis marcas y rutas</h3>

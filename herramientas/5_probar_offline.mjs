@@ -178,6 +178,10 @@ try {
   await evalua("window.prompt=()=> 'Prueba';window.confirm=()=>true;window.alert=()=>{};document.getElementById('b-marca-centro').click();true");
   await evalua("document.getElementById('b-ruta').click();document.getElementById('b-punto-centro').click();kitMapa.jumpTo({center:kitMapa.getCenter().toArray().map((v,i)=>v+(i?0.002:0.003))});document.getElementById('b-punto-centro').click();true");
   const tramo = await evalua("document.getElementById('ruta-total').textContent");
+  await evalua("document.getElementById('b-marca').click();true");
+  const pausa = await evalua("document.getElementById('b-ruta').textContent === 'Continuar ruta' && !document.getElementById('ruta-actual').hidden");
+  await evalua("document.getElementById('b-ruta').click();true");
+  ok("Cambiar a marca y retomar conserva los puntos de la ruta", pausa && await evalua("document.getElementById('ruta-total').textContent") === tramo);
   await evalua("document.getElementById('b-terminar').click();true");
   const objs = await evalua("[...document.querySelectorAll('#lista-objetos li')].map(l=>l.firstChild.textContent)");
   ok("Marca y ruta guardadas (con distancia)", objs.length === 2 && /Total: \d/.test(tramo), JSON.stringify(objs) + " · " + tramo);
