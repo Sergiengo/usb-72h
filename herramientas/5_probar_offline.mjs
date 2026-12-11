@@ -135,6 +135,9 @@ try {
   await espera(1500);
   const buscar = async (q) => { await evalua(`document.getElementById('q').value=${JSON.stringify(q)};document.getElementById('btn-buscar').click();true`);
     for (let i = 0; i < 40; i++) { await espera(250); const n = await evalua("document.querySelectorAll('#resultados li').length"); if (n) return n; } return 0; };
+  await evalua("document.getElementById('cat').value='farmacia';document.getElementById('btn-cerca').click();true");
+  const sinCentro = await evalua("document.querySelector('#c-dec').textContent === '—' && document.querySelector('#estado-busqueda').textContent.includes('Abre el mapa') && !document.querySelector('#resultados li')");
+  ok("Sin mapa no se presentan coordenadas ni recursos cercanos de otra ciudad", sinCentro);
   const n1 = await buscar("gandia");
   ok("Búsqueda de lugar: 'gandia'", n1 > 0, n1 + " resultados");
   const n2 = await buscar("blasco ibanez, gandia");

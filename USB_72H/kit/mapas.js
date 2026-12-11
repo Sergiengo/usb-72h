@@ -26,22 +26,26 @@
   var existe = {};
   (L ? L.celdas : []).forEach(function (c) { existe[c] = true; });
   window.KIT_CELDA = function (id, datos) { celdas[id] = datos; };
-  function idCelda(lon, lat) { return "c" + Math.floor(lon) + "_" + Math.floor(lat); }
   function cargarCelda(id) {
     if (celdas[id] || !existe[id]) return Promise.resolve();
     if (cargando[id]) return cargando[id];
     cargando[id] = new Promise(function (ok) {
       var s = document.createElement("script");
       s.src = "../mapas/espana/indice/" + id + ".js";
-      s.onload = s.onerror = function () { ok(); };
+      s.onload = s.onerror = function () { delete cargando[id]; s.remove(); ok(); };
       document.head.appendChild(s);
     });
     return cargando[id];
   }
   function cargarAlrededor(lon, lat) {
-    var p = [];
-    for (var dx = -1; dx <= 1; dx++) for (var dy = -1; dy <= 1; dy++) p.push(cargarCelda(idCelda(lon + dx * 0.7, lat + dy * 0.7)));
-    return Promise.all(p);
+    var ids = [];
+    for (var x = Math.floor(lon - 0.7); x <= Math.floor(lon + 0.7); x++) {
+      for (var y = Math.floor(lat - 0.7); y <= Math.floor(lat + 0.7); y++) {
+        var id = "c" + x + "_" + y;
+        if (existe[id]) ids.push(id);
+      }
+    }
+    return Promise.all(ids.map(cargarCelda)).then(function () { return ids; });
   }
   function lugarTxt(i) { return i >= 0 && L ? L.l[i][0] : ""; }
 
@@ -83,7 +87,10 @@
     });
     pintarResultados(items);
   }
+  var ultimaBusqueda = 0;
+  var indiceIncompleto = " Faltan archivos del índice local. Revisa la copia del USB y repite la búsqueda.";
   function buscar() {
+    var turno = ++ultimaBusqueda;
     if (!L) return;
     var bruto = $("q").value, partes = bruto.split(","), q = norm(partes[0]), sitio = norm(partes.slice(1).join(" "));
     if (!q) { mostrar([], "Escribe un nombre."); return; }
@@ -94,8 +101,10 @@
       base = cand[0];
     }
     var c = base !== null ? [L.l[base][3], L.l[base][2]] : centro();
-    estado("Buscando…");
-    cargarAlrededor(c[0], c[1]).then(function () {
+    mostrar([], "Buscando…");
+    var carga = base !== null || listo ? cargarAlrededor(c[0], c[1]) : Promise.resolve([]);
+    carga.then(function (ids) {
+      if (turno !== ultimaBusqueda) return;
       var res = [];
       if (base === null) {
         buscarLugares(q, 40).forEach(function (i) {
@@ -104,13 +113,14 @@
             txt: l[0] + " — " + L.tipos[l[1]] + (l[4] ? " (" + l[4].toLocaleString("es-ES") + " hab.)" : "") });
         });
       }
+      var lugaresN = res.length;
       var pal = q.split(" ");
       // Con «calle, pueblo»: vale si su núcleo cercano es ese pueblo o si está a menos de R km de él
       var radio = base === null ? 0 : [12000, 6000, 3000, 2000, 2000, 2000, 2000][L.l[base][1]];
       var cerca = function (k, iCerca, iLat) {
         return base === null || k[iCerca] === base || G.distancia(c, [k[iLat + 1], k[iLat]]) <= radio;
       };
-      var vistas = Object.keys(celdas);
+      var vistas = ids.filter(function (id) { return celdas[id]; });
       vistas.forEach(function (id) {
         var d = celdas[id];
         d.calles.forEach(function (k) {
@@ -124,21 +134,31 @@
               txt: k[0] + " — " + CATS[k[1]] + " — " + (k[4] || "cerca de " + lugarTxt(k[5])) });
         });
       });
-      var lugaresN = base === null ? Math.min(res.length, 40) : 0;
+
       var resto = res.slice(lugaresN).sort(function (a, b) { return a.d - b.d; });
       res = res.slice(0, lugaresN).concat(resto).slice(0, 150);
-      mostrar(res, res.length ? res.length + " resultados" + (res.length === 150 ? " (los 150 primeros; afina la búsqueda)" : "") +
-        ". Calles y sitios: zona de " + (base !== null ? L.l[base][0] : "la cruz del mapa") + "." : "Sin resultados. Prueba «calle, pueblo».");
+      var zonaTexto = base !== null ? L.l[base][0] : "la cruz del mapa";
+      var alcance = base !== null || listo ? "Calles y sitios: zona de " + zonaTexto + "." :
+        "Localidades de España. Para una calle escribe «calle, pueblo».";
+      var mensaje = res.length ? res.length + " resultados. " + alcance : "Sin resultados. " + alcance;
+      if (res.length === 150) mensaje += " Se muestran los 150 primeros.";
+      if (vistas.length < ids.length) mensaje += indiceIncompleto;
+      mostrar(res, mensaje);
       estado(listo ? "Mapa listo." : "Busca sin mapa. Para ver un resultado, abre el mapa (paso 1).");
     });
   }
   function buscarCerca() {
+    var turno = ++ultimaBusqueda;
+    if (!listo) { mostrar([], "Abre el mapa en el paso 1 y sitúa la cruz donde quieres buscar."); return; }
     var cat = $("cat").value;
     if (!cat) { mostrar([], "Elige qué buscar."); return; }
     var c = centro();
-    cargarAlrededor(c[0], c[1]).then(function () {
+    mostrar([], "Buscando cerca de la cruz…");
+    cargarAlrededor(c[0], c[1]).then(function (ids) {
+      if (turno !== ultimaBusqueda) return;
       var res = [];
-      Object.keys(celdas).forEach(function (id) {
+      ids.forEach(function (id) {
+        if (!celdas[id]) return;
         celdas[id].puntos.forEach(function (k) {
           if (k[1] !== cat) return;
           var d = G.distancia(c, [k[3], k[2]]);
@@ -148,8 +168,11 @@
       });
       res.sort(function (a, b) { return a.d - b.d; });
       res = res.slice(0, 30);
-      mostrar(res, res.length ? "Los " + res.length + " más cercanos a la cruz (distancia en línea recta y dirección)." :
-        "No hay datos de este tipo cerca de la cruz.");
+      var referencia = c[1].toFixed(4) + ", " + c[0].toFixed(4);
+      var mensaje = res.length ? "Los " + res.length + " más cercanos a " + referencia + " (distancia en línea recta y dirección)." :
+        "No hay datos de este tipo cerca de " + referencia + ".";
+      if (ids.some(function (id) { return !celdas[id]; })) mensaje += indiceIncompleto;
+      mostrar(res, mensaje);
     });
   }
   $("form-buscar").addEventListener("submit", buscar);
@@ -449,6 +472,7 @@
 
   /* Coordenadas de la cruz */
   function coords() {
+    if (!mapa) return;
     var c = centro();
     $("c-dec").textContent = c[1].toFixed(5) + ", " + c[0].toFixed(5);
     $("c-gms").textContent = G.gms(c[1], "N", "S") + " · " + G.gms(c[0], "E", "O");
@@ -472,6 +496,7 @@
       capasPropias();
       if (!listo) {
         listo = true;
+        coords();
         ["b-marca", "b-ruta", "b-marca-centro", "b-punto-centro", "b-imprimir"].forEach(function (id) {
           $(id).disabled = false;
         });
@@ -573,5 +598,4 @@
       estado("No se ha podido leer ese archivo. Elige espana.pmtiles. Detalle: " + e.message);
     });
   });
-  coords();
 })();
