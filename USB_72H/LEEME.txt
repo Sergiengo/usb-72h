@@ -47,7 +47,8 @@ USB 72H - KIT DE EMERGENCIA SIN INTERNET (ESPAÑA)
 6. El archivo del mapa ocupa 2,42 GB. Cabe en un USB con formato
    FAT32, exFAT o NTFS (FAT32 admite archivos de hasta 4 GB).
 
-PELIGRO PARA LA VIDA: llama al 112 si hay red.
+PELIGRO PARA LA VIDA: llama al 112 desde un lugar seguro. Indica dónde
+ocurre la emergencia, qué ha pasado y cuántas personas necesitan ayuda.
 Un walkie no llama al 112.
 
 Probado en Windows 10 con Microsoft Edge y Google Chrome (11/12/2026).
