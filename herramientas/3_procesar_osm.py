@@ -3,7 +3,7 @@
   - callejero.html (mapa de Gandia con cuadrícula + índices, para imprimir y PDF)
   - safor.svg / gandia.svg (mapas vectoriales sin conexión)
 
-Uso: python -I 3_procesar_osm.py CARPETA_OSM CARPETA_PAQUETE FECHA_DATOS
+Uso: python -I 3_procesar_osm.py CARPETA_OSM CARPETA_PAQUETE [FECHA_DATOS]
 Datos (c) colaboradores de OpenStreetMap, ODbL 1.0.
 """
 import html
@@ -11,6 +11,7 @@ import json
 import math
 import sys
 from collections import defaultdict
+from datetime import datetime
 from pathlib import Path
 
 GANDIA = dict(s=38.935, w=-0.225, n=39.015, e=-0.135)
@@ -356,13 +357,28 @@ def callejero_html(datos, svg_g, svg_s):
 <p class="aviso">Las farmacias, los centros sanitarios y las tiendas pueden estar cerrados. Una fuente marcada como potable en OpenStreetMap puede no funcionar o no ser segura después de una inundación. Comprueba los avisos de tu ayuntamiento.</p>
 {''.join(bloques)}
 </section>
-<footer class="pie"><p>Generado desde OpenStreetMap el {e(datos['fecha_datos'])}. © colaboradores de OpenStreetMap, ODbL 1.0 (openstreetmap.org/copyright).</p></footer>
+<footer class="pie"><p>Fecha de los datos de OpenStreetMap: {e(datos['fecha_datos'])}. © colaboradores de OpenStreetMap, ODbL 1.0 (openstreetmap.org/copyright).</p></footer>
 </main></body></html>
 """
 
 
+def fecha_de_extractos(carpeta):
+    fechas = []
+    for nombre in ("municipios", "poi", "calles", "gandia_geom", "safor_general"):
+        archivo = carpeta / (nombre + ".json")
+        datos = json.loads(archivo.read_bytes())
+        marca = (datos.get("osm3s") or {}).get("timestamp_osm_base")
+        try:
+            fechas.append(datetime.fromisoformat(marca).date())
+        except (TypeError, ValueError):
+            raise ValueError(f"{archivo.name} carece de fecha OSM válida. Indica FECHA_DATOS si la conoces.") from None
+    primera, ultima = min(fechas).isoformat(), max(fechas).isoformat()
+    return primera if primera == ultima else f"{primera} a {ultima}"
+
+
 def main():
-    carpeta, salida, fecha = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
+    carpeta, salida = Path(sys.argv[1]), Path(sys.argv[2])
+    fecha = sys.argv[3] if len(sys.argv) > 3 else fecha_de_extractos(carpeta)
     datos, munis = procesar(carpeta, salida, fecha)
     svg_g, _ = svg_gandia(carpeta, datos["items"])
     svg_s = svg_safor(carpeta, munis)

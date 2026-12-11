@@ -53,7 +53,7 @@ node herramientas/6_indice_desde_mapa.mjs CARPETA_NPM USB_72H/mapas/espana/espan
 
 # 6. (Ejemplo de Gandia) datos OSM de la Safor, callejero y SVG
 python -I herramientas/1_descargar_osm.py CARPETA_TEMPORAL/osm
-python -I herramientas/3_procesar_osm.py CARPETA_TEMPORAL/osm USB_72H/mapas/gandia-safor AAAA-MM-DD
+python -I herramientas/3_procesar_osm.py CARPETA_TEMPORAL/osm USB_72H/mapas/gandia-safor
 
 # 7. PDF A4
 python -I herramientas/4_generar_pdf.py USB_72H
