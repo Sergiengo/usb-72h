@@ -311,7 +311,13 @@
     guardarObjetos();
     if (modo === "marca") ponModo(null);
   }
+  function avisarSalida(evento) {
+    evento.preventDefault();
+    evento.returnValue = true;
+  }
   function pintarRuta() {
+    if (ruta.length) window.addEventListener("beforeunload", avisarSalida);
+    else window.removeEventListener("beforeunload", avisarSalida);
     var ol = $("ruta-tramos");
     ol.innerHTML = "";
     for (var i = 1; i < ruta.length; i++) {
