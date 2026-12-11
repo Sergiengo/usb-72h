@@ -49,6 +49,10 @@ Prueba en Chrome para Windows con perfil temporal, red desactivada en el navegad
 
 En Chrome y Edge se rellenaron los siete campos con valores ficticios y se leyó el PDF de impresión general del panel. Incluía el 112 y ninguno de los siete valores. Con JavaScript desactivado se mostró el enlace a la ficha familiar en papel.
 
+## Mochila con teclado
+
+En Chrome y Edge sin conexión, a 320 píxeles de ancho, se activó «Solo pendientes» y se marcaron los trece artículos con la barra espaciadora. El foco pasó al siguiente artículo visible y, al terminar, al filtro. Al desactivarlo se pudo corregir una casilla. Tras recargar, la lista conservó los doce artículos preparados y el pendiente.
+
 ## Radio en pantalla y en el plan impreso
 
 En Chrome sin red se recorrieron las 52 opciones de «Mi zona». Cada enlace abrió la ficha de radio con la provincia correcta y frecuencias en MHz. Con Madrid seleccionado, el PDF del plan incluyó las tres frecuencias que mostraba el panel y solo los artículos pendientes. Tras quitar la provincia, el siguiente PDF omitió las emisoras anteriores. La prueba comprueba la navegación y el contenido impreso. La recepción depende del lugar y se comprueba con un receptor.

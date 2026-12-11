@@ -115,12 +115,20 @@
     cajas.forEach(function (c, i) { est[i] = c.checked; if (c.checked) n++; });
     if (cambio) guardar("kit72", est);
     var solo = filtro.getAttribute("aria-pressed") === "true";
+    var enfocada = document.activeElement;
+    var moverFoco = solo && enfocada.checked && $("kit-lista").contains(enfocada);
     cajas.forEach(function (c) { c.closest("li").hidden = solo && c.checked; });
     var siguiente = document.querySelector("#kit-lista input:not(:checked)");
+    if (moverFoco) {
+      var orden = Array.from(cajas);
+      var posteriores = orden.slice(orden.indexOf(enfocada) + 1);
+      var destino = posteriores.find(function (c) { return !c.checked; });
+      (destino || siguiente || filtro).focus();
+    }
     $("kit-siguiente").hidden = false;
     $("kit-siguiente").textContent = siguiente
       ? "Por preparar: " + siguiente.labels[0].textContent
-      : "Lista completada. Puedes imprimir el plan familiar.";
+      : solo ? "Lista completada. Desactiva «Solo pendientes» para revisar lo preparado." : "Lista completada. Puedes imprimir el plan familiar.";
     $("kit-cuenta").textContent = n + " de " + cajas.length + " preparados";
     $("kit-barra").style.width = Math.round(100 * n / cajas.length) + "%";
   }
