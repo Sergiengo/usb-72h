@@ -57,6 +57,8 @@ En Chrome y Edge sin conexión, a 320 píxeles de ancho, se activó «Solo pendi
 
 En Chrome sin red se recorrieron las 52 opciones de «Mi zona». Cada enlace abrió la ficha de radio con la provincia correcta y frecuencias en MHz. Con Madrid seleccionado, el PDF del plan incluyó las tres frecuencias que mostraba el panel y solo los artículos pendientes. Tras quitar la provincia, el siguiente PDF omitió las emisoras anteriores. La prueba comprueba la navegación y el contenido impreso. La recepción depende del lugar y se comprueba con un receptor.
 
+Se cotejaron las 1.529 entradas del listado en texto con los datos del visor, comparando provincia, frecuencia, red y repetidor. Se abrió el archivo completo desde el panel y la guía de radio con Chrome y Edge sin red y con JavaScript desactivado.
+
 ## Ruta en curso
 
 En Chrome y Edge sin red se dibujó una ruta de dos puntos, se pasó a «+ Marca» y se nombró un punto de encuentro. Al continuar la ruta se conservaron los dos puntos y la distancia. Se canceló el diálogo del nombre, se añadió y quitó un tercer punto y se guardó la ruta. Al descartar otro borrador y recargar, la marca y la ruta guardadas seguían disponibles.

@@ -1,0 +1,1641 @@
+﻿RADIO FM · ESPAÑA
+Busca tu provincia o el nombre del repetidor con Ctrl+F.
+Prueba la frecuencia en tu radio y anota en papel la que recibas mejor.
+Los listados de RNE agrupan varias cadenas. La cobertura depende del lugar.
+
+Fuente: listados de FM del Ministerio para la Transformación Digital.
+Fecha de consulta: 2026-12-11
+Detalles y fechas de los listados: kit/radio.html.
+
+Provincia: Albacete
+  87,6 MHz · RNE · Alcaraz
+  91,3 MHz · RNE · Alcaraz
+  97 MHz · RNE · Alcaraz
+  105,7 MHz · RNE · Alcaraz
+  91,2 MHz · RNE · Almansa
+  94,4 MHz · RNE · Almansa
+  95,6 MHz · RNE · Almansa
+  98,6 MHz · RNE · Almansa
+  91,8 MHz · RNE · Chinchilla
+  93,6 MHz · RNE · Chinchilla
+  99 MHz · RNE · Chinchilla
+  106,3 MHz · RNE · Chinchilla
+  89,9 MHz · RNE · Hellin
+  92,3 MHz · RNE · Hellin
+  97,5 MHz · RNE · Hellin
+  101,5 MHz · RNE · Hellin
+  95,8 MHz · RNE · Higueruela
+  99,5 MHz · RNE · Higueruela
+  103,3 MHz · RNE · Higueruela
+  104,6 MHz · RNE · Higueruela
+  94 MHz · RNE · Munera
+  99,1 MHz · RNE · Munera
+  103,4 MHz · RNE · Munera
+  106,7 MHz · RNE · Munera
+  103,8 MHz · Radio Castilla-La Mancha · Alcala Jucar
+  93,3 MHz · Radio Castilla-La Mancha · Alcaraz
+  102,6 MHz · Radio Castilla-La Mancha · Almansa
+  92,8 MHz · Radio Castilla-La Mancha · Bogarra
+  106,7 MHz · Radio Castilla-La Mancha · Caudete
+  104 MHz · Radio Castilla-La Mancha · Chinchilla
+  99,2 MHz · Radio Castilla-La Mancha · Letur
+  100,8 MHz · Radio Castilla-La Mancha · Lezuza
+  104,9 MHz · Radio Castilla-La Mancha · Molinicos
+  89,6 MHz · Radio Castilla-La Mancha · Montealegre Castillo
+  89,6 MHz · Radio Castilla-La Mancha · Nerpio
+  93 MHz · Radio Castilla-La Mancha · Ossa Montiel
+  105,9 MHz · Radio Castilla-La Mancha · Riopar
+  100,5 MHz · Radio Castilla-La Mancha · Socovos
+  101,7 MHz · Radio Castilla-La Mancha · Villarrobledo
+  98,4 MHz · Radio Castilla-La Mancha · Yeste
+
+Provincia: Alicante/Alacant
+  88,6 MHz · RNE · Aitana
+  99,7 MHz · RNE · Aitana
+  104,8 MHz · RNE · Aitana
+  91,1 MHz · RNE · Alcoy
+  92,3 MHz · RNE · Alcoy
+  95,8 MHz · RNE · Alcoy
+  105,9 MHz · RNE · Alcoy
+  97,1 MHz · RNE · Alicante
+  99,4 MHz · RNE · Alicante
+  103,6 MHz · RNE · Alicante
+  105,2 MHz · RNE · Alicante
+  92,5 MHz · RNE · Alicante Sta Pola
+  94,3 MHz · RNE · Alicante Sta Pola
+  100,1 MHz · RNE · Alicante Sta Pola
+  104,2 MHz · RNE · Alicante Sta Pola
+  87,6 MHz · RNE · Benidorm
+  97,8 MHz · RNE · Benidorm
+  102,1 MHz · RNE · Benidorm
+  105,8 MHz · RNE · Elche Sta Pola
+  88,1 MHz · RNE · Elda
+  93,9 MHz · RNE · Elda
+  97,6 MHz · RNE · Elda
+  90,7 MHz · RNE · Villena
+  97,1 MHz · RNE · Villena
+  101,1 MHz · RNE · Villena
+  103 MHz · À Punt Ràdio · Aitana
+
+Provincia: Almería
+  94,5 MHz · Canal Sur Radio · Aguadulce
+  95,4 MHz · Canal Sur Radio · Aguadulce
+  101,3 MHz · Canal Sur Radio · Aguadulce
+  100,3 MHz · Canal Sur Radio · Almeria-Pescaderia
+  91,9 MHz · Canal Sur Radio · Berja
+  99,3 MHz · Canal Sur Radio · Berja
+  104,2 MHz · Canal Sur Radio · Berja
+  89,5 MHz · Canal Sur Radio · Cantera Alta
+  96,3 MHz · Canal Sur Radio · Cantera Alta
+  88,5 MHz · Canal Sur Radio · Dalias
+  89,7 MHz · Canal Sur Radio · Dalias
+  97,6 MHz · Canal Sur Radio · Dalias
+  90,4 MHz · Canal Sur Radio · Mesa Roldan
+  96,4 MHz · Canal Sur Radio · Mesa Roldan
+  98,6 MHz · Canal Sur Radio · Mesa Roldan
+  90,1 MHz · Canal Sur Radio · Mojacar
+  92,6 MHz · Canal Sur Radio · Mojacar
+  97,9 MHz · Canal Sur Radio · Mojacar
+  102,5 MHz · Canal Sur Radio · Pechina
+  103,2 MHz · Canal Sur Radio · Pechina
+  104,8 MHz · Canal Sur Radio · Pechina
+  88 MHz · Canal Sur Radio · Velez-Blanco
+  99,1 MHz · Canal Sur Radio · Velez-Blanco
+  99,7 MHz · Canal Sur Radio · Velez-Blanco
+  106,7 MHz · RNE · Almeria
+  93 MHz · RNE · Ejido
+  96 MHz · RNE · Ejido
+  98,3 MHz · RNE · Ejido
+  105,6 MHz · RNE · Ejido
+  91,2 MHz · RNE · Huerca Overa
+  94,4 MHz · RNE · Huerca Overa
+  99,5 MHz · RNE · Huerca Overa
+  103,9 MHz · RNE · Huerca Overa
+  92,4 MHz · RNE · Pechina
+  94,9 MHz · RNE · Pechina
+  100,9 MHz · RNE · Pechina
+
+Provincia: Araba/Álava
+  88,7 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Amurrio
+  92,8 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Amurrio
+  101,9 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Amurrio
+  104,9 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Amurrio
+  104,2 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Aramaiona
+  90,4 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Boveda
+  93,7 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Boveda
+  95,2 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Boveda
+  96,6 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Boveda
+  99,9 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Boveda
+  93,5 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Kotorrillo
+  97,5 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Kotorrillo
+  98,7 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Kotorrillo
+  100,3 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Kotorrillo
+  105,8 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Kotorrillo
+  103,9 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Raso
+  98,5 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Yoar
+  102,3 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Yoar
+  103,9 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Yoar
+  105 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Yoar
+  106,5 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Yoar
+  95 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Zaldiaran
+  96,1 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Zaldiaran
+  89,4 MHz · RNE · Vitoria
+  92,5 MHz · RNE · Zaldiaran
+  96,9 MHz · RNE · Zaldiaran
+  99,5 MHz · RNE · Zaldiaran
+
+Provincia: Asturias
+  87,9 MHz · RNE · Aviles
+  95,6 MHz · RNE · Aviles
+  100 MHz · RNE · Aviles
+  102,9 MHz · RNE · Aviles
+  88,2 MHz · RNE · Boal
+  90,5 MHz · RNE · Boal
+  93,2 MHz · RNE · Boal
+  97,8 MHz · RNE · Boal
+  87,7 MHz · RNE · Cangas Narcea
+  90,9 MHz · RNE · Cangas Narcea
+  97,2 MHz · RNE · Cangas Narcea
+  99 MHz · RNE · Cangas Narcea
+  88,8 MHz · RNE · Cangas Onis
+  92,5 MHz · RNE · Cangas Onis
+  100,3 MHz · RNE · Cangas Onis
+  104 MHz · RNE · Cangas Onis
+  92,2 MHz · RNE · Gamoniteiro
+  94,4 MHz · RNE · Gamoniteiro
+  102,5 MHz · RNE · Gamoniteiro
+  104,4 MHz · RNE · Gamoniteiro
+  89,9 MHz · RNE · Gijon
+  98,5 MHz · RNE · Gijon
+  99,2 MHz · RNE · Gijon
+  102 MHz · RNE · Gijon
+  95,8 MHz · RNE · Ibias
+  98,7 MHz · RNE · Ibias
+  102,9 MHz · RNE · Ibias
+  105,1 MHz · RNE · Ibias
+  93,4 MHz · RNE · Llanes
+  95 MHz · RNE · Llanes
+  97,3 MHz · RNE · Llanes
+  106,1 MHz · RNE · Llanes
+  89,2 MHz · RNE · Luarca
+  93,8 MHz · RNE · Luarca
+  96,8 MHz · RNE · Luarca
+  100,3 MHz · RNE · Luarca
+  101,8 MHz · RNE · Mieres
+  89,7 MHz · RNE · Oscos
+  96,1 MHz · RNE · Oscos
+  104 MHz · RNE · Oscos
+  105,7 MHz · RNE · Oscos
+  89,4 MHz · RNE · Oviedo
+  90,3 MHz · RNE · Oviedo
+  96 MHz · RNE · Oviedo
+  99,6 MHz · RNE · Oviedo
+  93,9 MHz · RNE · Peñamellera Baja
+  96,4 MHz · RNE · Peñamellera Baja
+  100,7 MHz · RNE · Peñamellera Baja
+  104,6 MHz · RNE · Peñamellera Baja
+  88,3 MHz · RNE · S Martin Rey
+  94,9 MHz · RNE · S Martin Rey
+  96,7 MHz · RNE · S Martin Rey
+  100,2 MHz · RNE · S Martin Rey
+  101,4 MHz · RTPA Radio · Aviles
+  95,4 MHz · RTPA Radio · Boal
+  89,8 MHz · RTPA Radio · Cangas Narcea
+  101,7 MHz · RTPA Radio · Cangas Onis
+  106,4 MHz · RTPA Radio · Gamoniteiro
+  100,5 MHz · RTPA Radio · Gijon
+  98,6 MHz · RTPA Radio · Luarca
+  103,2 MHz · RTPA Radio · Mieres
+  100 MHz · RTPA Radio · Oscos
+  105,4 MHz · RTPA Radio · Oviedo
+  103,7 MHz · RTPA Radio · S Martin Rey
+
+Provincia: Badajoz
+  87,9 MHz · Canal Extremadura Radio · Merida
+  106,2 MHz · Canal Extremadura Radio · S Jose
+  90,1 MHz · RNE · Badajoz
+  92,2 MHz · RNE · Badajoz
+  94,9 MHz · RNE · Badajoz
+  99,5 MHz · RNE · Badajoz
+  89 MHz · RNE · Llerena
+  93,7 MHz · RNE · Llerena
+  97,1 MHz · RNE · Llerena
+  98,8 MHz · RNE · Llerena
+  91,1 MHz · RNE · Merida
+  94,6 MHz · RNE · Merida
+  96,6 MHz · RNE · Merida
+  101,3 MHz · RNE · Merida
+  96,1 MHz · RNE · Zafra
+  100,2 MHz · RNE · Zafra
+  103,1 MHz · RNE · Zafra
+  106,3 MHz · RNE · Zafra
+
+Provincia: Balears (Illes)
+  106,8 MHz · IB3 Ràdio · Alfabia
+  89,2 MHz · IB3 Ràdio · Andratx
+  92,7 MHz · IB3 Ràdio · Calvia
+  96,4 MHz · IB3 Ràdio · Capdepera
+  100,9 MHz · IB3 Ràdio · Ciutadella
+  93,7 MHz · IB3 Ràdio · Eivissa
+  88,6 MHz · IB3 Ràdio · Monte Toro
+  89,2 MHz · IB3 Ràdio · Pollensa
+  101,1 MHz · IB3 Ràdio · Pollensa2
+  102,3 MHz · IB3 Ràdio · S Jose -Ibiza
+  89,2 MHz · IB3 Ràdio · Soller
+  87,9 MHz · RNE · Alfabia
+  90,1 MHz · RNE · Alfabia
+  92,3 MHz · RNE · Alfabia
+  104,5 MHz · RNE · Alfabia
+  94,9 MHz · RNE · Eivissa
+  101,6 MHz · RNE · Eivissa
+  104 MHz · RNE · Eivissa
+  105,7 MHz · RNE · Eivissa
+  94,6 MHz · RNE · Monte Toro
+  97,1 MHz · RNE · Monte Toro
+  100,4 MHz · RNE · Monte Toro
+  105,8 MHz · RNE · Monte Toro
+  93,2 MHz · RNE · Pollensa
+  95,4 MHz · RNE · Pollensa
+  97,4 MHz · RNE · Pollensa
+  99,7 MHz · RNE · Pollensa
+
+Provincia: Barcelona
+  88 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Arenys Munt
+  89,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Arenys Munt
+  98,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Arenys Munt
+  99,7 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Arenys Munt
+  89,3 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Bellmunt Osona
+  96,2 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Bellmunt Osona
+  102 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Bellmunt Osona
+  91,3 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Berga-Figuerassa
+  101 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Berga-Figuerassa
+  91,7 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Cabrils
+  96,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Cabrils
+  103,1 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Cabrils
+  105,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Cabrils
+  90,7 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Calella
+  97,2 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Calella
+  101,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Collserola
+  102,8 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Collserola
+  87,9 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Collsuspina
+  94,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Collsuspina
+  99,7 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Collsuspina
+  100,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Collsuspina
+  90,1 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Guardiola
+  93,3 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Guardiola
+  94,6 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Guardiola
+  87,9 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Igualada
+  99,2 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Igualada
+  99,6 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Igualada
+  102,2 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Igualada
+  97,3 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Montserrat
+  98,3 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Montserrat
+  102,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Montserrat
+  97,2 MHz · Catalunya Ràdio y otras cadenas de la CCMA · S Celoni
+  91,9 MHz · Catalunya Ràdio y otras cadenas de la CCMA · S Pere Ribes-Mongros
+  95,6 MHz · Catalunya Ràdio y otras cadenas de la CCMA · S Pere Ribes-Mongros
+  88,3 MHz · RNE · Collserola
+  93 MHz · RNE · Collserola
+  98,6 MHz · RNE · Collserola
+  99 MHz · RNE · Collserola
+  100,8 MHz · RNE · Collserola
+  97,9 MHz · RNE · Collsuspina
+  99,2 MHz · RNE · Collsuspina
+  103,1 MHz · RNE · Collsuspina
+  104,7 MHz · RNE · Collsuspina
+  89,4 MHz · RNE · Igualada
+  90,9 MHz · RNE · Igualada
+  101,8 MHz · RNE · Igualada
+  105,1 MHz · RNE · Igualada
+  106,9 MHz · RNE · Igualada
+  90,3 MHz · RNE · Montserrat
+  94,3 MHz · RNE · Montserrat
+  98,8 MHz · RNE · Montserrat
+  100,2 MHz · RNE · Montserrat
+  103,8 MHz · RNE · Montserrat
+  92,7 MHz · RNE · S Pere Ribes
+  95,2 MHz · RNE · S Pere Ribes
+  97,5 MHz · RNE · S Pere Ribes
+  101,3 MHz · RNE · S Pere Ribes
+  106,3 MHz · RNE · S Pere Ribes
+
+Provincia: Bizkaia
+  89,2 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Balmaseda
+  93,6 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Balmaseda
+  95,7 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Balmaseda
+  97,4 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Balmaseda
+  88,3 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Bermeo
+  90,1 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Bermeo
+  92,4 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Bermeo
+  96,8 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Bermeo
+  88,9 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Ganeta
+  91,7 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Ganeta
+  94,7 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Ganeta
+  100,1 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Ganeta
+  95,2 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Karrantza
+  96,6 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Karrantza
+  100,2 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Karrantza
+  103 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Karrantza
+  87,6 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Lanestosa
+  100,5 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Lanestosa
+  103,4 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Lanestosa
+  105,5 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Lanestosa
+  91,2 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Oiz
+  103,2 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Oiz
+  104,5 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Oiz
+  92,3 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Truzios-Gordon
+  99,1 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Truzios-Gordon
+  103,9 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Truzios-Gordon
+  105,7 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Truzios-Gordon
+  90,6 MHz · RNE · Archanda
+  96,3 MHz · RNE · Archanda
+  99,2 MHz · RNE · Archanda
+  100,7 MHz · RNE · Archanda
+  102,1 MHz · RNE · Oiz
+  105,3 MHz · RNE · Oiz
+  106,4 MHz · RNE · Oiz
+  93,9 MHz · RNE · Sollube
+  95,4 MHz · RNE · Sollube
+  105,9 MHz · RNE · Sollube
+
+Provincia: Burgos
+  90 MHz · RNE · Aranda Duero
+  92,7 MHz · RNE · Aranda Duero
+  101,6 MHz · RNE · Aranda Duero
+  106,2 MHz · RNE · Aranda Duero
+  90,3 MHz · RNE · Burgos
+  91,2 MHz · RNE · Burgos
+  93,6 MHz · RNE · Burgos
+  106,6 MHz · RNE · Burgos
+  105,7 MHz · RNE · Cillaperlata
+  92,2 MHz · RNE · Espinosa Monteros
+  93,4 MHz · RNE · Espinosa Monteros
+  98,6 MHz · RNE · Espinosa Monteros
+  104,7 MHz · RNE · Espinosa Monteros
+  90,7 MHz · RNE · Lerma
+  93,8 MHz · RNE · Lerma
+  95,3 MHz · RNE · Lerma
+  96,8 MHz · RNE · Lerma
+  89,7 MHz · RNE · Miranda Ebro
+  92 MHz · RNE · Miranda Ebro
+  101,7 MHz · RNE · Miranda Ebro
+  104,5 MHz · RNE · Miranda Ebro
+  91 MHz · RNE · Valle Mena
+  99,6 MHz · RNE · Valle Mena
+  101,2 MHz · RNE · Valle Mena
+  106,1 MHz · RNE · Valle Mena
+  99,3 MHz · RNE · Villadiego
+  102,3 MHz · RNE · Villadiego
+  103,3 MHz · RNE · Villadiego
+  104,9 MHz · RNE · Villadiego
+
+Provincia: Cantabria
+  89,9 MHz · RNE · Aguera
+  94,4 MHz · RNE · Aguera
+  103,1 MHz · RNE · Aguera
+  104,4 MHz · RNE · Aguera
+  88,7 MHz · RNE · Hoyomenor
+  91,5 MHz · RNE · Hoyomenor
+  95,9 MHz · RNE · Hoyomenor
+  98,1 MHz · RNE · Hoyomenor
+  93 MHz · RNE · Lierganes-P Cabarga
+  96,9 MHz · RNE · Lierganes-P Cabarga
+  102,9 MHz · RNE · Lierganes-P Cabarga
+  105 MHz · RNE · Lierganes-P Cabarga
+  89,2 MHz · RNE · Monte Cueto
+  92,5 MHz · RNE · Monte Cueto
+  98,7 MHz · RNE · Monte Cueto
+  106,8 MHz · RNE · Monte Cueto
+  94,5 MHz · RNE · Potes
+  100,9 MHz · RNE · Potes
+  105,4 MHz · RNE · Potes
+  106,9 MHz · RNE · Potes
+  88,1 MHz · RNE · Puentenansa
+  90,5 MHz · RNE · Puentenansa
+  95,4 MHz · RNE · Puentenansa
+  101,4 MHz · RNE · Puentenansa
+  89 MHz · RNE · Reinosa
+  94 MHz · RNE · Reinosa
+  98,2 MHz · RNE · Reinosa
+  101,9 MHz · RNE · Reinosa
+  89,4 MHz · RNE · Torrelavega
+  97,9 MHz · RNE · Torrelavega
+  99,5 MHz · RNE · Torrelavega
+  103,4 MHz · RNE · Torrelavega
+  90,8 MHz · RNE · Valderredible
+  96,7 MHz · RNE · Valderredible
+  104,3 MHz · RNE · Valderredible
+  105,9 MHz · RNE · Valderredible
+
+Provincia: Castellón/Castelló
+  89,3 MHz · RNE · Benicasim
+  90,3 MHz · RNE · Benicasim
+  92,8 MHz · RNE · Benicasim
+  95,5 MHz · RNE · Benicasim
+
+Provincia: Ceuta
+  97,2 MHz · RNE · Ceuta
+  100,8 MHz · RNE · Ceuta
+  101,9 MHz · RNE · Ceuta
+  106,8 MHz · RNE · Ceuta
+
+Provincia: Ciudad Real
+  88,8 MHz · RNE · Ciudad Real
+  92,8 MHz · RNE · Ciudad Real
+  94,1 MHz · RNE · Ciudad Real
+  95,7 MHz · RNE · Ciudad Real
+  89,8 MHz · RNE · Herencia Navajo
+  94,5 MHz · RNE · Herencia Navajo
+  101 MHz · RNE · Herencia Navajo
+  106,8 MHz · RNE · Herencia Navajo
+  91,8 MHz · RNE · Puertollano
+  93,1 MHz · RNE · Puertollano
+  99,1 MHz · RNE · Puertollano
+  101,8 MHz · RNE · Puertollano
+  92,6 MHz · RNE · Valdepeñas
+  95,5 MHz · RNE · Valdepeñas
+  97,3 MHz · RNE · Valdepeñas
+  102,1 MHz · RNE · Valdepeñas
+  98,9 MHz · Radio Castilla-La Mancha · Aldea Rey
+  87,6 MHz · Radio Castilla-La Mancha · Almaden
+  102,5 MHz · Radio Castilla-La Mancha · Ciudad Real
+  91,2 MHz · Radio Castilla-La Mancha · Cortijos
+  94 MHz · Radio Castilla-La Mancha · Fuencaliente
+  96,8 MHz · Radio Castilla-La Mancha · Herencia Navajo
+  89,9 MHz · Radio Castilla-La Mancha · Horcajo Montes
+  98,2 MHz · Radio Castilla-La Mancha · Piedrabuena
+  93,4 MHz · Radio Castilla-La Mancha · Puebla Don Rodrigo
+  98,6 MHz · Radio Castilla-La Mancha · Valdepeñas
+
+Provincia: Coruña (A)
+  90,1 MHz · RNE · Carballo
+  98,8 MHz · RNE · Carballo
+  101,4 MHz · RNE · Carballo
+  104,4 MHz · RNE · Carballo
+  91,6 MHz · RNE · Monte Xalo
+  94,5 MHz · RNE · Monte Xalo
+  95,8 MHz · RNE · Monte Xalo
+  100,4 MHz · RNE · Monte Xalo
+  89,4 MHz · RNE · Muros
+  93,4 MHz · RNE · Muros
+  98,4 MHz · RNE · Muros
+  103,3 MHz · RNE · Muros
+  93,7 MHz · RNE · Santiago
+  98,1 MHz · RNE · Santiago
+  99 MHz · RNE · Santiago
+  103,1 MHz · RNE · Santiago
+  87,7 MHz · RNE · Vimianzo
+  97,3 MHz · RNE · Vimianzo
+  102,5 MHz · RNE · Vimianzo
+  105,3 MHz · RNE · Vimianzo
+  103,9 MHz · Radio Galega · Bailadora
+  93,9 MHz · Radio Galega · Carballo
+  103,5 MHz · Radio Galega · Carballo
+  92,1 MHz · Radio Galega · Coruña-Penamoa
+  104,8 MHz · Radio Galega · Coruña-Penamoa
+  89,9 MHz · Radio Galega · Muros
+  106,6 MHz · Radio Galega · Muros
+  90,3 MHz · Radio Galega · Noia
+  96,2 MHz · Radio Galega · Santiago-Pedroso
+  104,2 MHz · Radio Galega · Santiago-Pedroso
+  93,3 MHz · Radio Galega · Vimianzo
+
+Provincia: Cuenca
+  89,5 MHz · RNE · Almarcha
+  100,6 MHz · RNE · Almarcha
+  102,4 MHz · RNE · Almarcha
+  104,4 MHz · RNE · Almarcha
+  88,9 MHz · RNE · Campillo Altobuey
+  91,1 MHz · RNE · Campillo Altobuey
+  94,7 MHz · RNE · Campillo Altobuey
+  101,3 MHz · RNE · Campillo Altobuey
+  92 MHz · RNE · Cuenca
+  93 MHz · RNE · Cuenca
+  96,1 MHz · RNE · Cuenca
+  105,6 MHz · RNE · Cuenca
+  88,5 MHz · RNE · Landete
+  94,3 MHz · RNE · Landete
+  99,3 MHz · RNE · Landete
+  106 MHz · RNE · Landete
+  94,4 MHz · RNE · Priego Cuenca
+  96,8 MHz · RNE · Priego Cuenca
+  98,5 MHz · RNE · Priego Cuenca
+  100,8 MHz · RNE · Priego Cuenca
+  88,8 MHz · RNE · Puebla Almenara
+  90 MHz · RNE · Puebla Almenara
+  93,5 MHz · RNE · Puebla Almenara
+  99,7 MHz · RNE · Puebla Almenara
+  103 MHz · Radio Castilla-La Mancha · Almarcha
+  90,5 MHz · Radio Castilla-La Mancha · Carboneras Guadazaon
+  101,6 MHz · Radio Castilla-La Mancha · Cuenca
+  98,2 MHz · Radio Castilla-La Mancha · Huete
+  93,3 MHz · Radio Castilla-La Mancha · Landete
+  88,3 MHz · Radio Castilla-La Mancha · Mira
+  103,7 MHz · Radio Castilla-La Mancha · Tarancon
+  87,9 MHz · Radio Castilla-La Mancha · Valverde Jucar
+  97,8 MHz · Radio Castilla-La Mancha · Villanueva Jara
+  90,5 MHz · Radio Castilla-La Mancha · Villar Domingo Garci
+
+Provincia: Cáceres
+  104 MHz · Canal Extremadura Radio · Caceres
+  102 MHz · Canal Extremadura Radio · Plasencia
+  103,8 MHz · RNE · Belvis Monroy
+  88,2 MHz · RNE · Caceres
+  93,7 MHz · RNE · Caceres
+  95,1 MHz · RNE · Caceres
+  101,7 MHz · RNE · Caceres
+  93 MHz · RNE · Montanchez
+  97,7 MHz · RNE · Montanchez
+  99,3 MHz · RNE · Montanchez
+  105,3 MHz · RNE · Montanchez
+  88,6 MHz · RNE · Plasencia
+  93,3 MHz · RNE · Plasencia
+  99 MHz · RNE · Plasencia
+  104,4 MHz · RNE · Plasencia
+
+Provincia: Cádiz
+  92 MHz · Canal Sur Radio · Alcala Gazules
+  100,3 MHz · Canal Sur Radio · Alcala Gazules
+  106,7 MHz · Canal Sur Radio · Alcala Gazules
+  89,9 MHz · Canal Sur Radio · Barbate
+  94,9 MHz · Canal Sur Radio · Barbate
+  97,9 MHz · Canal Sur Radio · Barbate
+  89,6 MHz · Canal Sur Radio · Cerro Verdugo
+  91,5 MHz · Canal Sur Radio · Cerro Verdugo
+  92,6 MHz · Canal Sur Radio · Cerro Verdugo
+  99,4 MHz · Canal Sur Radio · S Cristobal
+  104,8 MHz · Canal Sur Radio · S Cristobal
+  88,3 MHz · Canal Sur Radio · Sierra Luna
+  105,6 MHz · Canal Sur Radio · Sierra Luna
+  106,4 MHz · Canal Sur Radio · Sierra Luna
+  101,2 MHz · Canal Sur Radio · Torre Alhaquime
+  102,7 MHz · Canal Sur Radio · Torre Alhaquime
+  104,3 MHz · Canal Sur Radio · Torre Alhaquime
+  93,5 MHz · Canal Sur Radio · Ubrique
+  99,6 MHz · Canal Sur Radio · Ubrique
+  105,6 MHz · Canal Sur Radio · Ubrique
+  94,5 MHz · RNE · S Cristobal
+  96,7 MHz · RNE · S Cristobal
+  103,5 MHz · RNE · S Cristobal
+  106,3 MHz · RNE · S Cristobal
+  94 MHz · RNE · Tajo Escobas
+  103,1 MHz · RNE · Tajo Escobas
+  105 MHz · RNE · Tajo Escobas
+
+Provincia: Córdoba
+  90,6 MHz · Canal Sur Radio · Cerro Sordo
+  94,3 MHz · Canal Sur Radio · Cerro Sordo
+  101,3 MHz · Canal Sur Radio · Lagar
+  103,1 MHz · Canal Sur Radio · Lagar
+  103,6 MHz · Canal Sur Radio · Lagar
+  96,5 MHz · Canal Sur Radio · Priego Cordoba
+  99,7 MHz · Canal Sur Radio · Priego Cordoba
+  105,2 MHz · Canal Sur Radio · Priego Cordoba
+  96,9 MHz · Canal Sur Radio · Puente Genil
+  104,1 MHz · Canal Sur Radio · Puente Genil
+  105 MHz · Canal Sur Radio · Puente Genil
+  89,6 MHz · Canal Sur Radio · Sta Eufemia
+  87,7 MHz · Canal Sur Radio · Villanueva Rey
+  89,4 MHz · Canal Sur Radio · Villanueva Rey
+  92,6 MHz · Canal Sur Radio · Villanueva Rey
+  88 MHz · RNE · Cabra
+  89,5 MHz · RNE · Cabra
+  95,1 MHz · RNE · Cabra
+  103,8 MHz · RNE · Cabra
+  99,8 MHz · RNE · Cordoba
+  92,2 MHz · RNE · Lagar
+  97,5 MHz · RNE · Lagar
+  98,6 MHz · RNE · Lagar
+  88,5 MHz · RNE · Sta Eufemia
+  95,3 MHz · RNE · Sta Eufemia
+  98 MHz · RNE · Sta Eufemia
+  100,2 MHz · RNE · Sta Eufemia
+
+Provincia: Gipuzkoa
+  87,7 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Azkoitia
+  92,4 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Azkoitia
+  95,7 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Azkoitia
+  90,4 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Beasain
+  99,4 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Beasain
+  101,4 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Beasain
+  102,9 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Beasain
+  97 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Eibar
+  95,2 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Gorostiaga
+  96,4 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Hirumugeta
+  106,3 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Hirumugeta
+  94,4 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Jaizquibel
+  90,1 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Murugain
+  93,4 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Murugain
+  103,6 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Murugain
+  88,2 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Zarauz
+  98 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Zarauz
+  100,1 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Zarauz
+  102,8 MHz · EITB (Radio Euskadi, Euskadi Irratia y otras) · Zarauz
+  88,7 MHz · RNE · Azkoitia
+  104,9 MHz · RNE · Azkoitia
+  106,9 MHz · RNE · Azkoitia
+  87,6 MHz · RNE · Beasain
+  94,9 MHz · RNE · Beasain
+  98,4 MHz · RNE · Beasain
+  100,2 MHz · RNE · Beasain
+  92,9 MHz · RNE · Eibar
+  95,9 MHz · RNE · Eibar
+  98,7 MHz · RNE · Eibar
+  90 MHz · RNE · Jaizquibel
+  92,1 MHz · RNE · Jaizquibel
+  104,7 MHz · RNE · Jaizquibel
+  94,1 MHz · RNE · Legazpia
+  97,6 MHz · RNE · Legazpia
+  99,1 MHz · RNE · Legazpia
+  106 MHz · RNE · Legazpia
+  87,6 MHz · RNE · S Sebastian
+  93,3 MHz · RNE · S Sebastian
+  98,8 MHz · RNE · S Sebastian
+  99,6 MHz · RNE · S Sebastian
+  96 MHz · RNE · Tolosa
+  98,8 MHz · RNE · Tolosa
+  99,6 MHz · RNE · Tolosa
+  101,9 MHz · RNE · Tolosa
+
+Provincia: Girona
+  88,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Arbucies
+  94,7 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Arbucies
+  104,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Arbucies
+  91,6 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Cadaques
+  93,7 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Cadaques
+  104,1 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Cadaques
+  105,7 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Cadaques
+  87,8 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Calonge
+  92,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Calonge
+  99,2 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Calonge
+  92,6 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Camprodon
+  98,8 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Camprodon
+  103,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Camprodon
+  98,2 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Lloret Mar
+  101,2 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Lloret Mar
+  104,6 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Lloret Mar
+  99,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Massanet
+  102,8 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Massanet
+  105,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Massanet
+  88,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Molina
+  94,8 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Molina
+  100,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Molina
+  105,3 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Molina
+  91,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Montagut Oix
+  99,2 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Montagut Oix
+  103,2 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Montagut Oix
+  104,8 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Montagut Oix
+  88,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Olot
+  97,1 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Olot
+  102,6 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Olot
+  105,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Olot
+  97 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Palafrugell
+  100,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Palafrugell
+  104,8 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Palafrugell
+  87,6 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Portbou
+  92,7 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Portbou
+  97,6 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Portbou
+  97,6 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Portbou
+  90,1 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Ribes Freser
+  96,7 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Ribes Freser
+  101,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Ribes Freser
+  88,8 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Ripoll
+  91,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Ripoll
+  95,3 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Ripoll
+  96,7 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Rocacorba
+  102,2 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Rocacorba
+  93 MHz · Catalunya Ràdio y otras cadenas de la CCMA · S Feliu Guixols
+  97,1 MHz · Catalunya Ràdio y otras cadenas de la CCMA · S Feliu Guixols
+  101,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · S Feliu Guixols
+  104,1 MHz · Catalunya Ràdio y otras cadenas de la CCMA · S Feliu Guixols
+  97,1 MHz · Catalunya Ràdio y otras cadenas de la CCMA · S Hilari Sacalm
+  105,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · S Hilari Sacalm
+  92,3 MHz · Catalunya Ràdio y otras cadenas de la CCMA · S Joan Abadesses
+  96,3 MHz · Catalunya Ràdio y otras cadenas de la CCMA · S Joan Abadesses
+  101,1 MHz · Catalunya Ràdio y otras cadenas de la CCMA · S Joan Abadesses
+  104,6 MHz · Catalunya Ràdio y otras cadenas de la CCMA · S Joan Abadesses
+  90,8 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Setcases
+  96,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Setcases
+  101,2 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Setcases
+  104 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Setcases
+  87,6 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Torroella Montgri
+  92,3 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Torroella Montgri
+  102,6 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Torroella Montgri
+  105,8 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Torroella Montgri
+  94,7 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Tossa Mar
+  97,9 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Tossa Mar
+  99,8 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Tossa Mar
+  106,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Tossa Mar
+  90,8 MHz · RNE · Molina
+  97 MHz · RNE · Molina
+  104 MHz · RNE · Molina
+  93,8 MHz · RNE · Olot
+  94,7 MHz · RNE · Olot
+  106,6 MHz · RNE · Olot
+  98,2 MHz · RNE · Palafrugell
+  101 MHz · RNE · Palafrugell
+  103 MHz · RNE · Palafrugell
+  91,1 MHz · RNE · Rocacorba
+  93,3 MHz · RNE · Rocacorba
+  94 MHz · RNE · Rocacorba
+  95,9 MHz · RNE · Rocacorba
+  106,2 MHz · RNE · Rocacorba
+
+Provincia: Granada
+  89,8 MHz · Canal Sur Radio · Almuñecar
+  100 MHz · Canal Sur Radio · Almuñecar
+  106,1 MHz · Canal Sur Radio · Almuñecar
+  91,3 MHz · Canal Sur Radio · Cerro Jabalcon
+  93,1 MHz · Canal Sur Radio · Cerro Jabalcon
+  95,1 MHz · Canal Sur Radio · Cerro Jabalcon
+  89,8 MHz · Canal Sur Radio · Cerro Sombrero
+  97,1 MHz · Canal Sur Radio · Cerro Sombrero
+  104,9 MHz · Canal Sur Radio · Cerro Sombrero
+  97,8 MHz · Canal Sur Radio · Fuente Moral
+  99,3 MHz · Canal Sur Radio · Fuente Moral
+  101,4 MHz · Canal Sur Radio · Fuente Moral
+  99,2 MHz · Canal Sur Radio · Guadix
+  102,7 MHz · Canal Sur Radio · Guadix
+  103,8 MHz · Canal Sur Radio · Guadix
+  94,6 MHz · Canal Sur Radio · Loja
+  96,6 MHz · Canal Sur Radio · Loja
+  101,3 MHz · Canal Sur Radio · Loja
+  93,6 MHz · Canal Sur Radio · Pozo Herrero
+  95 MHz · Canal Sur Radio · Pozo Herrero
+  91,5 MHz · Canal Sur Radio · Sierra Lujar
+  103,5 MHz · Canal Sur Radio · Sierra Lujar
+  106,8 MHz · Canal Sur Radio · Sierra Lujar
+  93,1 MHz · Canal Sur Radio · Velez Benaudalla
+  100,7 MHz · Canal Sur Radio · Velez Benaudalla
+  106 MHz · Canal Sur Radio · Velez Benaudalla
+  92,6 MHz · RNE · Baza
+  97,3 MHz · RNE · Baza
+  106 MHz · RNE · Baza
+  92,2 MHz · RNE · Guadix
+  96,5 MHz · RNE · Guadix
+  98,8 MHz · RNE · Guadix
+  104,5 MHz · RNE · Guadix
+  92 MHz · RNE · Motril
+  91,1 MHz · RNE · Parapanda
+  93,9 MHz · RNE · Parapanda
+  103 MHz · RNE · Parapanda
+  94,4 MHz · RNE · S Miguel
+  96,4 MHz · RNE · S Miguel
+  98,5 MHz · RNE · S Miguel
+  104,2 MHz · RNE · S Miguel
+  90,4 MHz · RNE · Sierra Lujar
+  94,2 MHz · RNE · Sierra Lujar
+  96,7 MHz · RNE · Sierra Lujar
+
+Provincia: Guadalajara
+  104,2 MHz · RNE · Albalate Zorita
+  87,6 MHz · RNE · Algora
+  89,8 MHz · RNE · Algora
+  92,2 MHz · RNE · Algora
+  104,1 MHz · RNE · Algora
+  91,5 MHz · RNE · Castilforte
+  106,8 MHz · RNE · Cifuentes
+  93,5 MHz · RNE · Guadalajara
+  96,9 MHz · RNE · Guadalajara
+  102,1 MHz · RNE · Guadalajara
+  103,7 MHz · RNE · Guadalajara
+  90,4 MHz · RNE · Molina Aragon
+  94,9 MHz · RNE · Molina Aragon
+  98,4 MHz · RNE · Molina Aragon
+  101,3 MHz · RNE · Molina Aragon
+  91 MHz · RNE · Sigüenza
+  95 MHz · RNE · Sigüenza
+  105,6 MHz · Radio Castilla-La Mancha · Bustares
+  100 MHz · Radio Castilla-La Mancha · Cifuentes
+  105,8 MHz · Radio Castilla-La Mancha · Molina Aragon
+  103 MHz · Radio Castilla-La Mancha · Romanones
+  91,1 MHz · Radio Castilla-La Mancha · Rueda Sierra
+  98 MHz · Radio Castilla-La Mancha · Sacedon
+  103,3 MHz · Radio Castilla-La Mancha · Siguenza
+  88,8 MHz · Radio Castilla-La Mancha · Trijueque
+
+Provincia: Huelva
+  89,5 MHz · Canal Sur Radio · Almonaster
+  94 MHz · Canal Sur Radio · Almonaster
+  92,7 MHz · Canal Sur Radio · Aracena
+  104,9 MHz · Canal Sur Radio · Aracena
+  106 MHz · Canal Sur Radio · Aracena
+  99,6 MHz · Canal Sur Radio · Huelva-Conquero
+  102,2 MHz · Canal Sur Radio · Huelva-Conquero
+  104,5 MHz · Canal Sur Radio · Huelva-Conquero
+  91 MHz · Canal Sur Radio · Pinar Ermita
+  98,6 MHz · Canal Sur Radio · Pinar Ermita
+  89,7 MHz · Canal Sur Radio · Rociana
+  98,4 MHz · Canal Sur Radio · Rociana
+  88 MHz · RNE · Aljaraque
+  92,6 MHz · RNE · Aljaraque
+  95,2 MHz · RNE · Aljaraque
+  99 MHz · RNE · Aljaraque
+  88,4 MHz · RNE · Almonaster
+  96,4 MHz · RNE · Almonaster
+  100,5 MHz · RNE · Almonaster
+
+Provincia: Huesca
+  97 MHz · Aragón Radio · Aragues Puerto
+  90 MHz · Aragón Radio · Arguis
+  95 MHz · Aragón Radio · Bielsa
+  90,8 MHz · Aragón Radio · Camporrells
+  97,2 MHz · Aragón Radio · Cerler
+  95,2 MHz · Aragón Radio · Fiscal
+  101 MHz · Aragón Radio · Fraga
+  93 MHz · Aragón Radio · Jaca-Rapitan
+  105,5 MHz · Aragón Radio · Jaca-S Juan Peña
+  99,9 MHz · Aragón Radio · Laguarres
+  104 MHz · Aragón Radio · Montanuy
+  96,4 MHz · Aragón Radio · Palo
+  97,7 MHz · Aragón Radio · Panticosa
+  91,6 MHz · Aragón Radio · Raca
+  94,3 MHz · Aragón Radio · Salinas Hoz
+  92,5 MHz · Aragón Radio · Urdues
+  89 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Vilaller
+  98 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Vilaller
+  101,2 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Vilaller
+  104,7 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Vilaller
+  88,1 MHz · RNE · Arguis
+  92,8 MHz · RNE · Arguis
+  101,5 MHz · RNE · Arguis
+  103,9 MHz · RNE · Arguis
+  89,6 MHz · RNE · Barbastro
+  97,4 MHz · RNE · Barbastro
+  100,2 MHz · RNE · Barbastro
+  105,1 MHz · RNE · Barbastro
+  95 MHz · RNE · Fraga
+  96,3 MHz · RNE · Fraga
+  98,8 MHz · RNE · Fraga
+  102,2 MHz · RNE · Fraga
+  94,4 MHz · RNE · Jaca-Rapitan
+  100,3 MHz · RNE · Jaca-Rapitan
+  103,7 MHz · RNE · Jaca-Rapitan
+  98,7 MHz · RNE · Jaca-S Juan Peña
+
+Provincia: Jaén
+  89,1 MHz · Canal Sur Radio · Camuña
+  106,2 MHz · Canal Sur Radio · Camuña
+  94,3 MHz · Canal Sur Radio · Santiago Espada
+  96,2 MHz · Canal Sur Radio · Santiago Espada
+  105,2 MHz · Canal Sur Radio · Santiago Espada
+  91,6 MHz · Canal Sur Radio · Sierra Almaden
+  97,9 MHz · Canal Sur Radio · Sierra Almaden
+  100,6 MHz · Canal Sur Radio · Sierra Almaden
+  93,8 MHz · RNE · Jaen
+  87,9 MHz · RNE · Sierra Almaden
+  90 MHz · RNE · Sierra Almaden
+  96 MHz · RNE · Sierra Almaden
+  105,4 MHz · RNE · Sierra Almaden
+
+Provincia: León
+  93 MHz · RNE · Castropodame
+  99,9 MHz · RNE · Castropodame
+  103,3 MHz · RNE · Castropodame
+  105,9 MHz · RNE · Castropodame
+  89,3 MHz · RNE · Leon
+  91,1 MHz · RNE · Leon
+  97,1 MHz · RNE · Leon
+  102,2 MHz · RNE · Leon
+  92,3 MHz · RNE · Vegas Condado
+  94,8 MHz · RNE · Vegas Condado
+  99,5 MHz · RNE · Vegas Condado
+  101,7 MHz · RNE · Vegas Condado
+  89 MHz · RNE · Villablino
+  91,4 MHz · RNE · Villablino
+  98,1 MHz · RNE · Villablino
+  99,4 MHz · RNE · Villablino
+  89,7 MHz · RNE · Villafranca Bierzo
+  90,9 MHz · RNE · Villafranca Bierzo
+  97,5 MHz · RNE · Villafranca Bierzo
+  104,1 MHz · RNE · Villafranca Bierzo
+
+Provincia: Lleida
+  97,6 MHz · Aragón Radio · Pont Suert-Ara
+  98,6 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Ager
+  103 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Ager
+  105 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Ager
+  88,9 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Almacelles
+  93,7 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Almacelles
+  101,7 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Almacelles
+  103,2 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Almacelles
+  89,6 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Almenar
+  103 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Almenar
+  105 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Almenar
+  91,9 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Alpicat
+  100,7 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Alpicat
+  106,1 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Alpicat
+  89,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Artesa Segre
+  93,8 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Artesa Segre
+  95,7 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Artesa Segre
+  97,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Artesa Segre
+  88,7 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Balaguer-Cubells
+  98,9 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Balaguer-Cubells
+  101,9 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Balaguer-Cubells
+  103,3 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Balaguer-Cubells
+  92,8 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Baqueira
+  97,6 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Baqueira
+  98,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Baqueira
+  103,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Baqueira
+  98 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Bossost
+  101,2 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Bossost
+  104,7 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Bossost
+  90,2 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Oliana
+  98,9 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Oliana
+  104 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Oliana
+  90 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Pont Suert
+  91,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Pont Suert
+  102,9 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Pont Suert
+  105,9 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Pont Suert
+  88,3 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Ponts
+  90,9 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Ponts
+  93 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Ponts
+  95,1 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Ponts
+  88,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Puigdevall
+  91,1 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Puigdevall
+  95,6 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Puigdevall
+  103,1 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Puigdevall
+  89,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · S Llorenc Morunys
+  91,3 MHz · Catalunya Ràdio y otras cadenas de la CCMA · S Llorenc Morunys
+  101 MHz · Catalunya Ràdio y otras cadenas de la CCMA · S Llorenc Morunys
+  106,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · S Llorenc Morunys
+  92 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Senterada
+  93,7 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Senterada
+  97,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Senterada
+  102 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Senterada
+  91,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Seu Urgell
+  102 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Seu Urgell
+  103 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Seu Urgell
+  89,7 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Solsona
+  93,1 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Solsona
+  96,1 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Solsona
+  101,3 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Solsona
+  87,6 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Soriguera
+  88,6 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Soriguera
+  95,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Soriguera
+  105,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Soriguera
+  92,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Tornafort
+  98,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Tornafort
+  100,8 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Tornafort
+  104,8 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Tornafort
+  93,2 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Tremp
+  97,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Tremp
+  100,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Tremp
+  103 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Tremp
+  88,6 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Vall Boi
+  93 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Vall Boi
+  95,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Vall Boi
+  105,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Vall Boi
+  90,9 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Valls Valira
+  95,6 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Valls Valira
+  96,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Valls Valira
+  104,6 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Valls Valira
+  89,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Vielha
+  95 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Vielha
+  100 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Vielha
+  105,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Vielha
+  87,9 MHz · RNE · Alpicat
+  89,2 MHz · RNE · Alpicat
+  94,6 MHz · RNE · Alpicat
+  97,8 MHz · RNE · Alpicat
+  106,6 MHz · RNE · Alpicat
+  87,7 MHz · RNE · Baqueira
+  89 MHz · RNE · Baqueira
+  92,2 MHz · RNE · Baqueira
+  93,3 MHz · RNE · Baqueira
+  94,4 MHz · RNE · Bossost
+  100,5 MHz · RNE · Bossost
+  102,3 MHz · RNE · Bossost
+  105,2 MHz · RNE · Bossost
+  88,2 MHz · RNE · Pont Suert
+  94,9 MHz · RNE · Pont Suert
+  96,8 MHz · RNE · Pont Suert
+  104,9 MHz · RNE · Pont Suert
+  89 MHz · RNE · Solsona
+  92,4 MHz · RNE · Solsona
+  93,7 MHz · RNE · Solsona
+  96,8 MHz · RNE · Solsona
+  99,5 MHz · RNE · Solsona
+  90,6 MHz · RNE · Soriguera
+  97,2 MHz · RNE · Soriguera
+  99,9 MHz · RNE · Soriguera
+  103,6 MHz · RNE · Soriguera
+  106,4 MHz · RNE · Soriguera
+  90 MHz · RNE · Vielha
+  96,2 MHz · RNE · Vielha
+  102,6 MHz · RNE · Vielha
+  104,4 MHz · RNE · Vielha
+
+Provincia: Lugo
+  89,4 MHz · RNE · Alto Poio
+  92,6 MHz · RNE · Alto Poio
+  95,2 MHz · RNE · Alto Poio
+  105,3 MHz · RNE · Alto Poio
+  90,1 MHz · RNE · Mondigo
+  99,7 MHz · RNE · Mondigo
+  101,8 MHz · RNE · Mondigo
+  105 MHz · RNE · Mondigo
+  88,8 MHz · RNE · Monforte Lemos
+  88,2 MHz · RNE · Paramo
+  92,8 MHz · RNE · Paramo
+  99,6 MHz · RNE · Paramo
+  101,7 MHz · RNE · Paramo
+  92 MHz · RNE · Viveiro
+  89,5 MHz · RNE · Xistral
+  96,3 MHz · RNE · Xistral
+  104,2 MHz · RNE · Xistral
+  106,6 MHz · RNE · Xistral
+  96,6 MHz · Radio Galega · Friol-Cova
+  98,3 MHz · Radio Galega · Lugo
+  106,2 MHz · Radio Galega · Lugo
+  92,3 MHz · Radio Galega · Mondigo
+  95,9 MHz · Radio Galega · Mondigo
+  100,6 MHz · Radio Galega · Paramo
+  103,7 MHz · Radio Galega · Paramo
+  94,1 MHz · Radio Galega · Xistral
+
+Provincia: Madrid
+  101,3 MHz · Onda Madrid · Madrid Torrespaña
+  88,2 MHz · RNE · Madrid Torrespaña
+  90,3 MHz · RNE · Madrid Torrespaña
+  93,2 MHz · RNE · Madrid Torrespaña
+  96,5 MHz · RNE · Madrid Torrespaña
+  95,8 MHz · RNE · Navacerrada
+  98,8 MHz · RNE · Navacerrada
+  104,9 MHz · RNE · Navacerrada
+
+Provincia: Melilla
+  97,7 MHz · RNE · Melilla
+  100,1 MHz · RNE · Melilla
+  105,3 MHz · RNE · Melilla
+  107,6 MHz · RNE · Melilla
+
+Provincia: Murcia
+  105,9 MHz · Onda Regional de Murcia · Aguilas
+  91,1 MHz · Onda Regional de Murcia · Caravaca
+  105,3 MHz · Onda Regional de Murcia · Carrascoy
+  105,9 MHz · Onda Regional de Murcia · Carrascoy
+  104,6 MHz · Onda Regional de Murcia · Cartagena
+  100,7 MHz · Onda Regional de Murcia · Cehegin
+  88,6 MHz · Onda Regional de Murcia · Cieza
+  90,9 MHz · Onda Regional de Murcia · Jumilla
+  101,1 MHz · Onda Regional de Murcia · Lorca
+  102,9 MHz · Onda Regional de Murcia · Lorca-Paca
+  93,8 MHz · Onda Regional de Murcia · Mazarron
+  99,9 MHz · Onda Regional de Murcia · Molina Segura
+  96,5 MHz · Onda Regional de Murcia · Ricote
+  106,1 MHz · Onda Regional de Murcia · Ricote
+  91,6 MHz · Onda Regional de Murcia · Yecla
+  95,7 MHz · RNE · Aguilas
+  97,1 MHz · RNE · Aguilas
+  100,6 MHz · RNE · Aguilas
+  102,7 MHz · RNE · Aguilas
+  88,4 MHz · RNE · Caravaca
+  94,7 MHz · RNE · Caravaca
+  106,6 MHz · RNE · Caravaca
+  92,1 MHz · RNE · Carrascoy
+  96 MHz · RNE · Carrascoy
+  98,2 MHz · RNE · Carrascoy
+  101,7 MHz · RNE · Carrascoy
+  94,5 MHz · RNE · Cartagena
+  97,5 MHz · RNE · Cartagena
+  102,9 MHz · RNE · Cartagena
+  103,5 MHz · RNE · Cartagena
+  91 MHz · RNE · Cieza
+  93,4 MHz · RNE · Cieza
+  96,9 MHz · RNE · Cieza
+  99 MHz · RNE · Cieza
+  89,1 MHz · RNE · Jumilla
+  93,1 MHz · RNE · Jumilla
+  97,8 MHz · RNE · Jumilla
+  100,1 MHz · RNE · Jumilla
+  94,7 MHz · RNE · Lorca
+  99,9 MHz · RNE · Lorca
+  103,4 MHz · RNE · Lorca
+  106,4 MHz · RNE · Lorca
+  94,1 MHz · RNE · Ricote
+  103,3 MHz · RNE · Ricote
+  88,8 MHz · RNE · Yecla
+  93,4 MHz · RNE · Yecla
+  100,4 MHz · RNE · Yecla
+  103,7 MHz · RNE · Yecla
+
+Provincia: Málaga
+  94,7 MHz · Canal Sur Radio · Conjuro
+  98,8 MHz · Canal Sur Radio · Conjuro
+  104,8 MHz · Canal Sur Radio · Conjuro
+  91,1 MHz · Canal Sur Radio · Marbella
+  98,5 MHz · Canal Sur Radio · Marbella
+  104,3 MHz · Canal Sur Radio · Marbella
+  91,6 MHz · Canal Sur Radio · Mijas
+  104,6 MHz · Canal Sur Radio · Mijas
+  105,8 MHz · Canal Sur Radio · Mijas
+  95,9 MHz · Canal Sur Radio · Raja Ancha
+  102,5 MHz · Canal Sur Radio · Raja Ancha
+  106,2 MHz · Canal Sur Radio · Raja Ancha
+  89,7 MHz · Canal Sur Radio · Ronda
+  92,5 MHz · Canal Sur Radio · Ronda
+  100,6 MHz · Canal Sur Radio · Ronda
+  87,6 MHz · Canal Sur Radio · Santo Pitar
+  89 MHz · RNE · Antequera
+  92,9 MHz · RNE · Antequera
+  99,5 MHz · RNE · Antequera
+  103,4 MHz · RNE · Antequera
+  92,5 MHz · RNE · Malaga
+  99,2 MHz · RNE · Malaga
+  104 MHz · RNE · Malaga
+  87,6 MHz · RNE · Marbella
+  88 MHz · RNE · Mijas
+  98,1 MHz · RNE · Mijas
+  99,8 MHz · RNE · Mijas
+  106,6 MHz · RNE · Mijas
+  91,6 MHz · RNE · Ronda
+  99,3 MHz · RNE · Ronda
+  102,3 MHz · RNE · Ronda
+  106,1 MHz · RNE · Ronda
+  89,1 MHz · RNE · Velez Malaga
+  95,6 MHz · RNE · Velez Malaga
+  98,7 MHz · RNE · Velez Malaga
+  103,2 MHz · RNE · Velez Malaga
+
+Provincia: Navarra
+  89 MHz · RNE · Estella
+  90,9 MHz · RNE · Estella
+  100,5 MHz · RNE · Estella
+  101,2 MHz · RNE · Estella
+  88,3 MHz · RNE · Gorramendi
+  95,3 MHz · RNE · Gorramendi
+  99 MHz · RNE · Gorramendi
+  100,6 MHz · RNE · Gorramendi
+  89,6 MHz · RNE · Ibañeta
+  93,8 MHz · RNE · Ibañeta
+  101,9 MHz · RNE · Ibañeta
+  103,4 MHz · RNE · Ibañeta
+  90,3 MHz · RNE · Isaba
+  91,8 MHz · RNE · Isaba
+  95,1 MHz · RNE · Isaba
+  103 MHz · RNE · Isaba
+  88,6 MHz · RNE · Leire
+  90,5 MHz · RNE · Leire
+  99,6 MHz · RNE · Leire
+  101 MHz · RNE · Leire
+  88,2 MHz · RNE · Leiza
+  89,8 MHz · RNE · Leiza
+  91,9 MHz · RNE · Leiza
+  102,2 MHz · RNE · Leiza
+  90,6 MHz · RNE · Lesaka
+  94,8 MHz · RNE · Lesaka
+  97 MHz · RNE · Lesaka
+  102,2 MHz · RNE · Lesaka
+  88,1 MHz · RNE · Meano
+  89,9 MHz · RNE · Meano
+  95,4 MHz · RNE · Meano
+  97,2 MHz · RNE · Meano
+  93 MHz · RNE · Monreal
+  95,7 MHz · RNE · Monreal
+  97,5 MHz · RNE · Monreal
+  106,1 MHz · RNE · Monreal
+  93,4 MHz · RNE · Muskilda
+  95,9 MHz · RNE · Muskilda
+  97,8 MHz · RNE · Muskilda
+  102,3 MHz · RNE · Muskilda
+  97,1 MHz · RNE · Pamplona
+  102,3 MHz · RNE · Pamplona
+  103,7 MHz · RNE · Pamplona
+  104,8 MHz · RNE · Pamplona
+  90,2 MHz · RNE · S Miguel Aralar
+  96,7 MHz · RNE · S Miguel Aralar
+  100 MHz · RNE · S Miguel Aralar
+  102,7 MHz · RNE · S Miguel Aralar
+  88,3 MHz · RNE · Tudela
+  91,3 MHz · RNE · Tudela
+  100,9 MHz · RNE · Tudela
+  102,2 MHz · RNE · Tudela
+  88,3 MHz · RNE · Zudaire
+  91,9 MHz · RNE · Zudaire
+  100,7 MHz · RNE · Zudaire
+  101,7 MHz · RNE · Zudaire
+
+Provincia: Ourense
+  94,7 MHz · RNE · Barco Valdeorras
+  96,4 MHz · RNE · Barco Valdeorras
+  100,3 MHz · RNE · Barco Valdeorras
+  104,6 MHz · RNE · Barco Valdeorras
+  91,2 MHz · RNE · Meda
+  94,3 MHz · RNE · Meda
+  102,8 MHz · RNE · Meda
+  106,8 MHz · RNE · Meda
+  95,1 MHz · RNE · Ourense
+  97,2 MHz · RNE · Ourense
+  99,4 MHz · RNE · Ourense
+  100,6 MHz · RNE · Ourense
+  90,7 MHz · RNE · Verin
+  94,1 MHz · RNE · Verin
+  98,4 MHz · RNE · Verin
+  106,4 MHz · RNE · Verin
+  101,2 MHz · Radio Galega · Barco Valdeorras
+  101,9 MHz · Radio Galega · Barco Valdeorras
+  104,8 MHz · Radio Galega · Meda
+  95,6 MHz · Radio Galega · Ourense
+  105,5 MHz · Radio Galega · Ourense
+  99,7 MHz · Radio Galega · Ribadavia
+  92,2 MHz · Radio Galega · Verin-Monterrei
+  88,5 MHz · Radio Galega · Verin-Penanofre
+
+Provincia: Palencia
+  88,6 MHz · RNE · Cervera Pisuerga
+  94,8 MHz · RNE · Cervera Pisuerga
+  97,3 MHz · RNE · Cervera Pisuerga
+  100,4 MHz · RNE · Cervera Pisuerga
+  89,8 MHz · RNE · Guardo
+  98 MHz · RNE · Guardo
+  104 MHz · RNE · Guardo
+  105,6 MHz · RNE · Guardo
+  88 MHz · RNE · Palencia
+  91,8 MHz · RNE · Palencia
+  97,6 MHz · RNE · Palencia
+  101 MHz · RNE · Palencia
+
+Provincia: Palmas (Las)
+  101,2 MHz · Canarias Radio · Arrecife
+  99,3 MHz · Canarias Radio · Galdar
+  103,5 MHz · Canarias Radio · Haria
+  90,9 MHz · Canarias Radio · Mogan
+  104,4 MHz · Canarias Radio · Morro Jable
+  92 MHz · Canarias Radio · Oliva
+  100,8 MHz · Canarias Radio · Palmas
+  96,9 MHz · Canarias Radio · Puerto Rosario
+  88,5 MHz · RNE · Aguimes
+  99,1 MHz · RNE · Aguimes
+  100,9 MHz · RNE · Aguimes
+  106,5 MHz · RNE · Aguimes
+  89,8 MHz · RNE · Antigua
+  92,6 MHz · RNE · Antigua
+  96 MHz · RNE · Antigua
+  98 MHz · RNE · Antigua
+  92,5 MHz · RNE · Arrecife
+  94,9 MHz · RNE · Arrecife
+  100,2 MHz · RNE · Arrecife
+  102,8 MHz · RNE · Arrecife
+  99 MHz · RNE · Haria
+  99,6 MHz · RNE · Haria
+  102,3 MHz · RNE · Haria
+  106,5 MHz · RNE · Haria
+  88,6 MHz · RNE · Isleta
+  92,8 MHz · RNE · Isleta
+  95,1 MHz · RNE · Isleta
+  98,5 MHz · RNE · Isleta
+  87,7 MHz · RNE · Puerto Rosario
+  94,6 MHz · RNE · Puerto Rosario
+  100,6 MHz · RNE · Puerto Rosario
+  104,8 MHz · RNE · Puerto Rosario
+
+Provincia: Pontevedra
+  90,1 MHz · RNE · Domaio
+  92,1 MHz · RNE · Domaio
+  96 MHz · RNE · Domaio
+  97,4 MHz · RNE · Domaio
+  88,3 MHz · RNE · Pontevedra-Castrove
+  94,6 MHz · RNE · Pontevedra-Castrove
+  102,9 MHz · RNE · Pontevedra-Castrove
+  104,3 MHz · RNE · Pontevedra-Castrove
+  88 MHz · Radio Galega · Catoira-Xiabre
+  92,5 MHz · Radio Galega · Catoira-Xiabre
+  102,3 MHz · Radio Galega · Domaio
+  98,5 MHz · Radio Galega · Gondomar
+  102,6 MHz · Radio Galega · Gondomar
+  96,8 MHz · Radio Galega · Lalin
+  105 MHz · Radio Galega · Lalin
+  95,1 MHz · Radio Galega · Lavadores
+  101,8 MHz · Radio Galega · Lavadores
+  93,2 MHz · Radio Galega · Oia
+  99,8 MHz · Radio Galega · Pontevedra
+  101,4 MHz · Radio Galega · Pontevedra
+  91,2 MHz · Radio Galega · Redondela
+  103,2 MHz · Radio Galega · Tui
+  104,5 MHz · Radio Galega · Tui
+  100,9 MHz · Radio Galega · Xesteiras
+
+Provincia: Rioja (La)
+  94,7 MHz · RNE · Cervera Rio Alhama
+  97,3 MHz · RNE · Cervera Rio Alhama
+  98,8 MHz · RNE · Cervera Rio Alhama
+  101,3 MHz · RNE · Cervera Rio Alhama
+  92,3 MHz · RNE · Ezcaray
+  93,9 MHz · RNE · Ezcaray
+  98,9 MHz · RNE · Ezcaray
+  106 MHz · RNE · Ezcaray
+  88,5 MHz · RNE · Moncalvillo
+  94,6 MHz · RNE · Moncalvillo
+  102 MHz · RNE · Moncalvillo
+  103,3 MHz · RNE · Moncalvillo
+  87,6 MHz · RNE · Monte Yerga
+  96,5 MHz · RNE · Monte Yerga
+  105,4 MHz · RNE · Monte Yerga
+  106,8 MHz · RNE · Monte Yerga
+  102,5 MHz · RNE · Plana
+  104,3 MHz · RNE · Plana
+  93,3 MHz · RNE · S Leon
+
+Provincia: Salamanca
+  99,9 MHz · RNE · Bejar
+  101,6 MHz · RNE · Bejar
+  104,7 MHz · RNE · Bejar
+  92,4 MHz · RNE · Cabaco Peña Francia
+  95,4 MHz · RNE · Cabaco Peña Francia
+  102,9 MHz · RNE · Cabaco Peña Francia
+  88,1 MHz · RNE · Salamanca
+  91,4 MHz · RNE · Salamanca
+  94,5 MHz · RNE · Salamanca
+  102,2 MHz · RNE · Salamanca
+
+Provincia: Santa Cruz de Tenerife
+  88,1 MHz · Canarias Radio · Cristianos
+  102,3 MHz · Canarias Radio · Frontera
+  97,5 MHz · Canarias Radio · Garafia
+  100,9 MHz · Canarias Radio · Gomera
+  93,2 MHz · Canarias Radio · Hermigua
+  104,7 MHz · Canarias Radio · Realejos
+  96,7 MHz · Canarias Radio · S Sebastian Gomera
+  100,2 MHz · Canarias Radio · Silos
+  100,5 MHz · Canarias Radio · Sta Cruz Palma
+  104,2 MHz · Canarias Radio · Sta Cruz Tenerife
+  104,5 MHz · Canarias Radio · Taibique
+  89,1 MHz · Canarias Radio · Valle Gran Rey
+  103,2 MHz · Canarias Radio · Valverde
+  92,6 MHz · RNE · Cristianos
+  95,4 MHz · RNE · Cristianos
+  104 MHz · RNE · Cristianos
+  105,6 MHz · RNE · Cristianos
+  92,5 MHz · RNE · Frontera
+  93,9 MHz · RNE · Frontera
+  96,4 MHz · RNE · Frontera
+  98,2 MHz · RNE · Frontera
+  88,4 MHz · RNE · Fuencaliente
+  92,9 MHz · RNE · Fuencaliente
+  96,7 MHz · RNE · Fuencaliente
+  98,7 MHz · RNE · Fuencaliente
+  91,7 MHz · RNE · Gomera
+  94,3 MHz · RNE · Gomera
+  101,8 MHz · RNE · Gomera
+  105,2 MHz · RNE · Gomera
+  90 MHz · RNE · Izaña
+  92,3 MHz · RNE · Izaña
+  96,2 MHz · RNE · Izaña
+  98,1 MHz · RNE · Izaña
+  88,8 MHz · RNE · Montañeta
+  94,8 MHz · RNE · Montañeta
+  102,1 MHz · RNE · Montañeta
+  105,7 MHz · RNE · Montañeta
+  98,4 MHz · RNE · Paso
+  102,7 MHz · RNE · Paso
+  104,5 MHz · RNE · Paso
+  106,1 MHz · RNE · Paso
+  89,6 MHz · RNE · Sta Cruz Palma
+  90,8 MHz · RNE · Sta Cruz Palma
+  96,1 MHz · RNE · Sta Cruz Palma
+  103,8 MHz · RNE · Sta Cruz Palma
+  89,8 MHz · RNE · Valverde
+  97 MHz · RNE · Valverde
+  101,2 MHz · RNE · Valverde
+  104,9 MHz · RNE · Valverde
+
+Provincia: Segovia
+  91,5 MHz · RNE · Segovia
+  97 MHz · RNE · Segovia
+
+Provincia: Sevilla
+  99,7 MHz · Canal Extremadura Radio · Guadalcanal-Ext
+  90,4 MHz · Canal Sur Radio · Becerrero
+  94,1 MHz · Canal Sur Radio · Becerrero
+  99,2 MHz · Canal Sur Radio · Becerrero
+  103,9 MHz · Canal Sur Radio · Valencina
+  105,1 MHz · Canal Sur Radio · Valencina
+  90,6 MHz · RNE · Guadalcanal
+  90 MHz · RNE · Valencina
+  91,2 MHz · RNE · Valencina
+  93,7 MHz · RNE · Valencina
+  98,8 MHz · RNE · Valencina
+
+Provincia: Soria
+  88,7 MHz · RNE · Burgo Osma
+  96,1 MHz · RNE · Burgo Osma
+  98,4 MHz · RNE · Burgo Osma
+  102,8 MHz · RNE · Burgo Osma
+  90,5 MHz · RNE · Covaleda
+  93,2 MHz · RNE · Covaleda
+  98,8 MHz · RNE · Covaleda
+  106,8 MHz · RNE · Covaleda
+  95,5 MHz · RNE · Medinaceli
+  97,5 MHz · RNE · Medinaceli
+  100,3 MHz · RNE · Medinaceli
+  106,3 MHz · RNE · Medinaceli
+  90 MHz · RNE · Olvega
+  92,2 MHz · RNE · Olvega
+  95,5 MHz · RNE · Olvega
+  105,9 MHz · RNE · Olvega
+  92,4 MHz · RNE · S Leonardo Yague
+  99,6 MHz · RNE · S Leonardo Yague
+  100,9 MHz · RNE · S Leonardo Yague
+  105,2 MHz · RNE · S Leonardo Yague
+  94,8 MHz · RNE · S Pedro Manrique
+  99,3 MHz · RNE · S Pedro Manrique
+  102,7 MHz · RNE · S Pedro Manrique
+  103,9 MHz · RNE · S Pedro Manrique
+  89,7 MHz · RNE · Soria
+  91,5 MHz · RNE · Soria
+  94,3 MHz · RNE · Soria
+  104,7 MHz · RNE · Soria
+
+Provincia: Tarragona
+  88,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Cabra
+  95 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Cabra
+  98,1 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Cabra
+  104,9 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Cabra
+  89,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Falset
+  92,2 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Falset
+  93,8 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Falset
+  104,9 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Falset
+  90 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Flix
+  94,3 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Flix
+  97,3 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Flix
+  106,3 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Flix
+  90,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Montblanc
+  93,9 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Montblanc
+  97,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Montblanc
+  106,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Montblanc
+  88,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Monte Caro
+  102,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Monte Caro
+  100,2 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Musara
+  104,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Musara
+  105,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Musara
+  92,7 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Perello
+  100 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Perello
+  102,2 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Perello
+  106,3 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Perello
+  93,1 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Pujal
+  93,8 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Pujal
+  97,9 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Pujal
+  105,1 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Pujal
+  89,7 MHz · Catalunya Ràdio y otras cadenas de la CCMA · S Carles Rapita
+  92,3 MHz · Catalunya Ràdio y otras cadenas de la CCMA · S Carles Rapita
+  93,7 MHz · Catalunya Ràdio y otras cadenas de la CCMA · S Carles Rapita
+  97,4 MHz · Catalunya Ràdio y otras cadenas de la CCMA · S Carles Rapita
+  90 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Ulldemolins
+  95,5 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Ulldemolins
+  99,8 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Ulldemolins
+  102 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Ulldemolins
+  106,8 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Vandellos
+  87,7 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Vendrell
+  98,2 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Vendrell
+  99,7 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Vendrell
+  105,9 MHz · Catalunya Ràdio y otras cadenas de la CCMA · Vendrell
+  90,7 MHz · RNE · Monte Caro
+  93,6 MHz · RNE · Monte Caro
+  96,6 MHz · RNE · Monte Caro
+  99,6 MHz · RNE · Monte Caro
+  104,3 MHz · RNE · Monte Caro
+  102,8 MHz · RNE · Mora Nueva
+  88,8 MHz · RNE · Musara
+  91,5 MHz · RNE · Musara
+  94 MHz · RNE · Musara
+  94,5 MHz · RNE · Musara
+  106,5 MHz · RNE · Musara
+  106,7 MHz · RNE · Perello
+  99,9 MHz · RNE · Torre Español
+  91,8 MHz · RNE · Vandellos
+
+Provincia: Teruel
+  92,2 MHz · Aragón Radio · Albalate Arzobispo
+  98,6 MHz · Aragón Radio · Albarracin
+  91,1 MHz · Aragón Radio · Alcañiz
+  93,2 MHz · Aragón Radio · Andorra
+  96 MHz · Aragón Radio · Arcos Salinas
+  103,4 MHz · Aragón Radio · Jabalambre
+  101,7 MHz · Aragón Radio · Mezquin
+  96,6 MHz · Aragón Radio · Peracense
+  105,2 MHz · Aragón Radio · Teruel
+  97,3 MHz · Aragón Radio · Utrillas
+  91,8 MHz · Aragón Radio · Valdelinares
+  98,7 MHz · Aragón Radio · Valderrobres
+  89,5 MHz · RNE · Alcañiz
+  93,7 MHz · RNE · Alcañiz
+  99,3 MHz · RNE · Alcañiz
+  101,1 MHz · RNE · Alcañiz
+  90 MHz · RNE · Jabalambre
+  93,9 MHz · RNE · Jabalambre
+  100,1 MHz · RNE · Jabalambre
+  90,5 MHz · RNE · Montalban
+  92,7 MHz · RNE · Montalban
+  96,4 MHz · RNE · Montalban
+  101,5 MHz · RNE · Montalban
+  88,3 MHz · RNE · Peracense
+  98,1 MHz · RNE · Peracense
+  100,6 MHz · RNE · Peracense
+  106,1 MHz · RNE · Peracense
+  89,2 MHz · RNE · Teruel
+  94,5 MHz · RNE · Teruel
+  95,6 MHz · RNE · Teruel
+  104,7 MHz · RNE · Teruel
+
+Provincia: Toledo
+  89,4 MHz · RNE · Talavera Reina
+  94,7 MHz · RNE · Talavera Reina
+  97,8 MHz · RNE · Talavera Reina
+  105,6 MHz · RNE · Talavera Reina
+  99,9 MHz · RNE · Toledo
+  102 MHz · RNE · Toledo
+  103,9 MHz · RNE · Toledo
+  106,4 MHz · RNE · Toledo
+  105,8 MHz · Radio Castilla-La Mancha · Mora
+  100,6 MHz · Radio Castilla-La Mancha · S Pablo Montes
+  95,6 MHz · Radio Castilla-La Mancha · Sevilleja Jara
+  103 MHz · Radio Castilla-La Mancha · Ugena
+  98,4 MHz · Radio Castilla-La Mancha · Urda
+
+Provincia: Valencia/València
+  99,4 MHz · RNE · Cofrentes
+  97,4 MHz · RNE · Monduber
+  99,3 MHz · RNE · Monduber
+  100,1 MHz · RNE · Monduber
+  96,7 MHz · RNE · Ontinyent
+  100,7 MHz · RNE · Ontinyent
+  102,4 MHz · RNE · Ontinyent
+  88,2 MHz · RNE · Picayo
+  89,8 MHz · RNE · Picayo
+  95,1 MHz · RNE · Picayo
+  106,6 MHz · RNE · Picayo
+  87,9 MHz · RNE · Utiel
+  89,1 MHz · RNE · Utiel
+  96,6 MHz · RNE · Utiel
+  98,1 MHz · RNE · Utiel
+  103,5 MHz · À Punt Ràdio · Monduber
+  102,2 MHz · À Punt Ràdio · Picayo
+
+Provincia: Valladolid
+  88,3 MHz · RNE · Medina Campo
+  91,7 MHz · RNE · Medina Campo
+  92,2 MHz · RNE · Valladolid
+  93,1 MHz · RNE · Valladolid
+  95,1 MHz · RNE · Valladolid
+  97,3 MHz · RNE · Valladolid
+
+Provincia: Zamora
+  87,8 MHz · RNE · Benavente
+  91,3 MHz · RNE · Benavente
+  97,9 MHz · RNE · Benavente
+  100,2 MHz · RNE · Benavente
+  93,6 MHz · RNE · Puebla Sanabria
+  98 MHz · RNE · Puebla Sanabria
+  100,3 MHz · RNE · Puebla Sanabria
+  103,5 MHz · RNE · Puebla Sanabria
+  88,8 MHz · RNE · Zamora
+  96,7 MHz · RNE · Zamora
+  98,5 MHz · RNE · Zamora
+  101,8 MHz · RNE · Zamora
+
+Provincia: Zaragoza
+  99 MHz · Aragón Radio · Aldehuela Liestos
+  101,9 MHz · Aragón Radio · Caspe
+  93,7 MHz · Aragón Radio · Daroca
+  96,7 MHz · Aragón Radio · Ejea Caballeros
+  102,9 MHz · Aragón Radio · Inoges
+  97,5 MHz · Aragón Radio · Mequinenza
+  102,4 MHz · Aragón Radio · Muela
+  99,1 MHz · Aragón Radio · Sarda
+  103 MHz · Aragón Radio · Sastago
+  95 MHz · Aragón Radio · Sos Rey Catolico
+  96,8 MHz · Aragón Radio · Tarazona-Grisel
+  94,9 MHz · Aragón Radio · Zaragoza
+  90,2 MHz · RNE · Caspe
+  91,7 MHz · RNE · Caspe
+  99 MHz · RNE · Caspe
+  103,7 MHz · RNE · Caspe
+  92,1 MHz · RNE · Ejea Caballeros
+  94,8 MHz · RNE · Ejea Caballeros
+  98,9 MHz · RNE · Ejea Caballeros
+  106,4 MHz · RNE · Ejea Caballeros
+  89,4 MHz · RNE · Inoges
+  92,4 MHz · RNE · Inoges
+  99,7 MHz · RNE · Inoges
+  105 MHz · RNE · Inoges
+  90,9 MHz · RNE · Muela
+  94,5 MHz · RNE · Muela
+  96,3 MHz · RNE · Muela
+  103,6 MHz · RNE · Muela
+  92,5 MHz · RNE · Zaragoza
+  100 MHz · RNE · Zaragoza
+  104,4 MHz · RNE · Zaragoza
+  106,2 MHz · RNE · Zaragoza
+
+Provincia: Ávila
+  90,3 MHz · RNE · Arenas S Pedro
+  102,4 MHz · RNE · Arenas S Pedro
+  87,6 MHz · RNE · Avila
+  92 MHz · RNE · Avila
+  97,8 MHz · RNE · Avila
+  102,4 MHz · RNE · Avila
+  89,2 MHz · RNE · Barco Avila
+  91,2 MHz · RNE · Barco Avila
+  99,6 MHz · RNE · Barco Avila
+  104,3 MHz · RNE · Barco Avila

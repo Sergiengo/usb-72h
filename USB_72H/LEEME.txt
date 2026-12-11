@@ -32,7 +32,9 @@ USB 72H - KIT DE EMERGENCIA SIN INTERNET (ESPAÑA)
    Si el equipo no puede dibujar el mapa, el buscador todavía
    permite consultar nombres y coordenadas sin conexión.
 
-5. Si el navegador no funciona, abre directamente estos PDF:
+5. Si el navegador no funciona, abre kit\datos\radio-fm.txt en
+   el Bloc de notas para buscar emisoras por provincia o repetidor.
+   También puedes abrir directamente estos PDF:
    - imprimir\ficha-1-primeras-24-horas.pdf
    - imprimir\ficha-3-plan-familiar-radio.pdf (para rellenar a mano)
    - imprimir\ficha-2-mapa-local.pdf (ejemplo de Gandia)

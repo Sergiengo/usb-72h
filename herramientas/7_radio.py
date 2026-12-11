@@ -1,8 +1,8 @@
 """Frecuencias oficiales de radio (Ministerio para la Transformación Digital) -> datos del kit.
 
 Uso: python -I 7_radio.py CARPETA_DESCARGA SALIDA_JS
-Descarga (si faltan) los listados oficiales XLSX/PDF de RNE (FM y onda media) y de
-las emisoras autonómicas, los lee y escribe SALIDA_JS (window.KIT_RADIO).
+Descarga (si faltan) los listados oficiales XLSX/PDF de FM de RNE y de
+las emisoras autonómicas, los lee y escribe SALIDA_JS (window.KIT_RADIO) y radio-fm.txt en la misma carpeta.
 Lee XLSX con zipfile (sin dependencias). Aragón y Castilla-La Mancha solo tienen
 .xls antiguo: se leen del PDF con pypdf (variable PYPDF_DIR = carpeta con pypdf).
 """
@@ -115,6 +115,35 @@ def filas_pdf(f: Path):
     return out, fecha
 
 
+def escribir_radio_txt(datos: dict, salida: Path) -> None:
+    provincias = {}
+
+    def agregar(emisora, registros):
+        for estacion in registros:
+            provincia = estacion["prov"]
+            provincias.setdefault(provincia, []).append((emisora, estacion["nombre"], estacion["f"]))
+
+    agregar("RNE", datos["rne_fm"])
+    for red in datos["autonomicas"].values():
+        agregar(red["emisora"], red["lista"])
+
+    lineas = [
+        "RADIO FM · ESPAÑA",
+        "Busca tu provincia o el nombre del repetidor con Ctrl+F.",
+        "Prueba la frecuencia en tu radio y anota en papel la que recibas mejor.",
+        "Los listados de RNE agrupan varias cadenas. La cobertura depende del lugar.",
+        "",
+        "Fuente: listados de FM del Ministerio para la Transformación Digital.",
+        "Fecha de consulta: " + datos["consultado"],
+        "Detalles y fechas de los listados: kit/radio.html.",
+    ]
+    for provincia, estaciones in sorted(provincias.items()):
+        lineas.extend(["", "Provincia: " + provincia])
+        for emisora, repetidor, frecuencia in sorted(estaciones):
+            dial = str(frecuencia).replace(".", ",").removesuffix(",0")
+            lineas.append(f"  {dial} MHz · {emisora} · {repetidor}")
+    salida.write_text("\n".join(lineas) + "\n", encoding="utf-8-sig")
+
 def main(carpeta: Path, salida: Path) -> None:
     carpeta.mkdir(parents=True, exist_ok=True)
     datos = {"consultado": "2026-12-11", "pagina_fm": PAGINA_FM,
@@ -136,6 +165,7 @@ def main(carpeta: Path, salida: Path) -> None:
         print(ca, len(v["lista"]), v["fecha"])
     print("RNE FM", len(datos["rne_fm"]))
     salida.parent.mkdir(parents=True, exist_ok=True)
+    escribir_radio_txt(datos, salida.with_name("radio-fm.txt"))
     salida.write_text("window.KIT_RADIO=" + json.dumps(datos, ensure_ascii=False, separators=(",", ":")) + ";\n",
                       encoding="utf-8")
 
