@@ -28,17 +28,16 @@
     aviso(k, "No se pudieron leer los datos. Comprueba tu copia en papel antes de hacer cambios.");
     return d;
   }
-  var hm = function (d) { return d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" }); };
+  var hm = function (d, zonaHoraria) { return d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", timeZone: zonaHoraria }); };
 
   /* Reloj y estado */
   function tic() {
     var a = new Date();
     $("reloj").textContent = hm(a);
+    actualizarSol(a);
     $("fecha").textContent = a.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     $("b-red").innerHTML = navigator.onLine ? 'Red del equipo: <span class="ok">activa</span> (no garantiza internet)' : 'Red del equipo: <span class="mal">sin conexión</span>';
   }
-  tic();
-  setInterval(tic, 15000);
   if (navigator.getBattery) {
     navigator.getBattery().then(function (b) {
       function pinta() {
@@ -56,6 +55,20 @@
   var PROV = window.KIT_PROVINCIAS || [];
   var R = window.KIT_RADIO;
   PROV.forEach(function (p, i) { $("provincia").add(new Option(p.p + " (" + p.ca + ")", i)); });
+  function actualizarSol(ahora) {
+    var provincia = $("provincia").value;
+    if (provincia === "" || !window.kitSol) return;
+    var p = PROV[+provincia];
+    var zonaHoraria = p.ca === "Canarias" ? "Atlantic/Canary" : "Europe/Madrid";
+    var s = window.kitSol(p.lat, p.lon, ahora, zonaHoraria);
+    if (!s) return;
+    $("z-sale").textContent = hm(s.salida, zonaHoraria);
+    $("z-pone").textContent = hm(s.puesta, zonaHoraria);
+    var minutos = Math.max(0, Math.round((s.puesta - ahora) / 60000));
+    $("z-luz").textContent = ahora < s.salida ? "Aún no ha salido el sol." :
+      ahora >= s.puesta ? "El sol ya se ha puesto." :
+      "Hasta la puesta de sol: " + Math.floor(minutos / 60) + " h " + minutos % 60 + " min.";
+  }
   function zona() {
     var i = $("provincia").value;
     $("zona").hidden = i === "";
@@ -63,15 +76,7 @@
     if (i === "") return;
     var p = PROV[+i];
     $("z-capital").textContent = p.cap;
-    var s = window.kitSol ? window.kitSol(p.lat, p.lon, new Date()) : null;
-    if (s) {
-      $("z-sale").textContent = hm(s.salida);
-      $("z-pone").textContent = hm(s.puesta);
-      var queda = (s.puesta - new Date()) / 36e5;
-      $("z-luz").textContent = queda > 0 && new Date() > s.salida
-        ? "Quedan unas " + Math.floor(queda) + " h " + Math.round((queda % 1) * 60) + " min de luz."
-        : "Ahora es de noche.";
-    }
+    actualizarSol(new Date());
     var lista = $("z-radio");
     lista.innerHTML = "";
     if (R) {
@@ -98,6 +103,8 @@
     zona();
   });
   zona();
+  tic();
+  setInterval(tic, 15000);
 
   /* Kit 72 h */
   var cajas = document.querySelectorAll("#kit-lista input");

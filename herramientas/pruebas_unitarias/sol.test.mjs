@@ -15,4 +15,17 @@ for (const [f, s, p] of casos) {
   if (!ok) mal++;
   console.log(f.toDateString(), hm(r.salida), hm(r.puesta), ok ? "OK" : `FALLO (esperado ${s} ${p})`);
 }
+// A las 23:30 UTC ya es domingo en Madrid y aún es sábado en Canarias.
+const medianoche = new Date("2026-03-28T23:30:00Z");
+for (const [zona, lat, lon, dia] of [
+  ["Europe/Madrid", 40.4168, -3.7038, 29],
+  ["Atlantic/Canary", 28.12884, -15.43493, 28],
+]) {
+  const local = sol(lat, lon, medianoche, zona);
+  const control = sol(lat, lon, new Date(2026, 2, dia, 12));
+  if (+local.salida !== +control.salida || +local.puesta !== +control.puesta) {
+    console.error("Fecha civil incorrecta en " + zona);
+    mal++;
+  }
+}
 process.exit(mal ? 1 : 0);

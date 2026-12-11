@@ -1,11 +1,19 @@
 /* Salida y puesta de sol aproximadas (algoritmo de NOAA, error típico de 1-2 minutos).
-   Sin red. Devuelve objetos Date en hora del equipo. */
+   Sin red. Devuelve instantes como objetos Date. */
 (function (global) {
   "use strict";
   var rad = Math.PI / 180;
-  function sol(lat, lon, fecha) {
+  function sol(lat, lon, fecha, zonaHoraria) {
     // Mediodía UTC del día pedido
     var d = Date.UTC(fecha.getFullYear(), fecha.getMonth(), fecha.getDate(), 12);
+    if (zonaHoraria) {
+      var partes = new Intl.DateTimeFormat("es-ES", {
+        timeZone: zonaHoraria, year: "numeric", month: "numeric", day: "numeric"
+      }).formatToParts(fecha);
+      var civil = {};
+      partes.forEach(function (parte) { civil[parte.type] = parte.value; });
+      d = Date.UTC(+civil.year, +civil.month - 1, +civil.day, 12);
+    }
     var n = Math.round((d / 864e5) - 10957.5); // días desde J2000
     var jStar = n - lon / 360;
     var M = (357.5291 + 0.98560028 * jStar) % 360;
