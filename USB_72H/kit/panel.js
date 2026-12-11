@@ -156,7 +156,11 @@
       aviso("plan", "Hay campos guardados que no se han podido leer. Revisa los espacios vacíos con tu copia en papel.");
     }
     $(id).value = plan[id] || "";
-    $(id).addEventListener("input", function () { plan[id] = this.value; guardar("plan", plan); });
+    $(id).addEventListener("input", function () {
+      $("estado-borrado").textContent = "";
+      plan[id] = this.value;
+      guardar("plan", plan);
+    });
   });
   $("p-borrar").addEventListener("click", function () {
     if (!confirm("¿Borrar tu plan de este equipo? No se puede deshacer.")) return;
@@ -166,6 +170,8 @@
     }
     plan = {};
     campos.forEach(function (id) { $(id).value = ""; });
+    $("p-punto1").focus();
+    $("estado-borrado").textContent = "Plan borrado de este navegador.";
   });
 
   /* Solo el botón específico incluye los datos personales en el resumen. */
