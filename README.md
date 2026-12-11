@@ -56,4 +56,4 @@ Fuentes Noto Sans y sprites: `github.com/protomaps/basemaps-assets` (`fonts/Noto
 
 - Datos de mapa: © colaboradores de OpenStreetMap, ODbL 1.0.
 - Software de terceros: ver `USB_72H/kit/lib/licencias/`.
-- Contenido y código propios: pendiente de elegir licencia antes de publicar.
+- Código y documentación originales de USB 72H: [licencia MIT](LICENSE). Los datos, las bibliotecas y los materiales de terceros se identifican en el inventario de fuentes.

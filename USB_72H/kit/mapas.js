@@ -12,7 +12,7 @@
     bomberos: "#ff6d00", policia: "#7c8cff", ayuntamiento: "#e0e0e0", gasolinera: "#b388ff",
     desfibrilador: "#ff4081", refugio: "#a1887f" };
   var mapa = null, listo = false, noche = leer("noche", true);
-  function guardar(k, v) { try { localStorage.setItem("kit.mapa." + k, JSON.stringify(v)); } catch (e) { /* sin almacenamiento */ } }
+  function guardar(k, v) { try { localStorage.setItem("kit.mapa." + k, JSON.stringify(v)); if (k === "objetos") $("aviso-guardado").hidden = true; } catch (e) { if (k === "objetos") $("aviso-guardado").hidden = false; } }
   function leer(k, d) { try { var v = localStorage.getItem("kit.mapa." + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
   function estado(t) { $("estado-mapa").textContent = t; }
   function norm(s) {
@@ -278,7 +278,16 @@
     x.push("</gpx>");
     descargar("usb72h-marcas-rutas.gpx", "application/gpx+xml", x.join("\n"));
   });
-  function numOk(c) { return isFinite(c[0]) && isFinite(c[1]) && Math.abs(c[0]) <= 180 && Math.abs(c[1]) <= 90; }
+  function puntoGPX(nodo) {
+    return ["lon", "lat"].map(function (atributo) {
+      var valor = nodo.getAttribute(atributo);
+      return valor && valor.trim() ? Number(valor) : NaN;
+    });
+  }
+  function numOk(c) {
+    return Array.isArray(c) && Number.isFinite(c[0]) && Number.isFinite(c[1]) &&
+      Math.abs(c[0]) <= 180 && Math.abs(c[1]) <= 90;
+  }
   $("importar").addEventListener("change", function () {
     var f = this.files && this.files[0];
     if (!f) return;
@@ -291,12 +300,16 @@
           if (d.querySelector("parsererror")) throw new Error("GPX no válido");
           var nom = function (n, def) { var e = n.querySelector("name"); return e ? e.textContent : def; };
           d.querySelectorAll("wpt").forEach(function (w) {
-            nuevos.push({ tipo: "marca", nombre: nom(w, "Marca"), coords: [+w.getAttribute("lon"), +w.getAttribute("lat")] });
+            nuevos.push({ tipo: "marca", nombre: nom(w, "Marca"), coords: puntoGPX(w) });
           });
           d.querySelectorAll("trk, rte").forEach(function (t) {
-            var c = [];
-            t.querySelectorAll("trkpt, rtept").forEach(function (p) { c.push([+p.getAttribute("lon"), +p.getAttribute("lat")]); });
-            if (c.length > 1) nuevos.push({ tipo: "ruta", nombre: nom(t, "Ruta"), coords: c });
+            var segmentos = t.localName === "trk" ? Array.from(t.querySelectorAll("trkseg")) : [t];
+            segmentos.forEach(function (segmento, indice) {
+              var coords = Array.from(segmento.querySelectorAll("trkpt, rtept"), puntoGPX);
+              var nombre = nom(t, "Ruta");
+              if (segmentos.length > 1) nombre += " · tramo " + (indice + 1);
+              nuevos.push({ tipo: "ruta", nombre: nombre, coords: coords });
+            });
           });
         } else {
           var g = JSON.parse(lector.result);
@@ -306,7 +319,11 @@
             if (gm.type === "LineString") nuevos.push({ tipo: "ruta", nombre: n || "Ruta", coords: gm.coordinates.map(function (p) { return p.slice(0, 2); }) });
           });
         }
-        nuevos = nuevos.filter(function (o) { return o.tipo === "marca" ? numOk(o.coords) : o.coords.every(numOk); });
+        if (!nuevos.length) throw new Error("No contiene marcas ni rutas compatibles.");
+        var validos = nuevos.every(function (o) {
+          return o.tipo === "marca" ? numOk(o.coords) : o.coords.length >= 2 && o.coords.every(numOk);
+        });
+        if (!validos) throw new Error("Hay coordenadas incompletas o una ruta con menos de dos puntos. No se ha añadido nada.");
         objetos = objetos.concat(nuevos);
         guardarObjetos();
         alert("Importado: " + nuevos.length + " marcas y rutas.");

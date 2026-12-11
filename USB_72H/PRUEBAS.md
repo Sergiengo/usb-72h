@@ -47,6 +47,10 @@ Prueba en Chrome para Windows con perfil temporal, red desactivada en el navegad
 - El PDF de una página contenía los siete campos del plan y los siete artículos pendientes. Los seis artículos preparados quedaron fuera.
 - En una segunda prueba se abrió la vista previa nativa y se pulsó «Cancelar». Volvió el panel y se vació el resumen de impresión.
 
+## Copia de marcas y rutas
+
+En Chrome sin red se importó un GPX con una marca y dos tramos separados. Se descargaron las copias GPX y GeoJSON desde el visor y cada archivo se abrió en un perfil vacío. Al recargar se conservaron los nombres, las coordenadas y los tramos. Un GPX con una coordenada ausente dejó intacta la lista previa. Al simular un fallo de escritura en el navegador apareció el aviso para exportar antes de cerrar.
+
 ## Comprobaciones adicionales
 
 - PDF: `ficha-1`, `ficha-2` y `ficha-3` de 1 página cada una; `callejero` de Gandia, 23 páginas. Al imprimir, el estilo oscuro pasa a blanco y negro.
@@ -58,7 +62,7 @@ Prueba en Chrome para Windows con perfil temporal, red desactivada en el navegad
 - **USB físico:** no se ha probado en un USB físico. La prueba se hizo en el disco del equipo, en otra ruta. La lectura del mapa desde un USB lento puede ser más lenta.
 - **Desconexión real** del Wi-Fi o del cable: no se hizo; la red se bloqueó en el navegador.
 - **Doble clic manual** con el navegador predeterminado.
-- Exportar e importar GPX/GeoJSON (descarga de archivos), imprimir la vista del mapa y el botón «Mi posición» (necesita GPS o red).
+- Imprimir la vista del mapa y el botón «Mi posición» (necesita GPS o red).
 - Firefox, Safari, macOS, Linux, Android, iOS y equipos antiguos o sin WebGL.
 - Lectores de pantalla.
 - Impresión real en papel (solo PDF).
