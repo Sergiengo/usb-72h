@@ -2,8 +2,32 @@
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
-  var guardar = function (k, v) { try { localStorage.setItem("kit." + k, JSON.stringify(v)); } catch (e) { /* sin almacenamiento */ } };
-  var leer = function (k, d) { try { var v = localStorage.getItem("kit." + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+  var avisos = { provincia: "fallo-zona", kit72: "fallo-kit", plan: "fallo-plan" };
+  function aviso(k, mensaje) {
+    var nodo = $(avisos[k]);
+    nodo.hidden = !mensaje;
+    nodo.textContent = mensaje;
+  }
+  function guardar(k, v) {
+    try {
+      localStorage.setItem("kit." + k, JSON.stringify(v));
+      aviso(k, "");
+      return true;
+    } catch (e) {
+      aviso(k, "No se han guardado los cambios. Anótalos antes de cerrar esta página.");
+      return false;
+    }
+  }
+  function leer(k, d) {
+    try {
+      var v = localStorage.getItem("kit." + k);
+      if (v === null) return d;
+      var dato = JSON.parse(v);
+      if (dato !== null && typeof dato === typeof d && Array.isArray(dato) === Array.isArray(d)) return dato;
+    } catch (e) { /* El navegador puede impedir la lectura de archivos locales. */ }
+    aviso(k, "No se pudieron leer los datos. Comprueba tu copia en papel antes de hacer cambios.");
+    return d;
+  }
   var hm = function (d) { return d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" }); };
 
   /* Reloj y estado */
@@ -34,7 +58,6 @@
   PROV.forEach(function (p, i) { $("provincia").add(new Option(p.p + " (" + p.ca + ")", i)); });
   function zona() {
     var i = $("provincia").value;
-    guardar("provincia", i);
     $("zona").hidden = i === "";
     $("zona-vacia").hidden = i !== "";
     if (i === "") return;
@@ -70,20 +93,31 @@
     $("z-mapa").href = "kit/mapas.html#12/" + p.lat.toFixed(4) + "/" + p.lon.toFixed(4);
   }
   $("provincia").value = leer("provincia", "");
-  $("provincia").addEventListener("change", zona);
+  $("provincia").addEventListener("change", function () {
+    guardar("provincia", this.value);
+    zona();
+  });
   zona();
 
   /* Kit 72 h */
   var cajas = document.querySelectorAll("#kit-lista input");
   var marcado = leer("kit72", []);
-  function cuenta() {
+  var filtro = $("pendientes");
+  function cuenta(cambio) {
     var n = 0, est = [];
     cajas.forEach(function (c, i) { est[i] = c.checked; if (c.checked) n++; });
-    guardar("kit72", est);
+    if (cambio) guardar("kit72", est);
+    var solo = filtro.getAttribute("aria-pressed") === "true";
+    cajas.forEach(function (c) { c.closest("li").hidden = solo && c.checked; });
     $("kit-cuenta").textContent = n + " de " + cajas.length + " preparados";
     $("kit-barra").style.width = Math.round(100 * n / cajas.length) + "%";
   }
-  cajas.forEach(function (c, i) { c.checked = !!marcado[i]; c.addEventListener("change", cuenta); });
+  cajas.forEach(function (c, i) { c.checked = !!marcado[i]; c.addEventListener("change", function () { cuenta(true); }); });
+  filtro.hidden = false;
+  filtro.addEventListener("click", function () {
+    this.setAttribute("aria-pressed", this.getAttribute("aria-pressed") !== "true");
+    cuenta();
+  });
   cuenta();
 
   /* Mi plan */
@@ -95,8 +129,46 @@
   });
   $("p-borrar").addEventListener("click", function () {
     if (!confirm("¿Borrar tu plan de este equipo? No se puede deshacer.")) return;
+    if (!guardar("plan", {})) {
+      aviso("plan", "No se pudo borrar el plan. Puede quedar una copia en este navegador.");
+      return;
+    }
     plan = {};
     campos.forEach(function (id) { $(id).value = ""; });
-    guardar("plan", plan);
+  });
+
+  /* Solo el botón específico incluye los datos personales en el resumen. */
+  var resumen = $("resumen");
+  function limpiarResumen() {
+    document.body.classList.remove("con-resumen");
+    resumen.textContent = "";
+  }
+  window.addEventListener("afterprint", limpiarResumen);
+  $("imprimir-plan").hidden = false;
+  $("imprimir-plan").addEventListener("click", function () {
+    limpiarResumen();
+    function linea(tipo, texto) {
+      var el = document.createElement(tipo);
+      el.textContent = texto;
+      resumen.appendChild(el);
+    }
+    linea("h1", "USB 72H · Plan familiar");
+    linea("p", "Impreso el " + new Date().toLocaleDateString("es-ES") + " · Datos personales");
+    campos.forEach(function (id) {
+      var campo = $(id);
+      linea("p", campo.labels[0].textContent + ": " + (campo.value.trim() || "________________________"));
+    });
+    linea("h2", "Kit de 72 horas · Pendiente");
+    var lista = document.createElement("ul");
+    cajas.forEach(function (c) {
+      if (c.checked) return;
+      var li = document.createElement("li");
+      li.textContent = c.labels[0].textContent;
+      lista.appendChild(li);
+    });
+    if (lista.children.length) resumen.appendChild(lista);
+    else linea("p", "Todos los elementos están marcados.");
+    document.body.classList.add("con-resumen");
+    try { window.print(); } finally { limpiarResumen(); }
   });
 })();
