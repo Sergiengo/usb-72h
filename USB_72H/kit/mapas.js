@@ -680,6 +680,10 @@
     var t = el("table"), filas = [["Centro (cruz)", c[1].toFixed(5) + ", " + c[0].toFixed(5) + " · " + G.textoUtm(c[0], c[1])],
       ["Orientación", "Dirección del borde superior: " + Math.round((mapa.getBearing() + 360) % 360) % 360 + "° desde el norte."],
       ["Datos", "© colaboradores de OpenStreetMap (ODbL) · Protomaps"]];
+    var enLaCruz = mapa.queryRenderedFeatures([x, y], { layers: ["marcas"] })
+      .filter(function (f) { return f.properties.tipo === "marca"; })
+      .map(function (f) { return f.properties.nombre; });
+    if (enLaCruz.length) filas.splice(1, 0, ["Marcas en la cruz", Array.from(new Set(enLaCruz)).join(" · ")]);
     filas.forEach(function (f) { var tr = el("tr"); tr.appendChild(el("th", f[0])); tr.appendChild(el("td", f[1])); t.appendChild(tr); });
     d.appendChild(t);
   });
