@@ -1,0 +1,8 @@
+europa_z6  11 MB
+europa_z7  59 MB
+europa_z8  198 MB
+es_pt_fr_ad_z11  579 MB
+es_pt_fr_ad_z12  1.4 GB
+es_pt_fr_ad_z13  2.9 GB
+canarias_z12  5.8 MB
+comunitat_valenciana_z14  116 MB

@@ -1,0 +1,136 @@
+/* USB 72H - estilo común. Alto contraste, texto grande, foco visible. Sin recursos externos. */
+:root {
+  --texto: #000;
+  --fondo: #fff;
+  --suave: #f2f2f2;
+  --borde: #000;
+  --aviso: #fff3c4;
+  --peligro: #b00000;
+  --enlace: #0033aa;
+  --foco: #ffbf00;
+}
+* { box-sizing: border-box; }
+html { font-size: 20px; }
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fondo);
+}
+main { max-width: 52rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0.5rem 0 1rem; }
+h2 { font-size: 1.5rem; margin: 2rem 0 0.5rem; border-bottom: 4px solid var(--borde); padding-bottom: 0.2rem; }
+h3 { font-size: 1.15rem; margin: 1.2rem 0 0.3rem; }
+a { color: var(--enlace); text-decoration-thickness: 2px; }
+a:focus, button:focus, input:focus, select:focus, summary:focus {
+  outline: 5px solid var(--foco);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 8px #000;
+}
+.saltar { position: absolute; left: -999px; top: 0; background: #000; color: #fff; padding: 0.5rem 1rem; z-index: 10; }
+.saltar:focus { left: 0; }
+.migas { font-size: 1rem; margin: 0.5rem 0; }
+.migas a { font-weight: bold; }
+
+/* Portada */
+.portada h1 { font-size: 2.4rem; text-align: center; }
+.portada .sub { text-align: center; font-size: 1.1rem; margin-top: 0; }
+.botones { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.boton {
+  display: block; text-align: center; text-decoration: none;
+  font-size: 1.7rem; font-weight: 800; padding: 1.6rem 1rem;
+  color: #fff; background: #000; border: 5px solid #000; border-radius: 0.6rem;
+}
+.boton small { display: block; font-size: 1rem; font-weight: 600; margin-top: 0.3rem; }
+.boton:hover { background: #fff; color: #000; }
+.boton:focus { background: var(--foco); color: #000; }
+.tecla { display: inline-block; border: 2px solid currentColor; border-radius: 4px; padding: 0 0.3rem; font-size: 0.9rem; }
+
+/* Avisos y cajas */
+.aviso { background: var(--aviso); border: 3px solid #000; padding: 0.6rem 0.9rem; }
+.peligro { border: 4px solid var(--peligro); padding: 0.6rem 0.9rem; }
+.peligro strong:first-child { color: var(--peligro); }
+.caja { border: 3px solid #000; padding: 0.6rem 0.9rem; margin: 1rem 0; }
+.meta { font-size: 0.85rem; background: var(--suave); border-left: 6px solid #000; padding: 0.4rem 0.8rem; margin: 0.5rem 0 1rem; }
+.meta p { margin: 0.15rem 0; }
+.url { font-family: Consolas, monospace; font-size: 0.8rem; word-break: break-all; }
+
+/* Fichas de guía */
+.ficha { border: 3px solid #000; padding: 0 1rem 1rem; margin: 1.5rem 0; break-inside: avoid-page; }
+.ficha > h2 { border: 0; margin-top: 0.8rem; }
+.ficha ol li, .ficha ul li { margin: 0.3rem 0; }
+.ficha h3.hacer::before { content: "✔ "; }
+.ficha h3.evitar::before { content: "✖ "; color: var(--peligro); }
+.ficha h3.ayuda::before { content: "☎ "; }
+.ficha h3.cuando::before { content: "▶ "; }
+.indice-fichas { columns: 2 16rem; padding-left: 1.2rem; }
+.indice-fichas li { margin: 0.25rem 0; }
+
+/* Tablas */
+table { border-collapse: collapse; width: 100%; margin: 0.5rem 0 1rem; }
+th, td { border: 2px solid #000; padding: 0.3rem 0.5rem; text-align: left; vertical-align: top; }
+th { background: var(--suave); }
+td.vacio { height: 2.2rem; }
+
+/* Casillas para rellenar a mano */
+.rellenar { display: inline-block; min-width: 10rem; border-bottom: 2px solid #000; height: 1.3rem; }
+.casilla { display: inline-block; width: 1.1rem; height: 1.1rem; border: 2px solid #000; vertical-align: middle; margin-right: 0.4rem; }
+ul.check { list-style: none; padding-left: 0; }
+ul.check li::before { content: ""; display: inline-block; width: 1rem; height: 1rem; border: 2px solid #000; margin-right: 0.5rem; vertical-align: -2px; }
+
+/* Mapas */
+#mapa { width: 100%; height: 70vh; min-height: 22rem; border: 3px solid #000; background: #eee; }
+.mapa-svg { width: 100%; height: auto; border: 2px solid #000; }
+.leyenda .ley { display: inline-block; width: 1.3rem; height: 1.3rem; color: #fff; font-weight: bold; text-align: center; border-radius: 50%; line-height: 1.3rem; font-size: 0.8rem; }
+.pie-mapa { font-size: 0.8rem; }
+.buscador { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: end; }
+.buscador label { display: block; font-weight: bold; }
+input, select, button { font-size: 1.1rem; padding: 0.5rem; border: 3px solid #000; border-radius: 0.3rem; background: #fff; color: #000; }
+button { font-weight: bold; background: #000; color: #fff; cursor: pointer; }
+button:hover { background: #333; }
+#resultados li { margin: 0.4rem 0; }
+#resultados button { font-size: 0.9rem; padding: 0.2rem 0.6rem; margin-left: 0.4rem; }
+.estado { font-weight: bold; padding: 0.5rem; border: 3px dashed #000; }
+.indice th, .indice td { font-size: 0.8rem; padding: 0.15rem 0.3rem; }
+
+.pie { font-size: 0.85rem; border-top: 2px solid #000; margin-top: 2rem; padding-top: 0.5rem; }
+.no-imprimir { }
+
+/* Impresión A4 */
+@page { size: A4; margin: 12mm; }
+@media print {
+  html { font-size: 11pt; }
+  body { background: #fff; }
+  main { max-width: none; padding: 0; }
+  .no-imprimir, .saltar, .migas, #mapa, .buscador { display: none !important; }
+  a { color: #000; text-decoration: none; }
+  h2 { margin-top: 0.8rem; }
+  .ficha { border-width: 2px; }
+  .hoja { break-after: page; }
+  .hoja:last-of-type { break-after: auto; }
+  .columnas tbody { columns: 2; }
+}
+/* Fichas A4: una página por ficha */
+.a4 { max-width: 190mm; margin: 0 auto; }
+.a4 h1 { font-size: 1.6rem; margin: 0 0 0.3rem; }
+.a4 h2 { font-size: 1.15rem; margin: 0.7rem 0 0.25rem; }
+@media print {
+  .a4 { font-size: 10pt; }
+  .a4 h1 { font-size: 17pt; }
+  .a4 h2 { font-size: 12pt; }
+  .a4 ol, .a4 ul { margin: 0.1rem 0; padding-left: 1.2rem; }
+  .a4 li { margin: 0.05rem 0; }
+  .a4 td.vacio { height: 6mm; }
+  .a4 .pie { margin-top: 0.4rem; padding-top: 0.2rem; font-size: 8pt; }
+  .a4 h2 { margin: 0.45rem 0 0.15rem; border-bottom-width: 3px; }
+  .a4 table { margin: 0.2rem 0 0.4rem; }
+  .a4 th, .a4 td { padding: 0.12rem 0.4rem; }
+  .a4 .caja, .a4 .peligro { margin: 0.4rem 0; padding: 0.3rem 0.6rem; }
+  .a4 p { margin: 0.3rem 0; }
+}
+.dos-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.2rem; }
+@media (max-width: 40rem) { .dos-col { grid-template-columns: 1fr; } }
+/* Globos del mapa: texto legible, sin chocar con el botón de cerrar */
+.maplibregl-popup-content { font-size: 1rem; padding: 0.6rem 1.8rem 0.6rem 0.8rem; }
+.maplibregl-popup-close-button { font-size: 1.4rem; width: 1.6rem; }

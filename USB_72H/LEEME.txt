@@ -1,0 +1,27 @@
+USB 72H - KIT DE EMERGENCIA SIN INTERNET
+=========================================
+
+1. Abre el archivo EMPIEZA_AQUI.html con doble clic.
+   Se abre en el navegador. No necesitas internet, cuenta ni instalación.
+
+2. Si no se abre:
+   - Pulsa con el botón derecho en EMPIEZA_AQUI.html.
+   - Elige "Abrir con" y elige un navegador (Edge, Chrome o Firefox).
+
+3. Si el navegador no funciona, usa los PDF:
+   - imprimir\ficha-1-primeras-24-horas.pdf
+   - imprimir\ficha-2-mapa-local.pdf
+   - imprimir\ficha-3-plan-familiar-radio.pdf
+   - mapas\gandia-safor\callejero.pdf
+
+4. Imprime las tres fichas cuando tengas electricidad.
+   El USB necesita un equipo con batería. El papel no.
+
+PELIGRO PARA LA VIDA: llama al 112 si hay red.
+Un walkie no llama al 112.
+
+Probado en Windows 10 con Microsoft Edge y Google Chrome (11/12/2026).
+No probado en otros sistemas. No garantizamos que funcione en cualquier equipo.
+
+Mapa: (c) colaboradores de OpenStreetMap, ODbL 1.0.
+Revisión del contenido: 11/12/2026.

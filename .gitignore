@@ -1,0 +1,7 @@
+# Datos brutos y herramientas: no van al repositorio ni al USB
+*.osm.pbf
+raw/
+node_modules/
+__pycache__/
+*.tmp
+netlog-*.json

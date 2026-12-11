@@ -1,0 +1,30 @@
+OK    Enlaces locales (14 páginas) 
+OK    Sin enlaces ni recursos externos en las páginas 
+OK    Carga EMPIEZA_AQUI.html 
+OK    Carga imprimir\ficha-1-primeras-24-horas.html 
+OK    Carga imprimir\ficha-2-mapa-local.html 
+OK    Carga imprimir\ficha-3-plan-familiar-radio.html 
+OK    Carga kit\fuentes.html 
+OK    Carga kit\guias\agua.html 
+OK    Carga kit\guias\aire-libre.html 
+OK    Carga kit\guias\fuego.html 
+OK    Carga kit\guias\urbana.html 
+OK    Carga kit\guias.html 
+OK    Carga kit\mapas.html 
+OK    Carga kit\primeras-acciones.html 
+OK    Carga kit\radio.html 
+OK    Carga mapas\gandia-safor\callejero.html 
+OK    Portada con 4 botones ["Primeras acciones","Guías","Mapas","Radio"]
+OK    Teclado: Tab recorre saltar + 4 botones Saltar al contenido | Primeras acciones | Guías | Mapas | Radio | Ficha 1: primeras 24 horas
+OK    Teclado: Intro abre el enlace enfocado /SCRATCH/prueba/otra%20ruta/USB_72H_copia/imprimir/ficha-1-primeras-24-horas.html
+OK    Búsqueda: 'farmacia' en Gandia 26 resultados
+OK    Búsqueda sin tildes: 'blasco ibanez' 18 resultados
+OK    Búsqueda por categoría: fuentes potables 146 resultados
+OK    Visor: aviso claro si no puede abrir el archivo solo Elige el archivo del mapa para verlo (pasos abajo). La búsqueda y los PDF funcionan sin el visor.
+OK    Visor MapLibre + PMTiles carga y dibuja teselas elementos dibujados: 1031; estado: Mapa cargado. Usa + y − para acercar. Arrastra para mover. Con teclado: flechas y teclas + y −.
+OK    Visor: rótulos con fuentes locales 63 rótulos
+OK    Búsqueda -> 'Ver en el mapa' mueve el mapa -0.224,38.921 z16.0
+OK    PDF se abre en el navegador ficha-1-primeras-24-horas.pdf
+OK    Sin peticiones a internet 56 peticiones registradas; externas: 0 
+OK    Sin errores de JavaScript 
+OK    Netlog: ninguna URL externa salvo servicios del propio navegador (bloqueados) otras: 0 ; del navegador (bloqueadas por la prueba): edge.microsoft.com, ~notfound, microsoft.com, www.bing.com, bing.com

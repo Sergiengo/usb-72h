@@ -1,0 +1,174 @@
+{
+  "navegador": "edge",
+  "ruta": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "fecha": "2026-12-11T19:25:55.564Z",
+  "pruebas": [
+    {
+      "prueba": "Enlaces locales (14 páginas)",
+      "resultado": "OK",
+      "detalle": ""
+    },
+    {
+      "prueba": "Sin enlaces ni recursos externos en las páginas",
+      "resultado": "OK",
+      "detalle": ""
+    },
+    {
+      "prueba": "Carga EMPIEZA_AQUI.html",
+      "resultado": "OK",
+      "detalle": ""
+    },
+    {
+      "prueba": "Carga imprimir\\ficha-1-primeras-24-horas.html",
+      "resultado": "OK",
+      "detalle": ""
+    },
+    {
+      "prueba": "Carga imprimir\\ficha-2-mapa-local.html",
+      "resultado": "OK",
+      "detalle": ""
+    },
+    {
+      "prueba": "Carga imprimir\\ficha-3-plan-familiar-radio.html",
+      "resultado": "OK",
+      "detalle": ""
+    },
+    {
+      "prueba": "Carga kit\\fuentes.html",
+      "resultado": "OK",
+      "detalle": ""
+    },
+    {
+      "prueba": "Carga kit\\guias\\agua.html",
+      "resultado": "OK",
+      "detalle": ""
+    },
+    {
+      "prueba": "Carga kit\\guias\\aire-libre.html",
+      "resultado": "OK",
+      "detalle": ""
+    },
+    {
+      "prueba": "Carga kit\\guias\\fuego.html",
+      "resultado": "OK",
+      "detalle": ""
+    },
+    {
+      "prueba": "Carga kit\\guias\\urbana.html",
+      "resultado": "OK",
+      "detalle": ""
+    },
+    {
+      "prueba": "Carga kit\\guias.html",
+      "resultado": "OK",
+      "detalle": ""
+    },
+    {
+      "prueba": "Carga kit\\mapas.html",
+      "resultado": "OK",
+      "detalle": ""
+    },
+    {
+      "prueba": "Carga kit\\primeras-acciones.html",
+      "resultado": "OK",
+      "detalle": ""
+    },
+    {
+      "prueba": "Carga kit\\radio.html",
+      "resultado": "OK",
+      "detalle": ""
+    },
+    {
+      "prueba": "Carga mapas\\gandia-safor\\callejero.html",
+      "resultado": "OK",
+      "detalle": ""
+    },
+    {
+      "prueba": "Portada con 4 botones",
+      "resultado": "OK",
+      "detalle": "[\"Primeras acciones\",\"Guías\",\"Mapas\",\"Radio\"]"
+    },
+    {
+      "prueba": "Teclado: Tab recorre saltar + 4 botones",
+      "resultado": "OK",
+      "detalle": "Saltar al contenido | Primeras acciones | Guías | Mapas | Radio | Ficha 1: primeras 24 horas"
+    },
+    {
+      "prueba": "Teclado: Intro abre el enlace enfocado",
+      "resultado": "OK",
+      "detalle": "/SCRATCH/prueba/otra%20ruta/USB_72H_copia/imprimir/ficha-1-primeras-24-horas.html"
+    },
+    {
+      "prueba": "Búsqueda: 'farmacia' en Gandia",
+      "resultado": "OK",
+      "detalle": "26 resultados"
+    },
+    {
+      "prueba": "Búsqueda sin tildes: 'blasco ibanez'",
+      "resultado": "OK",
+      "detalle": "18 resultados"
+    },
+    {
+      "prueba": "Búsqueda por categoría: fuentes potables",
+      "resultado": "OK",
+      "detalle": "146 resultados"
+    },
+    {
+      "prueba": "Visor: aviso claro si no puede abrir el archivo solo",
+      "resultado": "OK",
+      "detalle": "Elige el archivo del mapa para verlo (pasos abajo). La búsqueda y los PDF funcionan sin el visor."
+    },
+    {
+      "prueba": "Visor MapLibre + PMTiles carga y dibuja teselas",
+      "resultado": "OK",
+      "detalle": "elementos dibujados: 1031; estado: Mapa cargado. Usa + y − para acercar. Arrastra para mover. Con teclado: flechas y teclas + y −."
+    },
+    {
+      "prueba": "Visor: rótulos con fuentes locales",
+      "resultado": "OK",
+      "detalle": "63 rótulos"
+    },
+    {
+      "prueba": "Búsqueda -> 'Ver en el mapa' mueve el mapa",
+      "resultado": "OK",
+      "detalle": "-0.224,38.921 z16.0"
+    },
+    {
+      "prueba": "PDF se abre en el navegador",
+      "resultado": "OK",
+      "detalle": "ficha-1-primeras-24-horas.pdf"
+    },
+    {
+      "prueba": "Sin peticiones a internet",
+      "resultado": "OK",
+      "detalle": "56 peticiones registradas; externas: 0 "
+    },
+    {
+      "prueba": "Sin errores de JavaScript",
+      "resultado": "OK",
+      "detalle": ""
+    },
+    {
+      "prueba": "Netlog: ninguna URL externa salvo servicios del propio navegador (bloqueados)",
+      "resultado": "OK",
+      "detalle": "otras: 0 ; del navegador (bloqueadas por la prueba): edge.microsoft.com, ~notfound, microsoft.com, www.bing.com, bing.com"
+    }
+  ],
+  "peticiones_externas": [],
+  "peticiones_total": 56,
+  "errores_js": [],
+  "netlog_servicios_navegador": [
+    "http://edge.microsoft.com/browsernetworktime/time/1/current",
+    "http://edge.microsoft.com",
+    "http://~notfound",
+    "https://edge.microsoft.com/serviceexperimentation/v3/",
+    "https://microsoft.com",
+    "https://www.bing.com/",
+    "https://www.bing.com",
+    "https://bing.com",
+    "https://edge.microsoft.com",
+    "https://www.bing.com/api/shopping/v1/user/shoppingsettings",
+    "https://~notfound",
+    "https://edge.microsoft.com/abusiveadblocking/api/v1/blocklist"
+  ]
+}
