@@ -413,7 +413,10 @@
         if (/\.gpx$/i.test(f.name)) {
           var d = new DOMParser().parseFromString(lector.result, "application/xml");
           if (d.querySelector("parsererror")) throw new Error("GPX no válido");
-          var nom = function (n, def) { var e = n.querySelector("name"); return e ? e.textContent : def; };
+          var nom = function (n, def) {
+            var e = Array.from(n.children).find(function (hijo) { return hijo.localName === "name"; });
+            return e && e.textContent.trim() || def;
+          };
           d.querySelectorAll("wpt").forEach(function (w) {
             nuevos.push({ tipo: "marca", nombre: nom(w, "Marca"), coords: puntoGPX(w) });
           });
@@ -428,10 +431,18 @@
           });
         } else {
           var g = JSON.parse(lector.result);
-          (g.features || []).forEach(function (ft) {
+          var elementos = g.type === "Feature" ? [g] : g.features || [];
+          elementos.forEach(function (ft) {
             var gm = ft.geometry || {}, n = (ft.properties && (ft.properties.nombre || ft.properties.name)) || "";
             if (gm.type === "Point") nuevos.push({ tipo: "marca", nombre: n || "Marca", coords: gm.coordinates.slice(0, 2) });
-            if (gm.type === "LineString") nuevos.push({ tipo: "ruta", nombre: n || "Ruta", coords: gm.coordinates.map(function (p) { return p.slice(0, 2); }) });
+            if (gm.type === "LineString" || gm.type === "MultiLineString") {
+              var tramos = gm.type === "LineString" ? [gm.coordinates] : gm.coordinates;
+              tramos.forEach(function (tramo, indice) {
+                var nombre = n || "Ruta";
+                if (tramos.length > 1) nombre += " · tramo " + (indice + 1);
+                nuevos.push({ tipo: "ruta", nombre: nombre, coords: tramo.map(function (p) { return p.slice(0, 2); }) });
+              });
+            }
           });
         }
         if (!nuevos.length) throw new Error("No contiene marcas ni rutas compatibles.");
