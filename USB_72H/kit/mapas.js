@@ -380,9 +380,14 @@
     return Array.isArray(c) && Number.isFinite(c[0]) && Number.isFinite(c[1]) &&
       Math.abs(c[0]) <= 180 && Math.abs(c[1]) <= 90;
   }
+  function claveObjeto(objeto) {
+    return JSON.stringify([objeto.tipo, objeto.nombre, objeto.coords]);
+  }
   $("importar").addEventListener("change", function () {
     var f = this.files && this.files[0];
     if (!f) return;
+    var aviso = $("estado-importacion");
+    aviso.textContent = "Leyendo " + f.name + "…";
     var lector = new FileReader();
     lector.onload = function () {
       var nuevos = [];
@@ -414,12 +419,25 @@
         if (!nuevos.length) throw new Error("No contiene marcas ni rutas compatibles.");
         var validos = nuevos.every(objetoValido);
         if (!validos) throw new Error("Hay coordenadas incompletas o una ruta con menos de dos puntos. No se ha añadido nada.");
-        objetos = objetos.concat(nuevos);
-        guardarObjetos();
-        alert("Importado: " + nuevos.length + " marcas y rutas.");
+        var existentes = new Set(objetos.map(claveObjeto));
+        var incorporados = nuevos.filter(function (objeto) {
+          var clave = claveObjeto(objeto);
+          if (existentes.has(clave)) return false;
+          existentes.add(clave);
+          return true;
+        });
+        if (incorporados.length) {
+          objetos = objetos.concat(incorporados);
+          guardarObjetos();
+        }
+        aviso.textContent = f.name + " · Añadidos: " + incorporados.length +
+          ". Repetidos: " + (nuevos.length - incorporados.length) + ".";
       } catch (e) {
-        alert("No se ha podido leer el archivo: " + e.message);
+        aviso.textContent = f.name + " · No se pudo importar. " + e.message;
       }
+    };
+    lector.onerror = function () {
+      aviso.textContent = "No se pudo leer " + f.name + ". Comprueba la copia del archivo y vuelve a elegirlo.";
     };
     lector.readAsText(f);
     this.value = "";

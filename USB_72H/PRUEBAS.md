@@ -79,6 +79,8 @@ En Chrome sin red se importó un GPX con una marca y dos tramos separados. Se de
 
 Chrome mostró localidades sin cargar el mapa y encontró calles en Gandia y Ourense al indicar el municipio. Al solicitar farmacias antes de abrir el mapa, el visor pidió situar la cruz. Con el mapa abierto aparecieron resultados ordenados por distancia. Se retrasó una carga para comprobar que una búsqueda anterior no reemplazaba otra más reciente. Al simular un archivo del índice ilegible apareció un aviso y la búsqueda se recuperó al repetirla con el archivo disponible.
 
+En Chrome y Edge se repitió la importación de una misma copia, también después de recargar. Una marca presente en GPX y GeoJSON apareció una sola vez. Una copia ampliada añadió la ruta nueva y una marca con el mismo nombre en otra ubicación. Un archivo con una coordenada inválida conservó intactos los datos anteriores.
+
 ## Mapa en pantallas estrechas
 
 En Chrome de escritorio sin red, con interacción táctil emulada, se abrió el archivo de España, se buscó Gandia y se guardó una marca en la cruz. Se comprobó que el mapa y las herramientas eran accesibles a 320 × 568, 360 × 740 y 740 × 360 píxeles. Al volver a abrir la página, «Ver» llevó al selector de archivo y, tras elegir el mapa, a la marca guardada.
