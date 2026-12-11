@@ -14,7 +14,7 @@ import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 
 const [npmDir, mapaPath, regionPath, radioPath, usb] = process.argv.slice(2);
-const req = createRequire(path.join(npmDir, "package.json"));
+const req = createRequire(path.resolve(npmDir, "package.json"));
 const imp = (m) => import(pathToFileURL(req.resolve(m)).href);
 const { PMTiles } = await imp("pmtiles");
 const { VectorTile } = await imp("@mapbox/vector-tile");
@@ -76,6 +76,10 @@ const fuente = {
 };
 const pm = new PMTiles(fuente);
 const cab = await pm.getHeader();
+const metadatos = await pm.getMetadata();
+const fechaOSM = metadatos["planetiler:osm:osmosisreplicationtime"];
+const fecha = typeof fechaOSM === "string" && /^\d{4}-\d{2}-\d{2}T/.test(fechaOSM)
+  ? fechaOSM.slice(0, 10) : "fecha no indicada en el mapa";
 const lon2x = (lon, n) => Math.floor((lon + 180) / 360 * n);
 const lat2y = (lat, n) => Math.floor((1 - Math.log(Math.tan(lat * Math.PI / 180) + 1 / Math.cos(lat * Math.PI / 180)) / Math.PI) / 2 * n);
 function aLonLat(z, x, y, ext, px, py) {
@@ -208,7 +212,7 @@ const datos = path.join(usb, "kit", "datos");
 fs.mkdirSync(datos, { recursive: true });
 fs.writeFileSync(path.join(datos, "lugares.js"),
   "// Lugares con nombre de España. Generado por herramientas/6_indice_desde_mapa.mjs. (c) OpenStreetMap, ODbL.\n" +
-  "window.KIT_LUGARES=" + JSON.stringify({ fecha: "2026-12-11", tipos: NOMBRE_TIPO, cats: CATS,
+  "window.KIT_LUGARES=" + JSON.stringify({ fecha, tipos: NOMBRE_TIPO, cats: CATS,
     celdas: [...celdas.keys()].sort(), l: L }) + ";\n");
 
 // ---- Provincias y capitales

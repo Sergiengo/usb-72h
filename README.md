@@ -37,12 +37,17 @@ Requisitos: Python 3.12, Node.js 22 o superior, Microsoft Edge o Google Chrome, 
 
 ```powershell
 # 1. Dependencias del visor (en una carpeta temporal, fuera del USB)
-npm i maplibre-gl@5.24.1 pmtiles@4.5.0 @protomaps/basemaps@5.7.2
+npm install --prefix CARPETA_NPM maplibre-gl@5.24.1 pmtiles@4.5.0 @protomaps/basemaps@5.7.2 @mapbox/vector-tile@2.0.5 pbf@5.2.1
 
 # 2. Mapa de España (unos 2,4 GB; descarga solo las teselas de la región con peticiones de rango)
 pmtiles extract https://build.protomaps.com/AAAAMMDD.pmtiles USB_72H/mapas/espana/espana.pmtiles --region=herramientas/region_espana.geojson --maxzoom=15
 
 # 3. Visor: MapLibre, PMTiles, estilos día/noche, fuentes e iconos incrustados
+# Para las versiones indicadas, prepara los avisos de licencia incluidos con esta edición:
+Copy-Item -LiteralPath 'USB_72H/kit/lib/licencias/pmtiles_BSD-3.txt' -Destination 'CARPETA_NPM/LICENSE_pmtiles'
+Copy-Item -LiteralPath 'USB_72H/kit/lib/licencias/protomaps-basemaps_BSD-3.txt' -Destination 'CARPETA_NPM/LICENSE_basemaps'
+Copy-Item -LiteralPath 'USB_72H/kit/lib/licencias/noto-sans_OFL-1.1.txt' -Destination 'CARPETA_FUENTES/OFL.txt'
+Copy-Item -LiteralPath 'USB_72H/kit/lib/licencias/iconos-tangrams_MIT.md' -Destination 'CARPETA_SPRITES/LICENSE_tangrams_icons.md'
 node herramientas/2_preparar_visor.mjs CARPETA_NPM CARPETA_FUENTES CARPETA_SPRITES USB_72H
 
 # 4. Radio: listados oficiales del Ministerio (FM de RNE, FM autonómicas)
@@ -51,7 +56,10 @@ if ($LASTEXITCODE -ne 0) { throw "No se han podido generar los listados de radio
 Copy-Item -LiteralPath 'CARPETA_TEMPORAL/radio-generada/radio.js','CARPETA_TEMPORAL/radio-generada/radio-fm.txt' -Destination 'USB_72H/kit/datos'
 
 # 5. Índice de búsqueda de España, sacado del propio mapa (sin descargas)
-node herramientas/6_indice_desde_mapa.mjs CARPETA_NPM USB_72H/mapas/espana/espana.pmtiles herramientas/region_espana.geojson USB_72H/kit/datos/radio.js USB_72H
+node herramientas/6_indice_desde_mapa.mjs CARPETA_NPM USB_72H/mapas/espana/espana.pmtiles herramientas/region_espana.geojson USB_72H/kit/datos/radio.js CARPETA_TEMPORAL/indice-generado
+if ($LASTEXITCODE -ne 0) { throw "No se ha podido generar el índice de España." }
+Copy-Item -Path 'CARPETA_TEMPORAL/indice-generado/mapas/espana/indice/*.js' -Destination 'USB_72H/mapas/espana/indice'
+Copy-Item -LiteralPath 'CARPETA_TEMPORAL/indice-generado/kit/datos/lugares.js','CARPETA_TEMPORAL/indice-generado/kit/datos/provincias.js' -Destination 'USB_72H/kit/datos'
 
 # 6. (Ejemplo de Gandia) datos OSM de la Safor, callejero y SVG
 python -I herramientas/1_descargar_osm.py CARPETA_TEMPORAL/osm

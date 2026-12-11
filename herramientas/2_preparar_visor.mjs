@@ -6,7 +6,7 @@ import path from "node:path";
 import { createRequire } from "node:module";
 
 const [npmDir, fontsDir, spritesDir, usbDir] = process.argv.slice(2);
-const req = createRequire(path.join(npmDir, "package.json"));
+const req = createRequire(path.resolve(npmDir, "package.json"));
 const basemaps = req("@protomaps/basemaps");
 const lib = path.join(usbDir, "kit", "lib");
 const lic = path.join(lib, "licencias");
