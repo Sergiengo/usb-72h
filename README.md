@@ -11,7 +11,7 @@ Kit de emergencia para un USB, para toda España: panel principal, guías en esp
 
 ## Copiar al USB
 
-Copia la carpeta `USB_72H` completa a la raíz del USB. No hace falta formatear el USB: el archivo más grande ocupa 2,42 GB (FAT32 admite hasta 4 GB por archivo).
+Comprueba que el USB tiene al menos 2,5 GB libres y copia la carpeta `USB_72H` completa a su raíz. En el Explorador de Windows, la carpeta preparada ocupa aproximadamente 2,31 GB (145 archivos). El archivo más grande ocupa 2,42 GB decimales y cabe en un USB con formato FAT32.
 
 **El archivo del mapa (`USB_72H/mapas/espana/espana.pmtiles`) no está en el repositorio** (pesa demasiado para git). Se genera con el paso 2.
 

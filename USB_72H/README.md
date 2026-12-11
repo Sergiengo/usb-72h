@@ -38,9 +38,9 @@ Para comprobar el panel en una copia de prueba, usa datos ficticios. Marca un ar
 | Índice de búsqueda de España (95.993 lugares, 873.359 calles, 154.590 puntos útiles) | 54,90 MB |
 | Ejemplo de Gandia (callejero HTML/PDF, SVG) | 6,09 MB |
 | Visor (`kit/lib`: MapLibre, PMTiles, estilos, fuentes, iconos, licencias) | 2,50 MB |
-| Radio (`kit/datos/radio.js`) | 0,14 MB |
-| Panel, guías, radio, fichas, documentos | 0,72 MB |
-| **Total del USB_72H** | **2.479,53 MB** (143 archivos). Límite: 12.000 MB |
+| Frecuencias de radio (`radio.js` y `radio-fm.txt` de `kit/datos/`) | 0,20 MB |
+| Panel, guías, fichas y demás archivos | 0,75 MB |
+| **Total de la carpeta USB_72H** | **2.479,61 MB** (145 archivos) |
 
 ## Qué funciona y qué falta
 
