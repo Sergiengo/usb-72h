@@ -15,6 +15,14 @@ Copia la carpeta `USB_72H` completa a la raíz del USB. No hace falta formatear 
 
 **El archivo del mapa (`USB_72H/mapas/espana/espana.pmtiles`) no está en el repositorio** (pesa demasiado para git). Se genera con el paso 2.
 
+Para comprobar la copia, conecta el pendrive de nuevo y compara sus archivos con el kit preparado en el ordenador. Desde la raíz del proyecto, con Python 3.12 y sustituyendo `E:` por la letra del USB:
+
+```powershell
+python -I herramientas/8_verificar_copia.py USB_72H "E:\USB_72H"
+```
+
+La comprobación lee ambas carpetas y compara el contenido mediante SHA-256. Si indica un fallo, vuelve a copiar el archivo señalado y repite la comprobación. Puedes conservar archivos personales adicionales en el pendrive.
+
 ## Reconstruir el kit
 
 Requisitos: Python 3.12, Node.js 22 o superior, Microsoft Edge o Google Chrome, y la CLI [`pmtiles`](https://github.com/protomaps/go-pmtiles) (no se incluye).
