@@ -1,4 +1,4 @@
-/* USB 72H - estilo táctico oscuro. Alto contraste, texto grande, foco visible.
+/* USB 72H - estilo «Apple militar tech» oscuro. Alto contraste, texto grande, foco visible.
    Sin recursos externos. Al imprimir pasa a blanco y negro. */
 :root {
   --fondo: #0a0e0a;
@@ -140,6 +140,49 @@ label { font-weight: bold; }
 
 /* Impresión A4: siempre blanco y negro */
 @page { size: A4; margin: 12mm; }
+/* ---- Capa «Apple militar tech»: oscuro, cristal, oliva y ámbar, cifras en monoespaciada ---- */
+:root { --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --mono: "SF Mono", ui-monospace, "Cascadia Mono", Consolas, monospace; --radio: 18px;
+  --fondo: #0c0e0b; --panel: rgba(255,255,255,0.045); --panel2: rgba(255,255,255,0.07); --linea: rgba(255,255,255,0.12);
+  --texto: #ecefe6; --tenue: #9aa391; --verde: #b4d77a; --ambar: #ffb547; --peligro: #ff6b5e; --azul: #8cc8ff; --foco: #ffb547; }
+h2::before { content: none; }
+h1, h2, h3, .boton, th, .etiqueta, .barra { font-family: var(--sans); letter-spacing: -0.01em; }
+h1, h2, .boton, .etiqueta { text-transform: none; }
+body { font-family: var(--sans); background-image: none; }
+.modulo, .caja, .ficha, .barra { border-radius: var(--radio); }
+.boton { border-radius: var(--radio); border-left-width: 1px; }
+input, select, button, textarea { border-radius: 10px; }
+body { background: radial-gradient(1200px 600px at 20% -10%, #26301c 0%, transparent 60%), radial-gradient(900px 500px at 110% 10%, #2a2414 0%, transparent 55%), #0c0e0b; background-attachment: fixed; }
+h2 { color: var(--texto); border-bottom: 0; font-weight: 600; }
+.modulo > h2 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--tenue); font-weight: 600; }
+h3 { color: var(--verde); }
+.barra { background: rgba(20,24,18,0.7); border: 1px solid var(--linea); backdrop-filter: blur(16px); font-family: var(--mono); font-size: 0.82rem; }
+.barra b { color: var(--verde); letter-spacing: 0.14em; }
+.modulo { border: 1px solid var(--linea); background: var(--panel); backdrop-filter: blur(20px); box-shadow: 0 8px 32px rgba(0,0,0,0.35); }
+.reloj { font-family: var(--mono); font-size: 2.6rem; font-weight: 300; color: var(--texto); letter-spacing: 0; }
+.dato { font-family: var(--mono); color: var(--verde); font-weight: 500; }
+.etiqueta { color: var(--tenue); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.68rem; }
+.peligro { background: rgba(255,80,60,0.08); border: 1px solid rgba(255,107,94,0.45); }
+.peligro .dato { color: var(--peligro); font-size: 2.6rem; font-weight: 300; }
+.boton { background: var(--panel); color: var(--texto); border: 1px solid var(--linea); font-weight: 600; font-size: 1.25rem; backdrop-filter: blur(20px); position: relative; }
+.boton::after { content: ""; position: absolute; left: 1rem; top: 0; width: 2.2rem; height: 3px; background: var(--verde); border-radius: 0 0 3px 3px; }
+.boton small { color: var(--tenue); font-weight: 400; }
+.boton:hover { background: var(--panel2); color: var(--verde); border-color: rgba(180,215,122,0.5); }
+.boton:hover small { color: var(--tenue); }
+.boton:focus { background: var(--panel2); color: var(--texto); outline: 3px solid var(--foco); box-shadow: none; }
+.boton:focus small { color: var(--tenue); }
+.tecla { border-width: 1px; border-radius: 6px; color: var(--tenue); }
+input, select, textarea { background: rgba(0,0,0,0.35); border: 1px solid var(--linea); color: var(--texto); }
+button { background: rgba(180,215,122,0.14); color: var(--verde); border: 1px solid rgba(180,215,122,0.4); font-family: var(--sans); border-radius: 980px; padding: 0.45rem 1.1rem; }
+button:hover { background: var(--verde); color: #10140b; }
+.aviso { background: rgba(255,181,71,0.08); border: 1px solid rgba(255,181,71,0.35); border-radius: 12px; }
+.progreso { border: 0; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
+.progreso > span { background: linear-gradient(90deg, #8fb85a, #c8e68e); }
+a:focus, button:focus, input:focus, select:focus { box-shadow: none; }
+input[type=checkbox] { accent-color: var(--verde); }
+.barra { gap: 0.4rem 1.5rem; }
+a:focus, button:focus, input:focus, select:focus, textarea:focus, summary:focus, [tabindex]:focus { outline: 3px solid var(--foco); outline-offset: 2px; }
+
 @media print {
   :root { --fondo: #fff; --panel: #fff; --panel2: #eee; --linea: #000; --texto: #000; --tenue: #000; --verde: #000; --ambar: #000; --peligro: #000; --azul: #000; }
   html { font-size: 11pt; }

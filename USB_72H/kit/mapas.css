@@ -1,10 +1,11 @@
 /* Mapa táctico: barra lateral + mapa a pantalla completa */
 .pagina-mapa { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
-.pagina-mapa .barra { flex: none; border-width: 0 0 2px; }
+.pagina-mapa .barra { flex: none; border-width: 0 0 1px; border-radius: 0; margin: 0; }
 .tactico { flex: 1; display: flex; min-height: 0; }
-.lateral { width: 24rem; max-width: 45vw; overflow-y: auto; border-right: 2px solid var(--linea); background: var(--panel); padding: 0.4rem 0.6rem 2rem; font-size: 0.9rem; }
+.lateral { width: 24rem; max-width: 45vw; overflow-y: auto; border-right: 1px solid var(--linea); background: #121510; padding: 0.4rem 0.6rem 2rem; font-size: 0.9rem; }
 .lateral details { border-bottom: 1px solid var(--linea); padding: 0.3rem 0; }
-.lateral summary { font-family: var(--mono); font-weight: bold; color: var(--verde); cursor: pointer; padding: 0.3rem 0; text-transform: uppercase; }
+.lateral summary { font-weight: 600; color: var(--texto); cursor: pointer; padding: 0.35rem 0; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; }
+.lateral summary::marker { color: var(--verde); }
 .lateral h3 { font-size: 0.95rem; margin: 0.6rem 0 0.2rem; }
 .lateral p { margin: 0.3rem 0; }
 .lateral input, .lateral select, .lateral button { font-size: 0.95rem; }
@@ -20,15 +21,15 @@
 .resultados li { margin: 0.35rem 0; }
 .resultados button, .objetos button { font-size: 0.8rem; padding: 0.1rem 0.4rem; margin-left: 0.3rem; }
 .objetos { list-style: none; padding: 0; margin: 0.2rem 0; }
-.objetos li { border-left: 4px solid var(--ambar); padding: 0.2rem 0.4rem; margin: 0.3rem 0; background: var(--panel2); }
+.objetos li { border-left: 3px solid var(--ambar); padding: 0.3rem 0.5rem; margin: 0.3rem 0; background: var(--panel2); border-radius: 0 10px 10px 0; }
 .tramos { font-family: var(--mono); font-size: 0.85rem; padding-left: 1.4rem; max-height: 10rem; overflow-y: auto; }
 .coord { font-family: var(--mono); }
 .capa { display: flex; align-items: center; gap: 0.4rem; margin: 0.15rem 0; font-weight: normal; }
 .capa .punto { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 2px solid #fff; flex: none; }
-.maplibregl-ctrl-group { background: var(--panel) !important; border: 2px solid var(--verde); }
+.maplibregl-ctrl-group { background: rgba(18,21,16,0.92) !important; border: 1px solid var(--linea); border-radius: 12px !important; overflow: hidden; }
 .maplibregl-ctrl-group button + button { border-top: 1px solid var(--linea) !important; }
 .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1); }
-.maplibregl-ctrl-scale { background: rgba(0,0,0,0.75) !important; color: #fff !important; border-color: #fff !important; font-family: var(--mono); }
+.maplibregl-ctrl-scale { background: rgba(12,14,11,0.8) !important; border-radius: 0 0 6px 6px; color: #fff !important; border-color: #fff !important; font-family: var(--mono); }
 .maplibregl-ctrl-attrib { background: rgba(0,0,0,0.7) !important; color: #ddd; }
 .maplibregl-ctrl-attrib a { color: #ddd; }
 @media (max-width: 50rem) {
