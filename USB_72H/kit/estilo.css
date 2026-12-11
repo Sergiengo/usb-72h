@@ -51,7 +51,7 @@ strong { color: #fff; }
 .barra .ok { color: var(--verde); }
 .barra .mal { color: var(--ambar); }
 .reloj { font-size: 1.6rem; font-weight: bold; color: var(--verde); }
-.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin: 1rem 0; }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; margin: 1rem 0; }
 .modulo { border: 2px solid var(--linea); background: var(--panel); padding: 0.6rem 0.9rem; position: relative; }
 .modulo > h2 { margin: 0 0 0.5rem; font-size: 1.05rem; border-bottom-width: 2px; }
 .modulo p { margin: 0.3rem 0; }
@@ -61,7 +61,7 @@ strong { color: #fff; }
 .progreso > span { display: block; height: 100%; background: var(--verde); }
 
 /* Botones grandes de sección */
-.botones { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin: 1.2rem 0; }
+.botones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; margin: 1.2rem 0; }
 .boton {
   display: block; text-align: left; text-decoration: none;
   font-size: 1.45rem; font-weight: 800; padding: 1.1rem 1rem; text-transform: uppercase;
@@ -184,6 +184,8 @@ input[type=checkbox] { accent-color: var(--verde); }
 a:focus, button:focus, input:focus, select:focus, textarea:focus, summary:focus, [tabindex]:focus { outline: 3px solid var(--foco); outline-offset: 2px; }
 
 @media screen {
+  .modulo, .botones { overflow-wrap: anywhere; }
+  .modulo button { max-width: 100%; }
   .situaciones ul { list-style: none; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
   .situaciones li { position: relative; border-inline-start: .25rem solid var(--verde); padding: .65rem .8rem; background: var(--panel2); }
   .situaciones a { display: block; font-weight: bold; }
