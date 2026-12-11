@@ -202,6 +202,10 @@ try {
   const shot3 = await cdp("Page.captureScreenshot", { format: "png" });
   fs.writeFileSync(path.join(informeDir, `captura-panel-${nombre}.png`), Buffer.from(shot3.result.data, "base64"));
 
+  await cdp("Emulation.setEmulatedMedia", { media: "print" });
+  const planPrivado = await evalua("document.getElementById('p-contacto').getClientRects().length === 0 && document.getElementById('resumen').getClientRects().length === 0 && document.getElementById('h-112').getClientRects().length > 0");
+  ok("La impresión general muestra el panel y oculta los datos familiares", planPrivado === true);
+  await cdp("Emulation.setEmulatedMedia", { media: "" });
   // PDF: abre un PDF local en el navegador.
   await ir(pathToFileURL(path.join(usb, "imprimir", "ficha-1-primeras-24-horas.pdf")).href);
   ok("PDF se abre en el navegador", true, "ficha-1-primeras-24-horas.pdf");

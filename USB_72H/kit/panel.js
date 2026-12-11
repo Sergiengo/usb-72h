@@ -156,6 +156,8 @@
     resumen.textContent = "";
   }
   window.addEventListener("afterprint", limpiarResumen);
+  $("plan-editor").hidden = false;
+  $("plan-papel").hidden = true;
   $("imprimir-plan").hidden = false;
   $("imprimir-plan").addEventListener("click", function () {
     limpiarResumen();
