@@ -57,7 +57,7 @@ Para comprobar el panel en una copia de prueba, usa datos ficticios. Marca un ar
 - Puntos útiles (farmacias, centros de salud, agua potable, tiendas…) salen de OpenStreetMap: pueden faltar, estar cerrados o no ser correctos. No hay direcciones postales en el índice de España.
 - Puntos oficiales (refugios, puntos de reunión, albergues): no incluidos. No hay una lista nacional publicada por la autoridad civil.
 - Radio: el listado del Ministerio no dice qué programa de RNE emite cada frecuencia. Sin datos autonómicos para Cantabria, Castilla y León, Navarra, La Rioja, Ceuta y Melilla. Sin emisoras privadas.
-- Cantidad oficial de agua por persona y día; dosis oficial española de lejía; condiciones actuales de CB-27.
+- Dosis de lejía aplicable al producto disponible y condiciones actuales de CB-27.
 - Fichas de orientación, señales y encender/apagar fuego: conocimiento general, sin fuente oficial (se indica en cada ficha).
 - «Mi plan», el kit 72 h, las marcas y las rutas se guardan en el navegador del equipo, no en el USB. Para llevar el plan y los artículos pendientes a otro equipo, imprime el resumen o guárdalo como PDF desde el diálogo de impresión. Para las marcas y las rutas usa GPX/GeoJSON.
 - La salida y puesta de sol son aproximadas (algoritmo de NOAA, calculado para la capital de provincia).
