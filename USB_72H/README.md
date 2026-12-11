@@ -6,6 +6,14 @@ Kit para un apagón, un corte de agua o una caída de las comunicaciones. Funcio
 
 > Este kit no sustituye las instrucciones de las autoridades. Revisión del contenido: 11/12/2026.
 
+## Preparar el plan familiar
+
+1. Marca lo que tienes en el kit y pulsa **Solo pendientes**. Vuelve a pulsar para revisar todo.
+2. Rellena **Mi plan**. Pulsa **Imprimir mi plan y la lista pendiente** para obtener una copia con los contactos y los artículos que faltan. La ficha 3 sigue disponible en blanco. La copia contiene datos personales.
+3. Si aparece un aviso de guardado, conserva una copia antes de cerrar. Borrar el plan del navegador no elimina copias impresas ni archivos PDF.
+
+Para comprobar el panel en una copia de prueba, usa datos ficticios. Marca un artículo y verifica que quedan 12 de 13 pendientes. Recarga la página y comprueba que las marcas y el plan se mantienen si el navegador permite guardar. Abre la vista previa, comprueba los 12 artículos y el contacto, cancela y verifica que el panel vuelve a aparecer. Prueba también con todos los artículos marcados.
+
 ## Contenido
 
 | Carpeta / archivo | Qué es |
@@ -51,7 +59,7 @@ Kit para un apagón, un corte de agua o una caída de las comunicaciones. Funcio
 - Radio: el listado del Ministerio no dice qué programa de RNE emite cada frecuencia. Sin datos autonómicos para Cantabria, Castilla y León, Navarra, La Rioja, Ceuta y Melilla. Sin emisoras privadas.
 - Cantidad oficial de agua por persona y día; dosis oficial española de lejía; condiciones actuales de CB-27.
 - Fichas de orientación, señales y encender/apagar fuego: conocimiento general, sin fuente oficial (se indica en cada ficha).
-- «Mi plan», el kit 72 h, las marcas y las rutas se guardan en el navegador del equipo, no en el USB. Para llevarlas a otro equipo: exportar GPX/GeoJSON o anotarlas en papel.
+- «Mi plan», el kit 72 h, las marcas y las rutas se guardan en el navegador del equipo, no en el USB. Para llevar el plan y los artículos pendientes a otro equipo, imprime el resumen o guárdalo como PDF desde el diálogo de impresión. Para las marcas y las rutas usa GPX/GeoJSON.
 - La salida y puesta de sol son aproximadas (algoritmo de NOAA, calculado para la capital de provincia).
 
 ## Sistemas y navegadores probados
