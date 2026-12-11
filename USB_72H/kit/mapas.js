@@ -650,6 +650,13 @@
     mapa = new maplibregl.Map({
       container: "mapa", style: estilo(), center: inicio.c, zoom: inicio.z, hash: true,
       minZoom: 4, maxZoom: 19, maxBounds: limitesVisor, attributionControl: { compact: false },
+      locale: {
+        "NavigationControl.ZoomIn": "Acercar el mapa",
+        "NavigationControl.ZoomOut": "Alejar el mapa",
+        "NavigationControl.ResetBearing": "Arrastra para girar el mapa o pulsa para orientar el norte hacia arriba",
+        "GeolocateControl.FindMyLocation": "Mi posición",
+        "GeolocateControl.LocationNotAvailable": "Posición del equipo no disponible"
+      },
       canvasContextAttributes: { preserveDrawingBuffer: true }
     });
     window.kitMapa = mapa; // para pruebas automáticas

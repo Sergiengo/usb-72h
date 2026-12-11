@@ -95,7 +95,9 @@ En Chrome sin red se abrió el archivo de España, se giró el mapa 45° y se ge
 
 ## Comprobaciones adicionales
 
-- PDF: `ficha-1`, `ficha-2` y `ficha-3` de 1 página cada una; `callejero` de Gandia, 23 páginas. Al imprimir, el estilo oscuro pasa a blanco y negro.
+- En Chrome sin conexión, con permiso de ubicación y coordenadas simuladas en Valencia, «Mi posición» centró el mapa en la ubicación de prueba. Los botones de ubicación, zoom y orientación mostraron su nombre en español.
+
+- Los tres PDF de fichas tienen una página cada uno. El callejero de Gandia incluido tiene 22 páginas. Al imprimir, el estilo oscuro pasa a blanco y negro.
 - `file://` y `fetch`: Edge y Chrome no dejan leer el `.pmtiles` sin elegirlo. Fuentes, iconos, estilos e índices no usan `fetch`: van en archivos `.js` cargados con `<script>`.
 - Las 52 capitales de provincia del índice se revisaron a mano (nombre y coordenadas).
 
