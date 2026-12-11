@@ -112,6 +112,9 @@
   /* Kit 72 h */
   var cajas = document.querySelectorAll("#kit-lista input");
   var marcado = leer("kit72", []);
+  if (marcado.some(function (valor) { return typeof valor !== "boolean"; })) {
+    aviso("kit72", "Algunas casillas guardadas tienen datos ilegibles. Comprueba los artículos que aparecen como pendientes.");
+  }
   var filtro = $("pendientes");
   function cuenta(cambio) {
     var n = 0, est = [];
@@ -135,7 +138,7 @@
     $("kit-cuenta").textContent = n + " de " + cajas.length + " preparados";
     $("kit-barra").style.width = Math.round(100 * n / cajas.length) + "%";
   }
-  cajas.forEach(function (c, i) { c.checked = !!marcado[i]; c.addEventListener("change", function () { cuenta(true); }); });
+  cajas.forEach(function (c, i) { c.checked = marcado[i] === true; c.addEventListener("change", function () { cuenta(true); }); });
   filtro.hidden = false;
   filtro.addEventListener("click", function () {
     this.setAttribute("aria-pressed", this.getAttribute("aria-pressed") !== "true");
@@ -147,6 +150,10 @@
   var campos = ["p-punto1", "p-punto2", "p-canal", "p-horas", "p-contacto", "p-apoyo", "p-encargos"];
   var plan = leer("plan", {});
   campos.forEach(function (id) {
+    if (id in plan && typeof plan[id] !== "string") {
+      delete plan[id];
+      aviso("plan", "Hay campos guardados que no se han podido leer. Revisa los espacios vacíos con tu copia en papel.");
+    }
     $(id).value = plan[id] || "";
     $(id).addEventListener("input", function () { plan[id] = this.value; guardar("plan", plan); });
   });
