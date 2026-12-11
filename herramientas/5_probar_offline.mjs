@@ -39,6 +39,22 @@ for (const p of paginas) {
 ok("Enlaces locales (" + paginas.length + " páginas)", rotos.length === 0, rotos.join("; "));
 ok("Sin enlaces ni recursos externos en las páginas", externos.length === 0, externos.join("; "));
 
+const fichasPdf = [
+  "imprimir/ficha-1-primeras-24-horas.pdf",
+  "imprimir/ficha-2-mapa-local.pdf",
+  "imprimir/ficha-3-plan-familiar-radio.pdf",
+  "mapas/gandia-safor/callejero.pdf"
+];
+for (const ficha of fichasPdf) {
+  const archivo = path.join(usb, ficha);
+  const datos = fs.existsSync(archivo) ? fs.readFileSync(archivo) : Buffer.alloc(0);
+  const fin = /startxref\s+(\d+)\s+%%EOF\s*$/.exec(datos.subarray(-1024).toString("latin1"));
+  const inicioIndice = fin ? Number(fin[1]) : -1;
+  const indice = datos.subarray(inicioIndice, inicioIndice + 40).toString("latin1");
+  ok("Cabecera e índice final del PDF: " + ficha,
+    datos.subarray(0, 5).toString() === "%PDF-" && /^(xref\b|\d+\s+\d+\s+obj\b)/.test(indice));
+}
+
 // ---------- 2. Navegador ----------
 const nav = spawn(navegador, [
   "--headless=new", `--remote-debugging-port=${PUERTO}`, `--user-data-dir=${perfil}`,
@@ -210,9 +226,12 @@ try {
   const planPrivado = await evalua("document.getElementById('p-contacto').getClientRects().length === 0 && document.getElementById('resumen').getClientRects().length === 0 && document.getElementById('h-112').getClientRects().length > 0");
   ok("La impresión general muestra el panel y oculta los datos familiares", planPrivado === true);
   await cdp("Emulation.setEmulatedMedia", { media: "" });
-  // PDF: abre un PDF local en el navegador.
-  await ir(pathToFileURL(path.join(usb, "imprimir", "ficha-1-primeras-24-horas.pdf")).href);
-  ok("PDF se abre en el navegador", true, "ficha-1-primeras-24-horas.pdf");
+  for (const ficha of fichasPdf) {
+    const url = pathToFileURL(path.join(usb, ficha)).href;
+    await ir(url);
+    const documento = await evalua("({url: location.href, tipo: document.contentType})");
+    ok("El navegador abre el PDF: " + ficha, documento?.url === url && documento.tipo === "application/pdf");
+  }
 } catch (e) {
   ok("Ejecución de la prueba", false, String(e && e.stack || e));
 } finally {
