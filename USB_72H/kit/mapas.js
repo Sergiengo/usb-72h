@@ -12,6 +12,15 @@
     bomberos: "#ff6d00", policia: "#7c8cff", ayuntamiento: "#e0e0e0", gasolinera: "#b388ff",
     desfibrilador: "#ff4081", refugio: "#a1887f" };
   var centroInicial = [-3.7038, 40.4168];
+  var coberturaArchivo = null;
+  function comprobarCobertura() {
+    if (!mapa || !coberturaArchivo) return;
+    var c = mapa.getCenter(), h = coberturaArchivo;
+    var fuera = c.lng < h.minLon || c.lng > h.maxLon || c.lat < h.minLat || c.lat > h.maxLat;
+    var aviso = $("aviso-cobertura");
+    aviso.hidden = !fuera;
+    aviso.textContent = fuera ? "El centro de la cruz está fuera del área del archivo abierto. Elige mapas/espana/espana.pmtiles en el paso 1 o vuelve a la zona de ese archivo." : "";
+  }
   var mapa = null, listo = false, noche = leer("noche", true, function (v) { return typeof v === "boolean"; });
   function guardar(k, v) {
     try {
@@ -684,6 +693,7 @@
       }
     });
     mapa.on("moveend", function () {
+      comprobarCobertura();
       var c = mapa.getCenter();
       guardar("vista", { c: [c.lng, c.lat], z: mapa.getZoom() });
       guardar("centro", [c.lng, c.lat]);
@@ -760,7 +770,8 @@
   /* Abrir el archivo del mapa */
   function abrir(fuente, desc) {
     var p = new pmtiles.PMTiles(fuente);
-    return p.getHeader().then(function () {
+    return p.getHeader().then(function (cabecera) {
+      coberturaArchivo = cabecera;
       protocolo.add(p);
       clave = p.source.getKey();
       try {
@@ -770,6 +781,7 @@
         return;
       }
       estado("Cargando " + desc + "…");
+      comprobarCobertura();
       $("d-abrir").open = false;
     });
   }
