@@ -40,7 +40,11 @@ Requisitos: Python 3.12, Node.js 22 o superior, Microsoft Edge o Google Chrome, 
 npm install --prefix CARPETA_NPM maplibre-gl@5.24.1 pmtiles@4.5.0 @protomaps/basemaps@5.7.2 @mapbox/vector-tile@2.0.5 pbf@5.2.1
 
 # 2. Mapa de España (unos 2,4 GB; descarga solo las teselas de la región con peticiones de rango)
-pmtiles extract https://build.protomaps.com/AAAAMMDD.pmtiles USB_72H/mapas/espana/espana.pmtiles --region=herramientas/region_espana.geojson --maxzoom=15
+pmtiles extract https://build.protomaps.com/AAAAMMDD.pmtiles CARPETA_TEMPORAL/espana.pmtiles --region=herramientas/region_espana.geojson --maxzoom=15
+if ($LASTEXITCODE -ne 0) { throw "No se ha completado la descarga del mapa." }
+pmtiles verify CARPETA_TEMPORAL/espana.pmtiles
+if ($LASTEXITCODE -ne 0) { throw "El archivo PMTiles no ha superado la verificación." }
+Copy-Item -LiteralPath 'CARPETA_TEMPORAL/espana.pmtiles' -Destination 'USB_72H/mapas/espana/espana.pmtiles'
 
 # 3. Visor: MapLibre, PMTiles, estilos día/noche, fuentes e iconos incrustados
 # Para las versiones indicadas, prepara los avisos de licencia incluidos con esta edición:

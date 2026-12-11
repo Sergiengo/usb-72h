@@ -95,6 +95,8 @@ En Chrome sin red se abrió el archivo de España, se giró el mapa 45° y se ge
 
 ## Comprobaciones adicionales
 
+- El mapa incluido superó `pmtiles verify`. La cabecera indica formato PMTiles v3, niveles de zoom 0 a 15 y 1.193.919 teselas direccionables. La lectura de calles y la comparación de copias se comprueban por separado.
+
 - Índice nacional: se reconstruyó desde el PMTiles local. Las 99 celdas, el listado de localidades y el de provincias coincidieron con el contenido distribuido, normalizando los saltos de línea. Se contaron 95.993 lugares, 873.359 entradas de calle y 154.590 puntos útiles.
 - Visor cartográfico: con las dependencias, fuentes e iconos conservados se regeneraron nueve archivos en una carpeta temporal. Su contenido coincidió con el del kit, normalizando los saltos de línea.
 
