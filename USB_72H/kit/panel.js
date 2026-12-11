@@ -148,7 +148,7 @@
   cuenta();
 
   /* Mi plan */
-  var campos = ["p-punto1", "p-punto2", "p-canal", "p-horas", "p-contacto", "p-apoyo", "p-encargos"];
+  var campos = ["p-punto1", "p-punto2", "p-emisora", "p-canal", "p-horas", "p-contacto", "p-apoyo", "p-encargos"];
   var plan = leer("plan", {});
   campos.forEach(function (id) {
     if (id in plan && typeof plan[id] !== "string") {
@@ -197,7 +197,6 @@
       Array.from($("z-radio").children).forEach(function (emisora) {
         linea("p", emisora.textContent);
       });
-      linea("p", "Emisora que recibimos en casa: ____________________ MHz");
     }
     linea("h2", "Kit de 72 horas · Pendiente");
     var lista = document.createElement("ul");
