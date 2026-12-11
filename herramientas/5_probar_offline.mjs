@@ -29,9 +29,9 @@ for (const p of paginas) {
   for (const m of txt.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const u = m[1];
     if (/^(https?:)?\/\//.test(u)) { externos.push(`${path.relative(usb, p)} -> ${u}`); continue; }
-    if (u.startsWith("#") || u.startsWith("javascript:") || u.startsWith("data:")) continue;
+    if (u.startsWith("javascript:") || u.startsWith("data:")) continue;
     const [archivo, ancla] = u.split("#");
-    const destino = path.resolve(path.dirname(p), decodeURIComponent(archivo));
+    const destino = archivo ? path.resolve(path.dirname(p), decodeURIComponent(archivo)) : p;
     if (!fs.existsSync(destino)) { rotos.push(`${path.relative(usb, p)} -> ${u}`); continue; }
     if (ancla && destino.endsWith(".html") && !fs.readFileSync(destino, "utf8").includes(`id="${ancla}"`)) rotos.push(`${path.relative(usb, p)} -> ${u} (ancla)`);
   }
