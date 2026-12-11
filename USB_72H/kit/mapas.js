@@ -71,7 +71,8 @@
     Object.keys(CATS).forEach(function (c) { $("cat").add(new Option(CATS[c], c)); });
     $("estado-busqueda").textContent = "Índice: " + L.l.length.toLocaleString("es-ES") + " lugares de España. OpenStreetMap, " + L.fecha + ".";
   } else {
-    $("estado-busqueda").textContent = "No se ha podido cargar el índice de búsqueda.";
+    $("estado-busqueda").textContent = "No se ha podido cargar el índice de búsqueda. Vuelve a copiar kit/datos/lugares.js desde el kit original y abre de nuevo esta página.";
+    ["q", "btn-buscar", "cat", "btn-cerca"].forEach(function (id) { $(id).disabled = true; });
   }
   function centro() { return mapa ? [mapa.getCenter().lng, mapa.getCenter().lat] : leer("centro", centroInicial, numOk); }
   function coincide(clave, palabras) {
@@ -107,7 +108,10 @@
     pintarResultados(items);
   }
   var ultimaBusqueda = 0;
-  var indiceIncompleto = " Faltan archivos del índice local. Revisa la copia del USB y repite la búsqueda.";
+  function avisoIndice(ids) {
+    var archivos = ids.filter(function (id) { return !celdas[id]; }).map(function (id) { return id + ".js"; });
+    return archivos.length ? " Búsqueda incompleta. Vuelve a copiar desde el kit original estos archivos de mapas/espana/indice/ y repite la búsqueda: " + archivos.join(", ") + "." : "";
+  }
   function buscar() {
     var turno = ++ultimaBusqueda;
     if (!L) return;
@@ -161,8 +165,7 @@
         "Localidades de España. Para una calle escribe «calle, pueblo».";
       var mensaje = res.length ? res.length + " resultados. " + alcance : "Sin resultados. " + alcance;
       if (res.length === 150) mensaje += " Se muestran los 150 primeros.";
-      if (vistas.length < ids.length) mensaje += indiceIncompleto;
-      mostrar(res, mensaje);
+      mostrar(res, mensaje + avisoIndice(ids));
       if (!$("d-abrir").hidden) estado(listo ? "Mapa listo." : "Busca sin mapa. Para ver un resultado, abre el mapa (paso 1).");
     });
   }
@@ -190,8 +193,7 @@
       var referencia = c[1].toFixed(4) + ", " + c[0].toFixed(4);
       var mensaje = res.length ? "Los " + res.length + " más cercanos a " + referencia + " (distancia en línea recta y dirección)." :
         "No hay datos de este tipo cerca de " + referencia + ".";
-      if (ids.some(function (id) { return !celdas[id]; })) mensaje += indiceIncompleto;
-      mostrar(res, mensaje);
+      mostrar(res, mensaje + avisoIndice(ids));
     });
   }
   $("form-buscar").addEventListener("submit", buscar);
