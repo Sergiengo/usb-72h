@@ -137,10 +137,13 @@
     const recurso = texto.trim().match(/\b(farmacias?|hospital(?:es)?|centros? de salud|gasolineras?|ayuntamientos?)(?: (?:en|cerca de) (.+)| (?:cercanas?|cercanos?|cerca de mi))?$/);
     const anterior = recursoPendiente;
     recursoPendiente = "";
-    if (contiene("coordenadas") && !resultados.some(r => r.url.endsWith("#emergencias"))) {
-      const entrada = pregunta.value.trim();
-      const par = entrada.match(/\bcoordenadas\s*:?\s*([+-]?\d+(?:[.,]\d+)?)\s*;\s*([+-]?\d+(?:[.,]\d+)?)[?!]?$/i) ||
-        entrada.match(/\bcoordenadas\s*:?\s*([+-]?\d+(?:\.\d+)?)(?:,\s+|\s+|,(?=[+-]))([+-]?\d+(?:\.\d+)?)[?!]?$/i);
+    const entrada = pregunta.value.trim().replace(/−/g, "-");
+    const parPegado = /^[+\-\d.,;\s]+$/.test(entrada) && /\d[,;\s]+[+-]?\d/.test(entrada);
+    if ((contiene("coordenadas") || parPegado) && !resultados.some(r => r.url.endsWith("#emergencias"))) {
+      const numeros = entrada.replace(/^.*?\bcoordenadas\s*:?\s*/i, "").replace(/[?!]$/, "");
+      const comaAmbigua = /^[+-]?\d+,\d+$/.test(numeros);
+      const par = numeros.match(/^([+-]?\d+(?:[.,]\d+)?)\s*;\s*([+-]?\d+(?:[.,]\d+)?)$/) ||
+        (!comaAmbigua && numeros.match(/^([+-]?\d+(?:\.\d+)?)(?:\s*,\s*|\s+)([+-]?\d+(?:\.\d+)?)$/));
       if (par) {
         enlace("Revisar coordenadas en el visor", "kit/mapas.html#lat=" + encodeURIComponent(par[1]) + "&lon=" + encodeURIComponent(par[2]),
           "Latitud " + par[1] + ", longitud " + par[2] + ". Comprueba ambos valores y pulsa «Ir a las coordenadas».");
