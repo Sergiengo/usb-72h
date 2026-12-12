@@ -76,13 +76,22 @@ async function conectar() {
     await espera(500);
   }
   await new Promise((r, e) => { ws.onopen = r; ws.onerror = e; });
+  ws.onclose = () => {
+    for (const pendiente of pendientes.values()) pendiente.reject(new Error("Se cerró la conexión con el navegador."));
+    pendientes.clear();
+  };
   ws.onmessage = (ev) => {
     const m = JSON.parse(ev.data);
-    if (m.id && pendientes.has(m.id)) { pendientes.get(m.id)(m); pendientes.delete(m.id); }
+    if (m.id && pendientes.has(m.id)) { pendientes.get(m.id).resolve(m); pendientes.delete(m.id); }
     else oyentes.forEach((f) => f(m));
   };
 }
-const cdp = (method, params = {}) => new Promise((r) => { const i = ++id; pendientes.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
+const cdp = (method, params = {}) => new Promise((resolve, reject) => {
+  if (ws?.readyState !== WebSocket.OPEN) throw new Error("No hay conexión con el navegador.");
+  const i = ++id;
+  pendientes.set(i, { resolve, reject });
+  ws.send(JSON.stringify({ id: i, method, params }));
+});
 const evalua = async (expr) => (await cdp("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true })).result?.result?.value;
 async function ir(url) {
   let cargado = false;
@@ -255,7 +264,6 @@ try {
   ok("Sin peticiones a internet", res.peticiones_total > 0 && res.peticiones_externas.length === 0,
     `${res.peticiones_total} peticiones registradas; externas: ${res.peticiones_externas.length} ${res.peticiones_externas.slice(0, 5).join(" ")}`);
   ok("Sin errores de JavaScript", res.errores_js.length === 0, res.errores_js.slice(0, 3).join(" | "));
-  fs.writeFileSync(path.join(informeDir, `resultado-${nombre}.json`), JSON.stringify(res, null, 2));
   try { await Promise.race([cdp("Browser.close"), espera(3000)]); } catch { /* */ }
   try { ws && ws.close(); } catch { /* */ }
   await espera(2000);
@@ -264,6 +272,8 @@ try {
   // Segunda comprobación independiente: el registro de red del navegador (netlog).
   try {
     const net = fs.readFileSync(path.join(informeDir, `netlog-${nombre}.json`), "utf8");
+    const registro = JSON.parse(net);
+    if (!Array.isArray(registro?.events) || !registro.events.length) throw new Error("El registro de red no contiene eventos.");
     const urls = [...new Set([...net.matchAll(/(?:https?|wss?):\/\/[^"\s]+/g)].map((m) => m[0]))]
       .filter((u) => !/^(https?|wss?):\/\/127\.0\.0\.1/.test(u));
     // Servicios internos del propio navegador (hora de red, cuentas, experimentos). No los pide el kit.
@@ -272,8 +282,8 @@ try {
     res.netlog_servicios_navegador = delNavegador.map((u) => u.split("?")[0]);
     ok("Netlog: ninguna URL externa salvo servicios del propio navegador (bloqueados)", otras.length === 0,
       `otras: ${otras.length} ${otras.slice(0, 5).join(" ")}; del navegador (bloqueadas por la prueba): ${[...new Set(delNavegador.map((u) => u.split("/")[2]))].join(", ")}`);
-    fs.writeFileSync(path.join(informeDir, `resultado-${nombre}.json`), JSON.stringify(res, null, 2));
   } catch (e) { ok("Netlog legible", false, String(e)); }
+  fs.writeFileSync(path.join(informeDir, `resultado-${nombre}.json`), JSON.stringify(res, null, 2));
   try { fs.rmSync(perfil, { recursive: true, force: true }); } catch { /* */ }
   process.exit(res.pruebas.some((p) => p.resultado === "FALLO") ? 1 : 0);
 }
