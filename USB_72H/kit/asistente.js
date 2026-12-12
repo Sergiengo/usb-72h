@@ -140,6 +140,19 @@
     const recurso = texto.trim().match(/\b(farmacias?|hospital(?:es)?|centros? de salud|gasolineras?|ayuntamientos?)(?: (?:en|cerca de) (.+)| (?:cercanas?|cercanos?|cerca de mi))?$/);
     const anterior = recursoPendiente;
     recursoPendiente = "";
+    const preguntaSintonia = ["emisora", "frecuencia"].some(contiene) &&
+      ["guarde", "anote", "guardada", "anotada", "mi plan", "tenemos en casa"].some(contiene);
+    if (preguntaSintonia && !resultados.some(r => r.url === "#fichas" || r.url.endsWith("#emergencias")) && !document.getElementById("plan-editor").hidden) {
+      const guardada = document.getElementById("p-emisora").value.trim();
+      enlace("Emisora de mi plan", "#p-emisora", guardada || "Todavía no has anotado qué emisora recibes en casa.");
+      if (!guardada) {
+        const consultarFM = document.createElement("button");
+        consultarFM.type = "button";
+        consultarFM.textContent = "Radio en mi provincia";
+        respuesta.appendChild(consultarFM);
+      }
+      return;
+    }
     const preguntaFuente = /\b(de donde (salen|vienen|proceden)|procedencia|de que fecha|fecha (del mapa|de los datos|de las emisoras)|fuentes? (del kit|del mapa|de los datos|de las guias|de las frecuencias|de las emisoras))\b/.test(texto);
     const temaDocumentado = ["kit", "datos", "guias", "mapa", "mapas", "callejero", "radio", "emisoras", "frecuencias", "rne", "fm"].some(contiene);
     if (((preguntaFuente && temaDocumentado) || texto.trim() === "fuentes") && !resultados.some(r => r.url.endsWith("#emergencias"))) {
