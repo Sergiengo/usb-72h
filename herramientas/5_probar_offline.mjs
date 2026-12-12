@@ -65,9 +65,13 @@ const nav = spawn(navegador, [
   `--log-net-log=${path.join(informeDir, `netlog-${nombre}.json`)}`, "about:blank"], { stdio: "ignore" });
 
 let ws, id = 0;
+let errorArranque;
+nav.on("error", (error) => { errorArranque = error; });
 const pendientes = new Map(), oyentes = [];
 async function conectar() {
   for (let i = 0; i < 60; i++) {
+    if (errorArranque) throw new Error("No se pudo iniciar el navegador: " + errorArranque.message);
+    if (nav.exitCode !== null || nav.signalCode !== null) throw new Error("El navegador se cerró antes de conectar.");
     try {
       const lista = await (await fetch(`http://127.0.0.1:${PUERTO}/json/list`)).json();
       const pag = lista.find((t) => t.type === "page");
@@ -75,6 +79,7 @@ async function conectar() {
     } catch { /* aún arrancando */ }
     await espera(500);
   }
+  if (!ws) throw new Error("El navegador no ofreció una pestaña de prueba en el tiempo de espera.");
   await new Promise((r, e) => { ws.onopen = r; ws.onerror = e; });
   ws.onclose = () => {
     for (const pendiente of pendientes.values()) pendiente.reject(new Error("Se cerró la conexión con el navegador."));
@@ -263,14 +268,19 @@ try {
 } finally {
   ok("Sin peticiones a internet", res.peticiones_total > 0 && res.peticiones_externas.length === 0,
     `${res.peticiones_total} peticiones registradas; externas: ${res.peticiones_externas.length} ${res.peticiones_externas.slice(0, 5).join(" ")}`);
-  ok("Sin errores de JavaScript", res.errores_js.length === 0, res.errores_js.slice(0, 3).join(" | "));
+  if (res.peticiones_total > 0) {
+    ok("Sin errores de JavaScript", res.errores_js.length === 0, res.errores_js.slice(0, 3).join(" | "));
+  }
   try { await Promise.race([cdp("Browser.close"), espera(3000)]); } catch { /* */ }
   try { ws && ws.close(); } catch { /* */ }
   await espera(2000);
-  spawnSync("taskkill", ["/PID", String(nav.pid), "/T", "/F"], { stdio: "ignore" });
+  if (nav.pid && nav.exitCode === null && nav.signalCode === null) {
+    spawnSync("taskkill", ["/PID", String(nav.pid), "/T", "/F"], { stdio: "ignore" });
+  }
   await espera(1000);
   // Segunda comprobación independiente: el registro de red del navegador (netlog).
   try {
+    if (!nav.pid) throw new Error("El navegador no arrancó para generar el registro.");
     const net = fs.readFileSync(path.join(informeDir, `netlog-${nombre}.json`), "utf8");
     const registro = JSON.parse(net);
     if (!Array.isArray(registro?.events) || !registro.events.length) throw new Error("El registro de red no contiene eventos.");
