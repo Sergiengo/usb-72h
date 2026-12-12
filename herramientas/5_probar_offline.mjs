@@ -166,7 +166,9 @@ try {
   ok("Visor: pide elegir el archivo con un aviso claro", /elige el archivo|abre el mapa/i.test(estadoIni) && await evalua("!!document.getElementById('archivo')"), estadoIni);
   const doc = await cdp("DOM.getDocument");
   const nodo = await cdp("DOM.querySelector", { nodeId: doc.result.root.nodeId, selector: "#archivo" });
-  await cdp("DOM.setFileInputFiles", { nodeId: nodo.result.nodeId, files: [path.resolve(usb, "mapas", "espana", "espana.pmtiles")] });
+  const seleccionarMapa = (archivo) => cdp("DOM.setFileInputFiles", { nodeId: nodo.result.nodeId, files: [archivo] });
+  const mapaEspana = path.resolve(usb, "mapas", "espana", "espana.pmtiles");
+  await seleccionarMapa(mapaEspana);
   const dibuja = async () => {
     let c = false, f = 0;
     for (let i = 0; i < 120 && !(c && f > 0); i++) { await espera(500); c = await evalua("!!(window.kitMapa && kitMapa.loaded())"); f = c ? await evalua("kitMapa.queryRenderedFeatures().length") : 0; }
@@ -176,6 +178,21 @@ try {
   ok("Visor: mapa de España carga y dibuja teselas", feats > 0, `elementos dibujados: ${feats}`);
   const etiquetas = await evalua("kitMapa.queryRenderedFeatures().filter(f=>f.layer.type==='symbol').length");
   ok("Visor: rótulos con fuentes locales", etiquetas > 0, etiquetas + " rótulos");
+  // El lector de PMTiles obtiene el tipo de tesela del byte 99 de la cabecera v3.
+  const cabecera = Buffer.alloc(16384);
+  const descriptor = fs.openSync(mapaEspana, "r");
+  try { fs.readSync(descriptor, cabecera); } finally { fs.closeSync(descriptor); }
+  cabecera[99] = 2; // PNG
+  const incompatible = path.join(perfil, "prueba-raster.pmtiles");
+  fs.writeFileSync(incompatible, cabecera);
+  await seleccionarMapa(incompatible);
+  const estadoMapa = () => evalua("document.getElementById('estado-mapa').textContent");
+  for (let i = 0; i < 50 && !/MVT/.test(await estadoMapa()); i++) await espera(100);
+  const conservaMapa = await evalua("kitMapa.loaded() && kitMapa.getStyle().sources.protomaps.url.endsWith('espana.pmtiles') && kitMapa.queryRenderedFeatures().length > 0");
+  ok("Visor: avisa del formato incompatible y conserva el mapa abierto", /MVT/.test(await estadoMapa()) && conservaMapa);
+  await seleccionarMapa(mapaEspana);
+  for (let i = 0; i < 100 && !/Mapa listo/.test(await estadoMapa()); i++) await espera(100);
+  ok("Visor: permite volver a abrir el mapa tras el aviso", /Mapa listo/.test(await estadoMapa()) && await dibuja() > 0);
   await buscar("blasco ibanez, gandia");
   await evalua("document.querySelector('#resultados button').click();true");
   await espera(5000);
