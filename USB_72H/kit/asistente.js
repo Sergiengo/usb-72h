@@ -1,0 +1,76 @@
+/* Orientador local. Las respuestas y los destinos pertenecen al kit. */
+(function () {
+  "use strict";
+  const fichas = [
+    ["Primeras acciones", "kit/primeras-acciones.html", "La ficha ordena los pasos por tiempo, desde ahora hasta las primeras 24 horas.", "por donde empiezo|que hago ahora|primeros pasos|primeras acciones"],
+    ["Apagón", "kit/guias/urbana.html#apagon", "Abre la ficha de apagón para consultar los primeros pasos y cómo organizarte en casa.", "apagon|apagones|sin luz|no tengo luz|se ha ido la luz|sin electricidad|corte de luz|sin corriente"],
+    ["Corte de agua", "kit/guias/urbana.html#corte-agua", "Consulta cómo organizar el agua disponible mientras dura el corte.", "corte de agua|sin agua|no sale agua|no tengo agua|grifo"],
+    ["Agua para beber", "kit/guias/agua.html#beber", "La guía distingue el agua para beber de la que puedes destinar a otros usos.", "agua|beber|potable|potabilizar|hervir"],
+    ["Agua con posible contaminación química", "kit/guias/agua.html#quimica", "Consulta la ficha específica de contaminación química o por combustible.", "agua contaminada|gasolina|combustible|contaminacion quimica"],
+    ["Comida y nevera", "kit/guias/urbana.html#alimentos", "La ficha explica cómo gestionar los alimentos si deja de funcionar el frigorífico.", "comida|nevera|alimentos|congelador|frigorifico"],
+    ["Sin teléfono ni internet", "kit/guias/urbana.html#sin-comunicaciones", "Consulta las alternativas de comunicación que recoge la guía.", "sin cobertura|sin internet|sin telefono|no tengo cobertura|no tengo internet"],
+    ["Radio por provincia", "kit/radio.html#escucha", "Elige tu provincia para ver las emisoras y sus frecuencias.", "radio|emisora|emisoras|frecuencia|frecuencias|fm|sintonizar"],
+    ["Walkies familiares", "kit/radio.html#pmr446", "La ficha incluye una plantilla para acordar canales y horas de escucha.", "walkie|walkies|pmr|pmr446|canal de reserva"],
+    ["Alerta en el móvil", "kit/radio.html#es-alert", "Abre la explicación del aviso ES-Alert y de cómo leer sus instrucciones.", "alerta|alertas|es alert|aviso en el movil"],
+    ["Lluvia e inundación", "kit/guias/urbana.html#inundacion", "Consulta la ficha del kit sobre lluvia fuerte e inundaciones.", "inundacion|inundaciones|riada|dana|lluvia fuerte"],
+    ["Evacuación", "kit/guias/urbana.html#evacuacion", "La ficha reúne los preparativos para una orden de evacuación.", "evacuar|evacuacion|desalojar|desalojo"],
+    ["Mapa sin conexión", "kit/mapas.html", "Abre el visor y elige mapas/espana/espana.pmtiles en el paso 1. También puedes buscar una localidad sin abrir el archivo.", "mapa|mapas|pmtiles|coordenadas|ruta|rutas|calle|calles|farmacia|farmacias|hospital|hospitales"],
+    ["Lista de la mochila", "#h-kit", "Marca lo que ya tienes preparado y activa «Solo pendientes» para ver qué falta.", "mochila|lista de materiales|kit de emergencia|kit de 72 horas|que llevar"],
+    ["Plan familiar", "#plan", "Aquí puedes anotar puntos de encuentro, horarios y un contacto fuera de la zona.", "plan familiar|mi plan|familia|contacto|separado|separados|punto de encuentro"],
+    ["Fichas en papel", "#fichas", "Elige una de las tres fichas A4. Cada una tiene una versión PDF lista para imprimir.", "imprimir|impresora|papel|pdf|fichas"],
+    ["Botiquín", "kit/guias/urbana.html#botiquin", "Abre la lista de material del botiquín para preparar el tuyo.", "botiquin|vendas|gasas"],
+    ["Orientación en el campo", "kit/guias/aire-libre.html#orientacion", "Consulta la ficha de orientación sin GPS.", "brujula|orientacion|sin gps"],
+    ["112 y emergencias", "kit/radio.html#emergencias", "El panel indica que ante peligro para la vida llames al 112 desde un lugar seguro.", "112|ambulancia|emergencia medica|no respira|peligro para la vida"]
+  ];
+  const pregunta = document.getElementById("pregunta-kit");
+  const respuesta = document.getElementById("respuesta-kit");
+  function normalizar(texto) {
+    return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, " ").trim();
+  }
+  function enlace(titulo, url, detalle) {
+    const parrafo = document.createElement("p");
+    const a = document.createElement("a");
+    a.href = url;
+    a.textContent = titulo;
+    parrafo.append(a, " · " + detalle);
+    respuesta.appendChild(parrafo);
+  }
+  function consultar() {
+    const texto = " " + normalizar(pregunta.value) + " ";
+    const contiene = frase => texto.includes(" " + frase + " ");
+    const resultados = fichas.map(([titulo, url, detalle, claves]) => {
+      const aciertos = claves.split("|").filter(contiene);
+      const peso = aciertos.reduce((max, frase) => Math.max(max, frase.split(" ").length), 0);
+      return { titulo, url, detalle, peso, cantidad: aciertos.length };
+    }).filter(r => r.peso).sort((a, b) =>
+      Number(b.url.endsWith("#emergencias")) - Number(a.url.endsWith("#emergencias")) ||
+      b.peso - a.peso || b.cantidad - a.cantidad);
+    respuesta.replaceChildren();
+    if (!resultados.length) {
+      enlace("Ver las guías", "kit/guias.html", "Prueba con un tema como «agua», «radio», «inundación» o «plan familiar».");
+      return;
+    }
+    resultados.slice(0, 3).forEach(r => {
+      if (r.url === "kit/radio.html#escucha") {
+        const provincia = (window.KIT_PROVINCIAS || []).find(p => contiene(normalizar(p.p)));
+        if (provincia) {
+          enlace("Emisoras de " + provincia.p, "kit/radio.html#p=" + encodeURIComponent(provincia.p),
+            "Abre el listado local con esta provincia ya seleccionada.");
+          return;
+        }
+      }
+      enlace(r.titulo, r.url, r.detalle);
+    });
+  }
+  document.getElementById("consulta-kit").addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    consultar();
+  });
+  document.getElementById("ejemplos-kit").addEventListener("click", function (evento) {
+    if (evento.target.tagName !== "BUTTON") return;
+    pregunta.value = evento.target.textContent;
+    consultar();
+  });
+  document.getElementById("asistente").hidden = false;
+})();

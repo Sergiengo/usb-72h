@@ -60,6 +60,23 @@
   <a class="boton" href="#plan" accesskey="6">Mi plan<small>Punto de encuentro y canal · <span class="tecla">6</span></small></a>
 </nav>
 
+<section class="modulo no-imprimir" id="asistente" aria-labelledby="h-asistente" hidden>
+  <h2 id="h-asistente">Pregunta al kit</h2>
+  <form id="consulta-kit">
+    <label class="campo">¿Qué necesitas encontrar?
+      <input id="pregunta-kit" type="text" maxlength="240" autocomplete="off" placeholder="Ej. ¿Qué emisora puedo escuchar en Madrid?">
+    </label>
+    <button type="submit">Consultar</button>
+  </form>
+  <p class="etiqueta">El asistente busca en las fichas del USB. Funciona sin internet y no guarda tus preguntas.</p>
+  <div id="ejemplos-kit" aria-label="Consultas frecuentes">
+    <button type="button">No tengo luz</button>
+    <button type="button">Preparar la mochila</button>
+    <button type="button">Abrir el mapa</button>
+  </div>
+  <div id="respuesta-kit" aria-live="polite" aria-atomic="true"></div>
+</section>
+
 <section class="modulo situaciones" aria-labelledby="h-situacion">
   <h2 id="h-situacion">¿Qué necesitas ahora?</h2>
   <ul>
@@ -171,5 +188,6 @@
 <script src="kit/datos/radio.js"></script>
 <script src="kit/datos/provincias.js"></script>
 <script src="kit/panel.js"></script>
+<script src="kit/asistente.js"></script>
 </body>
 </html>

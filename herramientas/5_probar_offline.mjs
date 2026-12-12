@@ -164,6 +164,22 @@ try {
     return {n:s.options.length-1, sol:document.getElementById('z-sale').textContent, radio:document.querySelectorAll('#z-radio li').length, txt:document.getElementById('z-radio').innerText}})()`);
   ok("Panel: Mi zona (Valencia) con sol y radio", zona.n === 52 && /^\d\d:\d\d$/.test(zona.sol) && zona.radio > 0, JSON.stringify(zona));
 
+  const ayuda = await evalua(`(() => {
+    const form = document.getElementById('consulta-kit');
+    const pregunta = document.getElementById('pregunta-kit');
+    const destino = () => document.querySelector('#respuesta-kit a')?.getAttribute('href');
+    document.querySelector('#ejemplos-kit button').click();
+    const ejemplo = destino();
+    pregunta.value = '¿Qué emisora puedo escuchar en Madrid?';
+    form.requestSubmit();
+    const emisora = destino();
+    pregunta.value = 'xyzxyz';
+    form.requestSubmit();
+    return [ejemplo, emisora, destino()];
+  })()`);
+  ok("Asistente local: ejemplo, provincia y consulta desconocida", JSON.stringify(ayuda) ===
+    JSON.stringify(["kit/guias/urbana.html#apagon", "kit/radio.html#p=Madrid", "kit/guias.html"]));
+
   // Radio por provincia
   await ir(pathToFileURL(path.join(usb, "kit", "radio.html")).href + "#p=Madrid");
   await espera(500);
