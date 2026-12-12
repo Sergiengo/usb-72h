@@ -141,6 +141,27 @@
         }
       }
     }
+    if (contiene("plan") && /\b(falta|faltan|pendiente|pendientes|revisar|revisa|vacio|vacios|completo)\b/.test(texto) &&
+        !resultados.some(r => r.url.endsWith("#emergencias")) && !document.getElementById("plan-editor").hidden) {
+      const campos = Array.from(document.querySelectorAll("#plan-editor label input"));
+      const pendientes = campos.filter(campo => !campo.value.trim());
+      if (pendientes.length) {
+        respuesta.append("Campos sin rellenar en tu plan: " + pendientes.length + " de " + campos.length + ".");
+        const lista = document.createElement("ul");
+        pendientes.forEach(campo => {
+          const item = document.createElement("li");
+          const acceso = document.createElement("a");
+          acceso.href = "#" + campo.id;
+          acceso.textContent = campo.labels[0].textContent.trim();
+          item.appendChild(acceso);
+          lista.appendChild(item);
+        });
+        respuesta.appendChild(lista);
+      } else {
+        enlace("Revisar mi plan", "#plan", "Los " + campos.length + " campos tienen texto. Comprueba que los datos siguen al día.");
+      }
+      return;
+    }
     const seguir = anterior && !recurso && !resultados.length && lugarSolo && !/^(?:busca|buscar|mapa)\b/.test(lugarSolo);
     if ((recurso || seguir) && (!resultados.length || resultados[0].url === "kit/mapas.html")) {
       const nombre = recurso ? recurso[1] : anterior;
