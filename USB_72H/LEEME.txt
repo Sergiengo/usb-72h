@@ -8,6 +8,8 @@ USB 72H - KIT DE EMERGENCIA SIN INTERNET (ESPAÑA)
    Por ejemplo, «radio en Madrid» abre un enlace a sus emisoras.
    «Busca Gandia» encuentra la localidad. Para una calle, escribe
    «Busca Blasco Ibáñez, Gandia» y abre el enlace a los resultados.
+   También puedes escribir «¿Hay farmacias en Gandia?» para consultar
+   los resultados del índice local en esa zona.
 
 2. Si no se abre:
    - Pulsa con el botón derecho en EMPIEZA_AQUI.html.

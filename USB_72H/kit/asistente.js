@@ -77,6 +77,14 @@
       b.peso - a.peso || b.cantidad - a.cantidad);
     respuesta.replaceChildren();
     consultabaRadio = resultados[0]?.url === "kit/radio.html#escucha";
+    const recurso = texto.trim().match(/\b(farmacias?|hospital(?:es)?|centros? de salud|gasolineras?|ayuntamientos?) (?:en|cerca de) (.+)$/);
+    if (recurso && (!resultados.length || resultados[0].url === "kit/mapas.html")) {
+      const categoria = recurso[1].replace(/^hospitales$/, "hospital").replace(/^centros de salud$/, "centro de salud").replace(/s$/, "");
+      const consulta = categoria + ", " + recurso[2];
+      enlace("Ver " + recurso[1] + " en la zona de " + recurso[2], "kit/mapas.html#buscar=" + encodeURIComponent(consulta),
+        "Consulta los puntos del mapa local. El índice carece de información en tiempo real sobre apertura o disponibilidad.");
+      return;
+    }
     const lugar = pregunta.value.trim().match(/^[¿¡]?(?:busca(?:r)?\s+(?:en el mapa\s+)?|mapa de\s+)(.+?)[?!.]*$/i);
     if (lugar && (!resultados.length || resultados[0].url === "kit/mapas.html")) {
       const nombre = lugar[1].trim();
