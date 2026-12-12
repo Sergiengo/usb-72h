@@ -24,6 +24,7 @@
   ];
   const pregunta = document.getElementById("pregunta-kit");
   const respuesta = document.getElementById("respuesta-kit");
+  let consultabaRadio = false;
   function normalizar(texto) {
     return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .replace(/[^a-z0-9]+/g, " ").trim();
@@ -39,26 +40,40 @@
   function consultar() {
     const texto = " " + normalizar(pregunta.value) + " ";
     const contiene = frase => texto.includes(" " + frase + " ");
+    const lugarSolo = texto.trim().replace(/^(?:y )?(?:en |para |de )?/, "");
+    const provincias = window.KIT_PROVINCIAS || [];
+    function nombres(p) {
+      return (p.p + "/" + p.cap).split("/").map(n => normalizar(n.replace(/^(.+) \((.+)\)$/, "$2 $1")));
+    }
+    const continuacion = consultabaRadio && provincias.find(p => nombres(p).includes(lugarSolo));
     const resultados = fichas.map(([titulo, url, detalle, claves]) => {
       const aciertos = claves.split("|").filter(contiene);
+      if (continuacion && url === "kit/radio.html#escucha") aciertos.push("radio");
       const peso = aciertos.reduce((max, frase) => Math.max(max, frase.split(" ").length), 0);
       return { titulo, url, detalle, peso, cantidad: aciertos.length };
     }).filter(r => r.peso).sort((a, b) =>
       Number(b.url.endsWith("#emergencias")) - Number(a.url.endsWith("#emergencias")) ||
       b.peso - a.peso || b.cantidad - a.cantidad);
     respuesta.replaceChildren();
+    consultabaRadio = resultados[0]?.url === "kit/radio.html#escucha";
     if (!resultados.length) {
       enlace("Ver las guías", "kit/guias.html", "Prueba con un tema como «agua», «radio», «inundación» o «plan familiar».");
       return;
     }
     resultados.slice(0, 3).forEach(r => {
       if (r.url === "kit/radio.html#escucha") {
-        const provincia = (window.KIT_PROVINCIAS || []).find(p => contiene(normalizar(p.p)));
+        const provincia = continuacion || provincias.find(p => nombres(p).some(contiene) || contiene(normalizar(p.p)));
         if (provincia) {
+          const emisora = window.KIT_RADIO?.rne_fm.filter(e => e.prov === provincia.p)
+            .sort((a, b) => (b.kw || 0) - (a.kw || 0) || a.f - b.f)[0];
           enlace("Emisoras de " + provincia.p, "kit/radio.html#p=" + encodeURIComponent(provincia.p),
-            "Abre el listado local con esta provincia ya seleccionada.");
+            emisora ? "Prueba RNE en " + emisora.f.toLocaleString("es-ES") + " " + emisora.u +
+              " (repetidor " + emisora.nombre + "). El listado incluye otras frecuencias." :
+              "Consulta el listado local de esta provincia.");
           return;
         }
+        enlace(r.titulo, r.url, "¿En qué provincia? Escribe su nombre para consultar una frecuencia del listado local.");
+        return;
       }
       enlace(r.titulo, r.url, r.detalle);
     });
