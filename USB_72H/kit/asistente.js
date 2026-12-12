@@ -25,6 +25,7 @@
   const pregunta = document.getElementById("pregunta-kit");
   const respuesta = document.getElementById("respuesta-kit");
   let consultabaRadio = false;
+  let recursoPendiente = "";
   function normalizar(texto) {
     return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .replace(/[^a-z0-9]+/g, " ").trim();
@@ -77,12 +78,24 @@
       b.peso - a.peso || b.cantidad - a.cantidad);
     respuesta.replaceChildren();
     consultabaRadio = resultados[0]?.url === "kit/radio.html#escucha";
-    const recurso = texto.trim().match(/\b(farmacias?|hospital(?:es)?|centros? de salud|gasolineras?|ayuntamientos?) (?:en|cerca de) (.+)$/);
-    if (recurso && (!resultados.length || resultados[0].url === "kit/mapas.html")) {
-      const categoria = recurso[1].replace(/^hospitales$/, "hospital").replace(/^centros de salud$/, "centro de salud").replace(/s$/, "");
-      const consulta = categoria + ", " + recurso[2];
+    const recurso = texto.trim().match(/\b(farmacias?|hospital(?:es)?|centros? de salud|gasolineras?|ayuntamientos?)(?: (?:en|cerca de) (.+)| (?:cercanas?|cercanos?|cerca de mi))?$/);
+    const anterior = recursoPendiente;
+    recursoPendiente = "";
+    const seguir = anterior && !recurso && !resultados.length && lugarSolo && !/^(?:busca|buscar|mapa)\b/.test(lugarSolo);
+    if ((recurso || seguir) && (!resultados.length || resultados[0].url === "kit/mapas.html")) {
+      const nombre = recurso ? recurso[1] : anterior;
+      const localidad = recurso ? recurso[2] : lugarSolo;
+      if (!localidad || localidad === "mi") {
+        recursoPendiente = nombre;
+        respuesta.textContent = "¿En qué localidad quieres buscar? Escribe su nombre, por ejemplo «Gandia».";
+        pregunta.focus();
+        pregunta.select();
+        return;
+      }
+      const categoria = nombre.replace(/^hospitales$/, "hospital").replace(/^centros de salud$/, "centro de salud").replace(/s$/, "");
+      const consulta = categoria + ", " + localidad;
       const tipo = categoria === "centro de salud" ? "salud" : categoria;
-      enlace("Ver " + recurso[1] + " en la zona de " + recurso[2], "kit/mapas.html#buscar=" + encodeURIComponent(consulta) + "&tipo=" + tipo,
+      enlace("Ver " + nombre + " en la zona de " + localidad, "kit/mapas.html#buscar=" + encodeURIComponent(consulta) + "&tipo=" + tipo,
         "Consulta los puntos del mapa local. El índice carece de información en tiempo real sobre apertura o disponibilidad.");
       return;
     }
