@@ -325,7 +325,15 @@
         return;
       }
       if (r.url === "kit/radio.html#escucha") {
-        const provincia = anteriorFM?.provincia || continuacion || provincias.find(p => nombres(p).some(contiene) || contiene(normalizar(p.p))) || provinciaDelPanel;
+        const consultaRadio = texto.trim().replace(/ por favor$/, "");
+        const destino = consultaRadio.match(/.*\b(?:en|para) (.+)$/) ||
+          consultaRadio.match(/\b(?:radio|emisoras?|frecuencias?) de (.+)$/);
+        const lugar = destino ? destino[1].replace(/^(?:la )?provincia de /, "") : "";
+        const zonaPropia = lugar === "mi zona" || lugar === "mi provincia";
+        const provinciaNombrada = lugar && !zonaPropia
+          ? provincias.find(p => nombres(p).includes(lugar) || normalizar(p.p) === lugar)
+          : provincias.find(p => nombres(p).some(contiene) || contiene(normalizar(p.p)));
+        const provincia = anteriorFM?.provincia || continuacion || provinciaNombrada || ((!lugar || zonaPropia) && provinciaDelPanel);
         if (provincia) {
           const repetidores = (window.KIT_RADIO?.rne_fm || []).filter(e => e.prov === provincia.p)
             .sort((a, b) => (b.kw || 0) - (a.kw || 0) || a.f - b.f);
