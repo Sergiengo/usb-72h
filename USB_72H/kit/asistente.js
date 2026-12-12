@@ -95,6 +95,14 @@
     const recurso = texto.trim().match(/\b(farmacias?|hospital(?:es)?|centros? de salud|gasolineras?|ayuntamientos?)(?: (?:en|cerca de) (.+)| (?:cercanas?|cercanos?|cerca de mi))?$/);
     const anterior = recursoPendiente;
     recursoPendiente = "";
+    const guardado = pregunta.value.trim().match(/^(?:busca(?:r)?|encuentra|localiza)\s+mi\s+(ruta|marca)\s+(.+)$/i);
+    if (guardado && !resultados.some(r => r.url.endsWith("#emergencias"))) {
+      const tipo = guardado[1].toLowerCase();
+      const nombre = guardado[2].trim();
+      enlace("Buscar en mis marcas y rutas", "kit/mapas.html#guardado=" + encodeURIComponent(nombre) + "&tipo=" + tipo,
+        "Abre las coincidencias de «" + nombre + "» guardadas en este navegador.");
+      return;
+    }
     if (/^(?:hola|ayuda|ejemplos|que puedes hacer|que sabes hacer|como funciona|como se usa|que puedo preguntar)$/.test(texto.trim())) {
       mostrarEjemplos();
       return;

@@ -299,21 +299,22 @@
     guardar("objetos", objetos);
   }
   function largo(c) { var t = 0; for (var i = 1; i < c.length; i++) t += G.distancia(c[i - 1], c[i]); return t; }
+  var tipoGuardado = "";
   function filtrarObjetos() {
     var filtro = $("filtro-objetos");
-    if (!objetos.length) filtro.value = "";
+    if (!objetos.length) { filtro.value = ""; tipoGuardado = ""; }
     $("campo-filtro-objetos").hidden = !objetos.length;
     var palabras = norm(filtro.value).split(" ").filter(Boolean);
     var filas = $("lista-objetos").children;
     var visibles = 0;
     objetos.forEach(function (o, i) {
-      filas[i].hidden = !coincide(norm(o.nombre), palabras);
+      filas[i].hidden = (tipoGuardado && o.tipo !== tipoGuardado) || !coincide(norm(o.nombre), palabras);
       if (!filas[i].hidden) visibles++;
     });
     $("cuenta-filtro-objetos").textContent = palabras.length ? visibles + " de " + objetos.length +
-      " visibles. Los botones de exportación al pie incluyen toda la colección." : "";
+      " visibles." + (tipoGuardado ? " Tipo: " + tipoGuardado + "." : "") + " Los botones de exportación al pie incluyen toda la colección." : "";
   }
-  $("filtro-objetos").addEventListener("input", filtrarObjetos);
+  $("filtro-objetos").addEventListener("input", function () { tipoGuardado = ""; filtrarObjetos(); });
   function pintarObjetos() {
     var ul = $("lista-objetos");
     ul.innerHTML = "";
@@ -590,7 +591,15 @@
     this.value = "";
   });
   $("importar").disabled = false;
+  var buscaGuardado = location.hash.startsWith("#guardado=");
+  if (buscaGuardado) {
+    var filtroInicial = new URLSearchParams(location.hash.slice(1));
+    $("filtro-objetos").value = filtroInicial.get("guardado").slice(0, 240);
+    if (objetos.length && ["ruta", "marca"].includes(filtroInicial.get("tipo"))) tipoGuardado = filtroInicial.get("tipo");
+    history.replaceState(null, "", location.href.split("#")[0]);
+  }
   pintarObjetos();
+  if (buscaGuardado) $(objetos.length ? "filtro-objetos" : "mis-rutas").focus();
 
   /* ================= Visor ================= */
   function usarIndiceSinVisor() {
