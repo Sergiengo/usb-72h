@@ -32,13 +32,13 @@
     return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .replace(/[^a-z0-9]+/g, " ").trim();
   }
-  function enlace(titulo, url, detalle) {
+  function enlace(titulo, url, detalle, destino = respuesta) {
     const parrafo = document.createElement("p");
     const a = document.createElement("a");
     a.href = url;
     a.textContent = titulo;
     parrafo.append(a, " · " + detalle);
-    respuesta.appendChild(parrafo);
+    destino.appendChild(parrafo);
     return parrafo;
   }
   function pendientesMochila() {
@@ -61,6 +61,36 @@
     resumen.appendChild(lista);
   }
   document.getElementById("kit-lista").addEventListener("change", pendientesMochila);
+  function actualizarPendientesPlan() {
+    const resumen = document.getElementById("respuesta-plan");
+    if (!resumen) return;
+    const campos = Array.from(document.querySelectorAll("#plan-editor label input"));
+    const pendientes = campos.filter(campo => !campo.value.trim());
+    const clave = pendientes.map(campo => campo.id).join(" ");
+    if (resumen.dataset.campos === clave) return;
+    resumen.dataset.campos = clave;
+    resumen.replaceChildren();
+    if (pendientes.length) {
+      resumen.append("Campos sin rellenar en tu plan: " + pendientes.length + " de " + campos.length + ".");
+      const lista = document.createElement("ul");
+      pendientes.forEach(campo => {
+        const item = document.createElement("li");
+        const acceso = document.createElement("a");
+        acceso.href = "#" + campo.id;
+        acceso.textContent = campo.labels[0].textContent.trim();
+        item.appendChild(acceso);
+        lista.appendChild(item);
+      });
+      resumen.appendChild(lista);
+    } else {
+      enlace("Revisar mi plan", "#plan", "Los " + campos.length + " campos tienen texto. Comprueba que los datos siguen al día.", resumen);
+    }
+  }
+  document.getElementById("plan-editor").addEventListener("input", actualizarPendientesPlan);
+  document.getElementById("p-borrar").addEventListener("click", actualizarPendientesPlan);
+  window.addEventListener("storage", function (evento) {
+    if (evento.key === null || evento.key === "kit.plan" || evento.key.startsWith("kit.plan.")) actualizarPendientesPlan();
+  });
   function mostrarEjemplos() {
     enlace("Ver las guías", "kit/guias.html", "También puedes elegir una consulta o escribir la tuya.");
     ["Consultar emisoras", "Necesito una farmacia", "Imprimir mi plan"].forEach(texto => {
@@ -143,23 +173,10 @@
     }
     if (contiene("plan") && /\b(falta|faltan|pendiente|pendientes|revisar|revisa|vacio|vacios|completo)\b/.test(texto) &&
         !resultados.some(r => r.url.endsWith("#emergencias")) && !document.getElementById("plan-editor").hidden) {
-      const campos = Array.from(document.querySelectorAll("#plan-editor label input"));
-      const pendientes = campos.filter(campo => !campo.value.trim());
-      if (pendientes.length) {
-        respuesta.append("Campos sin rellenar en tu plan: " + pendientes.length + " de " + campos.length + ".");
-        const lista = document.createElement("ul");
-        pendientes.forEach(campo => {
-          const item = document.createElement("li");
-          const acceso = document.createElement("a");
-          acceso.href = "#" + campo.id;
-          acceso.textContent = campo.labels[0].textContent.trim();
-          item.appendChild(acceso);
-          lista.appendChild(item);
-        });
-        respuesta.appendChild(lista);
-      } else {
-        enlace("Revisar mi plan", "#plan", "Los " + campos.length + " campos tienen texto. Comprueba que los datos siguen al día.");
-      }
+      const resumen = document.createElement("div");
+      resumen.id = "respuesta-plan";
+      respuesta.appendChild(resumen);
+      actualizarPendientesPlan();
       return;
     }
     const seguir = anterior && !recurso && !resultados.length && lugarSolo && !/^(?:busca|buscar|mapa)\b/.test(lugarSolo);
