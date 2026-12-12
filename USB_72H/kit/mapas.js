@@ -778,6 +778,9 @@
     var p = new pmtiles.PMTiles(fuente);
     return p.getHeader().then(function (cabecera) {
       if (intento !== ultimaApertura) return;
+      if (cabecera.tileType !== pmtiles.TileType.Mvt) {
+        throw new Error("Este visor necesita un mapa vectorial en formato MVT.");
+      }
       coberturaArchivo = cabecera;
       protocolo.add(p);
       clave = p.source.getKey();
