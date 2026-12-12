@@ -156,7 +156,16 @@
   var campos = ["p-punto1", "p-punto2", "p-emisora", "p-canal", "p-horas", "p-contacto", "p-apoyo", "p-encargos"];
   var cambiosPlan = {};
   function mostrarPlan() {
+    // Los planes de versiones anteriores guardaban todos los campos en kit.plan.
     var plan = leer("plan", {});
+    try {
+      campos.forEach(function (id) {
+        var actual = localStorage.getItem("kit.plan." + id);
+        if (actual !== null) plan[id] = actual;
+      });
+    } catch (e) {
+      aviso("plan", "No se pudieron leer los datos. Comprueba tu copia en papel antes de hacer cambios.");
+    }
     campos.forEach(function (id) {
       if (id in cambiosPlan) return;
       if (id in plan && typeof plan[id] !== "string") {
@@ -168,7 +177,7 @@
   }
   mostrarPlan();
   window.addEventListener("storage", function (evento) {
-    if (evento.key === "kit.plan" || evento.key === null) {
+    if (evento.key === null || evento.key === "kit.plan" || evento.key.startsWith("kit.plan.")) {
       $("estado-borrado").textContent = "";
       mostrarPlan();
     }
@@ -177,16 +186,27 @@
     $(id).addEventListener("input", function () {
       $("estado-borrado").textContent = "";
       cambiosPlan[id] = this.value;
-      var plan = Object.assign(leer("plan", {}), cambiosPlan);
-      if (guardar("plan", plan)) cambiosPlan = {};
+      try {
+        Object.keys(cambiosPlan).forEach(function (campo) {
+          localStorage.setItem("kit.plan." + campo, cambiosPlan[campo]);
+          delete cambiosPlan[campo];
+        });
+        aviso("plan", "");
+      } catch (e) {
+        aviso("plan", "No se han guardado los cambios. Anótalos antes de cerrar esta página.");
+      }
     });
   });
   $("p-borrar").addEventListener("click", function () {
     if (!confirm("¿Borrar tu plan de este equipo? No se puede deshacer.")) return;
-    if (!guardar("plan", {})) {
+    try {
+      localStorage.removeItem("kit.plan");
+      campos.forEach(function (id) { localStorage.removeItem("kit.plan." + id); });
+    } catch (e) {
       aviso("plan", "No se pudo borrar el plan. Puede quedar una copia en este navegador.");
       return;
     }
+    aviso("plan", "");
     cambiosPlan = {};
     campos.forEach(function (id) { $(id).value = ""; });
     $("p-punto1").focus();
