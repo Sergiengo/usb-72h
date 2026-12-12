@@ -73,13 +73,16 @@
     const contiene = frase => texto.includes(" " + frase + " ");
     const lugarSolo = texto.trim().replace(/^(?:y )?(?:en |para |de )?/, "");
     const provincias = window.KIT_PROVINCIAS || [];
+    const miZona = contiene("mi provincia") || contiene("mi zona");
+    const seleccionZona = document.getElementById("provincia").value;
+    const provinciaDelPanel = miZona && seleccionZona !== "" ? provincias[seleccionZona] : null;
     function nombres(p) {
       return (p.p + "/" + p.cap).split("/").map(n => normalizar(n.replace(/^(.+) \((.+)\)$/, "$2 $1")));
     }
     const continuacion = consultabaRadio && provincias.find(p => nombres(p).includes(lugarSolo));
     const resultados = fichas.map(([titulo, url, detalle, claves]) => {
       const aciertos = claves.split("|").filter(contiene);
-      if (continuacion && url === "kit/radio.html#escucha") aciertos.push("radio");
+      if ((continuacion || (consultabaRadio && /^(mi provincia|mi zona)$/.test(lugarSolo))) && url === "kit/radio.html#escucha") aciertos.push("radio");
       const peso = aciertos.reduce((max, frase) => Math.max(max, frase.split(" ").length), 0);
       return { titulo, url, detalle, peso, cantidad: aciertos.length };
     }).filter(r => r.peso).sort((a, b) =>
@@ -155,7 +158,7 @@
         return;
       }
       if (r.url === "kit/radio.html#escucha") {
-        const provincia = continuacion || provincias.find(p => nombres(p).some(contiene) || contiene(normalizar(p.p)));
+        const provincia = continuacion || provincias.find(p => nombres(p).some(contiene) || contiene(normalizar(p.p))) || provinciaDelPanel;
         if (provincia) {
           const emisora = window.KIT_RADIO?.rne_fm.filter(e => e.prov === provincia.p)
             .sort((a, b) => (b.kw || 0) - (a.kw || 0) || a.f - b.f)[0];
