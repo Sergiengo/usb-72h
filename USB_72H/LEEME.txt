@@ -5,11 +5,11 @@ USB 72H - KIT DE EMERGENCIA SIN INTERNET (ESPAÑA)
    Se abre el panel principal en el navegador.
    No necesitas internet, cuenta ni instalación.
    En «Pregunta al kit», escribe lo que buscas o pulsa un ejemplo.
-   Por ejemplo, «radio en Madrid» abre un enlace a sus emisoras.
-   «Busca Gandia» encuentra la localidad. Para una calle, escribe
-   «Busca Blasco Ibáñez, Gandia» y abre el enlace a los resultados.
-   También puedes escribir «¿Hay farmacias en Gandia?» para consultar
-   los resultados del índice local en esa zona.
+   - «Radio en Madrid» muestra una frecuencia. «¿Y en Valencia?»
+     consulta otra provincia. «Nueva consulta» borra la conversación.
+   - «Busca Gandia», «Busca Blasco Ibáñez, Gandia» o «¿Hay farmacias
+     en Gandia?» abren búsquedas de localidades, calles o servicios.
+   - «¿Qué puedes hacer?» muestra ejemplos que puedes pulsar.
 
 2. Si no se abre:
    - Pulsa con el botón derecho en EMPIEZA_AQUI.html.
@@ -21,6 +21,9 @@ USB 72H - KIT DE EMERGENCIA SIN INTERNET (ESPAÑA)
    - En el panel, abre «Mi plan». Acuerda dos lugares de encuentro,
      un contacto fuera de la zona y quién ayuda a cada persona.
    - En «Kit de 72 horas», marca lo que ya tienes preparado.
+   - Pregunta «¿Qué me falta en mi plan familiar?» para ir a cada
+     campo vacío, o «¿Qué me falta en la mochila?» para ver los
+     artículos pendientes según tus marcas.
    - Pulsa «Imprimir mi plan y la lista pendiente». Comprueba los
      datos en la vista previa. Puedes volver al panel con «Cancelar».
    - El plan se guarda en ese navegador. Si cambias de equipo,
@@ -33,6 +36,11 @@ USB 72H - KIT DE EMERGENCIA SIN INTERNET (ESPAÑA)
      pulsa «Marca en la cruz». Ponle un nombre que todos reconozcan.
    - Si ya tienes la latitud y la longitud, ve a «5 · Coordenadas»,
      introduce los dos números y pulsa «Ir a las coordenadas».
+     También puedes pegar el par en el asistente, por ejemplo
+     «41,3874; 2,1686», y revisar ambos valores en el visor.
+   - Si guardaste una ruta llamada «Camino del Río», escribe
+     «Busca mi ruta Camino del Río». Para llevarte solo esa ruta,
+     pulsa «Guardar GPX» o «Guardar GeoJSON» junto a su nombre.
    - Para llevar las marcas a otro equipo, pulsa «Exportar GeoJSON»
      y guarda el archivo en el USB. En el otro equipo usa «Importar
      GPX o GeoJSON». Para el papel, pulsa «Imprimir vista».
