@@ -139,17 +139,19 @@
     recursoPendiente = "";
     const entrada = pregunta.value.trim().replace(/−/g, "-");
     const parPegado = /^[+\-\d.,;\s]+$/.test(entrada) && /\d[,;\s]+[+-]?\d/.test(entrada);
-    if ((contiene("coordenadas") || parPegado) && !resultados.some(r => r.url.endsWith("#emergencias"))) {
+    if (contiene("coordenadas") || parPegado) {
       const numeros = entrada.replace(/^.*?\bcoordenadas\s*:?\s*/i, "").replace(/[?!]$/, "");
       const comaAmbigua = /^[+-]?\d+,\d+$/.test(numeros);
-      const par = numeros.match(/^([+-]?\d+(?:[.,]\d+)?)\s*;\s*([+-]?\d+(?:[.,]\d+)?)$/) ||
-        (!comaAmbigua && numeros.match(/^([+-]?\d+(?:\.\d+)?)(?:\s*,\s*|\s+)([+-]?\d+(?:\.\d+)?)$/));
-      if (par) {
+      const par = numeros.match(/^([+-]?\d+(?:[.,]\d+)?)(?:\s*;\s*|\s+)([+-]?\d+(?:[.,]\d+)?)$/) ||
+        (!comaAmbigua && numeros.match(/^([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)$/));
+      const emergencia = resultados.some(r => r.url.endsWith("#emergencias"));
+      const soloPar = parPegado || /^coordenadas\s*[:\d+-]/i.test(entrada);
+      if (par && (!emergencia || (soloPar && Math.abs(Number(par[1].replace(",", "."))) <= 90))) {
         enlace("Revisar coordenadas en el visor", "kit/mapas.html#lat=" + encodeURIComponent(par[1]) + "&lon=" + encodeURIComponent(par[2]),
           "Latitud " + par[1] + ", longitud " + par[2] + ". Comprueba ambos valores y pulsa «Ir a las coordenadas».");
         return;
       }
-      if (!contiene("busca") && !contiene("calle") && !contiene("de")) {
+      if (!emergencia && !contiene("busca") && !contiene("calle") && !contiene("de")) {
         enlace("Introducir coordenadas", "kit/mapas.html#ir-lat", "Escribe la latitud y la longitud en grados decimales en el paso 5.");
         return;
       }
