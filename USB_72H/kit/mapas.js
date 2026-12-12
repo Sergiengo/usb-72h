@@ -321,11 +321,11 @@
       verGuardado.hidden = $("d-abrir").hidden;
       li.appendChild(verGuardado);
       var individual = boton("Guardar GPX", function () {
-        exportarGPX([o], "usb72h-" + o.tipo + ".gpx");
+        exportarGPX([o], nombreDescarga(o, "gpx"));
       });
       individual.setAttribute("aria-label", "Guardar GPX de " + o.nombre);
       li.appendChild(individual);
-      var json = boton("Guardar GeoJSON", function () { exportarGeoJSON([o], "usb72h-" + o.tipo + ".geojson"); });
+      var json = boton("Guardar GeoJSON", function () { exportarGeoJSON([o], nombreDescarga(o, "geojson")); });
       json.setAttribute("aria-label", "Guardar GeoJSON de " + o.nombre);
       li.appendChild(json);
       var renombrar = boton("Cambiar nombre", function () {
@@ -428,6 +428,11 @@
   });
 
   /* Exportar e importar */
+  function nombreDescarga(objeto, extension) {
+    var nombre = objeto.nombre.normalize("NFC").replace(/[^\p{L}\p{M}\p{N}]+/gu, "-");
+    nombre = Array.from(nombre).slice(0, 48).join("").replace(/^-+|-+$/g, "");
+    return "usb72h-" + objeto.tipo + (nombre ? "-" + nombre : "") + "." + extension;
+  }
   function descargar(nombre, tipo, texto) {
     var a = el("a");
     a.href = URL.createObjectURL(new Blob([texto], { type: tipo }));
