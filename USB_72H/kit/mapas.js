@@ -320,6 +320,11 @@
       });
       verGuardado.hidden = $("d-abrir").hidden;
       li.appendChild(verGuardado);
+      var individual = boton("Guardar GPX", function () {
+        exportarGPX([o], "usb72h-" + o.tipo + ".gpx");
+      });
+      individual.setAttribute("aria-label", "Guardar GPX de " + o.nombre);
+      li.appendChild(individual);
       var renombrar = boton("Cambiar nombre", function () {
         var nombre = prompt("Nuevo nombre para «" + o.nombre + "»:", o.nombre);
         if (!nombre || !nombre.trim() || nombre.trim() === o.nombre) return;
@@ -433,19 +438,22 @@
     g.features = g.features.filter(function (f) { return f.properties.tipo === "marca" || f.properties.tipo === "ruta"; });
     descargar("usb72h-marcas-rutas.geojson", "application/geo+json", JSON.stringify(g, null, 1));
   });
-  $("b-gpx").addEventListener("click", function () {
+  function exportarGPX(seleccion, archivo) {
     var x = ['<?xml version="1.0" encoding="UTF-8"?>', '<gpx version="1.1" creator="USB 72H" xmlns="http://www.topografix.com/GPX/1/1">'];
-    objetos.forEach(function (o) {
+    seleccion.forEach(function (o) {
       if (o.tipo === "marca") x.push('<wpt lat="' + o.coords[1] + '" lon="' + o.coords[0] + '"><name>' + esc(o.nombre) + "</name></wpt>");
     });
-    objetos.forEach(function (o) {
+    seleccion.forEach(function (o) {
       if (o.tipo !== "ruta") return;
       x.push("<trk><name>" + esc(o.nombre) + "</name><trkseg>");
       o.coords.forEach(function (p) { x.push('<trkpt lat="' + p[1] + '" lon="' + p[0] + '"></trkpt>'); });
       x.push("</trkseg></trk>");
     });
     x.push("</gpx>");
-    descargar("usb72h-marcas-rutas.gpx", "application/gpx+xml", x.join("\n"));
+    descargar(archivo, "application/gpx+xml", x.join("\n"));
+  }
+  $("b-gpx").addEventListener("click", function () {
+    exportarGPX(objetos, "usb72h-marcas-rutas.gpx");
   });
   function puntoGPX(nodo) {
     return ["lon", "lat"].map(function (atributo) {
@@ -554,6 +562,7 @@
     lector.readAsText(f);
     this.value = "";
   });
+  $("importar").disabled = false;
   pintarObjetos();
 
   /* ================= Visor ================= */
