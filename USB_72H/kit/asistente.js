@@ -137,6 +137,19 @@
     const recurso = texto.trim().match(/\b(farmacias?|hospital(?:es)?|centros? de salud|gasolineras?|ayuntamientos?)(?: (?:en|cerca de) (.+)| (?:cercanas?|cercanos?|cerca de mi))?$/);
     const anterior = recursoPendiente;
     recursoPendiente = "";
+    const preguntaFuente = /\b(de donde (salen|vienen|proceden)|procedencia|de que fecha|fecha (del mapa|de los datos|de las emisoras)|fuentes? (del kit|del mapa|de los datos|de las guias|de las frecuencias|de las emisoras))\b/.test(texto);
+    const temaDocumentado = ["kit", "datos", "guias", "mapa", "mapas", "callejero", "radio", "emisoras", "frecuencias", "rne", "fm"].some(contiene);
+    if (((preguntaFuente && temaDocumentado) || texto.trim() === "fuentes") && !resultados.some(r => r.url.endsWith("#emergencias"))) {
+      consultabaRadio = false;
+      if (["mapa", "mapas", "callejero"].some(contiene)) {
+        enlace("Fuentes y fecha del mapa", "kit/fuentes.html#datos-mapa", "Consulta la edición del mapa, el origen del índice de búsqueda y sus licencias.");
+      } else if (["radio", "emisoras", "frecuencias", "rne", "fm"].some(contiene)) {
+        enlace("Fuentes y fechas de las emisoras", "kit/fuentes.html#datos-radio", "Consulta los listados de radio y sus fechas en la tabla de fuentes.");
+      } else {
+        enlace("Fuentes del kit", "kit/fuentes.html#fuentes-contenido", "La tabla identifica cada documento, su fecha y las fichas que lo utilizan.");
+      }
+      return;
+    }
     const entrada = pregunta.value.trim().replace(/−/g, "-");
     const parPegado = /^[+\-\d.,;\s]+$/.test(entrada) && /\d[,;\s]+[+-]?\d/.test(entrada);
     if (contiene("coordenadas") || parPegado) {
