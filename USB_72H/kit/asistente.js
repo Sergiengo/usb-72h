@@ -313,9 +313,10 @@
           });
           const indice = anteriorFM ? anteriorFM.indice + 1 : 0;
           const emisora = frecuencias[indice];
+          const sintonia = emisora ? emisora.f.toLocaleString("es-ES") + " " + emisora.u : "";
           ultimaSintonia = { provincia, indice };
           enlace("Emisoras de " + provincia.p, "kit/radio.html#p=" + encodeURIComponent(provincia.p),
-            emisora ? "Prueba RNE en " + emisora.f.toLocaleString("es-ES") + " " + emisora.u +
+            emisora ? "Prueba RNE en " + sintonia +
               " (repetidor " + emisora.nombre + ")." : anteriorFM ? "Ya has visto todas las frecuencias distintas de RNE que recoge el kit para esta provincia." :
               "Consulta el listado local de esta provincia.");
           if (indice + 1 < frecuencias.length) {
@@ -323,6 +324,23 @@
             otra.type = "button";
             otra.textContent = "Otra frecuencia";
             respuesta.appendChild(otra);
+          }
+          if (emisora && !document.getElementById("plan-editor").hidden) {
+            const anotar = document.createElement("button");
+            anotar.type = "button";
+            anotar.textContent = "Se oye en casa: anotar en mi plan";
+            anotar.addEventListener("click", function (evento) {
+              evento.stopPropagation();
+              const campo = document.getElementById("p-emisora");
+              const valor = "RNE · " + sintonia + " · " + emisora.nombre;
+              if (campo.value !== valor) {
+                if (campo.value.trim() && !confirm("¿Sustituir la emisora que ya figura en tu plan familiar?")) return;
+                campo.value = valor;
+                campo.dispatchEvent(new Event("input", { bubbles: true }));
+              }
+              campo.focus();
+            });
+            respuesta.append(" ", anotar);
           }
           return;
         }
