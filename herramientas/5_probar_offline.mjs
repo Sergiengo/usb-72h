@@ -137,16 +137,26 @@ try {
   const botones = await evalua("[...document.querySelectorAll('nav.botones a.boton')].map(a=>a.firstChild.textContent.trim())");
   ok("Panel con 6 botones", JSON.stringify(botones) === JSON.stringify(esperados), JSON.stringify(botones));
   const foco = [];
-  for (let i = 0; i < 6; i++) {
+  const orden = ["Saltar al contenido", ...esperados];
+  const tabular = async () => {
     await cdp("Input.dispatchKeyEvent", { type: "keyDown", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9 });
     await cdp("Input.dispatchKeyEvent", { type: "keyUp", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9 });
+  };
+  const intro = async () => {
+    await cdp("Input.dispatchKeyEvent", { type: "keyDown", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13, text: "\r" });
+    await cdp("Input.dispatchKeyEvent", { type: "keyUp", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13 });
+  };
+  for (let i = 0; i < orden.length; i++) {
+    await tabular();
     foco.push(await evalua("(document.activeElement.innerText||'').split('\\n')[0].trim()"));
   }
-  ok("Teclado: Tab recorre saltar + botones", foco.slice(1, 6).join("|").toLowerCase() === esperados.slice(0, 5).join("|").toLowerCase(), foco.join(" | "));
+  ok("Teclado: Tab recorre el salto al contenido y los seis botones", foco.join("|").toLowerCase() === orden.join("|").toLowerCase(), foco.join(" | "));
+  await intro();
+  await tabular();
+  ok("Teclado: desde Mi plan se llega al primer punto de encuentro", await evalua("location.hash === '#plan' && document.activeElement.id === 'p-punto1'"));
   await evalua("document.querySelector('nav.botones a.boton').focus();true");
   const destinoFoco = await evalua("document.activeElement.href");
-  await cdp("Input.dispatchKeyEvent", { type: "keyDown", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13, text: "\r" });
-  await cdp("Input.dispatchKeyEvent", { type: "keyUp", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13 });
+  await intro();
   await espera(1500);
   ok("Teclado: Intro abre el enlace enfocado", (await evalua("location.href")) === destinoFoco, await evalua("location.pathname"));
   await ir(pathToFileURL(path.join(usb, "EMPIEZA_AQUI.html")).href);
