@@ -70,6 +70,17 @@
       respuesta.append(boton, " ");
     });
   }
+  const clavesDeTemas = fichas.flatMap(ficha => ficha[3].split("|"));
+  const temas = [...new Set(clavesDeTemas)].filter(clave => /^[a-z]{5,}$/.test(clave));
+  function errataSimple(a, b) {
+    if (Math.abs(a.length - b.length) > 1) return false;
+    let i = 0;
+    while (i < a.length && a[i] === b[i]) i++;
+    if (a.length < b.length) return a.slice(i) === b.slice(i + 1);
+    if (a.length > b.length) return a.slice(i + 1) === b.slice(i);
+    return a.slice(i + 1) === b.slice(i + 1) ||
+      (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  }
   function consultar() {
     const texto = " " + normalizar(pregunta.value) + " ";
     const contiene = frase => texto.includes(" " + frase + " ");
@@ -155,6 +166,15 @@
       return;
     }
     if (!resultados.length) {
+      const palabra = texto.trim().replace(/ /g, "");
+      const posibles = /^[a-z]{4,24}$/.test(palabra) ? temas.filter(tema => errataSimple(palabra, tema)) : [];
+      if (posibles.length === 1) {
+        const boton = document.createElement("button");
+        boton.type = "button";
+        boton.textContent = posibles[0];
+        respuesta.append("¿Querías consultar este tema? ", boton);
+        return;
+      }
       mostrarEjemplos();
       return;
     }
