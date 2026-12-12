@@ -497,10 +497,17 @@
           });
         } else {
           var g = JSON.parse(lector.result);
-          var elementos = g.type === "Feature" ? [g] : g.features || [];
-          elementos.forEach(function (ft) {
-            var gm = ft.geometry || {}, n = (ft.properties && (ft.properties.nombre || ft.properties.name)) || "";
-            if (gm.type === "Point") nuevos.push({ tipo: "marca", nombre: n || "Marca", coords: gm.coordinates.slice(0, 2) });
+          function leerGeometria(gm, n) {
+            if (!gm) return;
+            if (gm.type === "GeometryCollection") {
+              gm.geometries.forEach(function (parte) { leerGeometria(parte, n); });
+            }
+            if (gm.type === "Point" || gm.type === "MultiPoint") {
+              var puntos = gm.type === "Point" ? [gm.coordinates] : gm.coordinates;
+              puntos.forEach(function (p) {
+                nuevos.push({ tipo: "marca", nombre: n || "Marca", coords: p.slice(0, 2) });
+              });
+            }
             if (gm.type === "LineString" || gm.type === "MultiLineString") {
               var tramos = gm.type === "LineString" ? [gm.coordinates] : gm.coordinates;
               tramos.forEach(function (tramo, indice) {
@@ -509,6 +516,11 @@
                 nuevos.push({ tipo: "ruta", nombre: nombre, coords: tramo.map(function (p) { return p.slice(0, 2); }) });
               });
             }
+          }
+          var elementos = g.type === "FeatureCollection" ? g.features : [g];
+          elementos.forEach(function (ft) {
+            if (ft.type === "Feature") leerGeometria(ft.geometry, ft.properties && (ft.properties.nombre || ft.properties.name));
+            else leerGeometria(ft);
           });
         }
         if (!nuevos.length) throw new Error("No contiene marcas ni rutas compatibles.");
