@@ -87,10 +87,19 @@
       enlace("Revisar mi plan", "#plan", "Los " + campos.length + " campos tienen texto. Comprueba que los datos siguen al día.", resumen);
     }
   }
-  document.getElementById("plan-editor").addEventListener("input", actualizarPendientesPlan);
-  document.getElementById("p-borrar").addEventListener("click", actualizarPendientesPlan);
+  function actualizarRespuestaPlan() {
+    actualizarPendientesPlan();
+    const texto = document.getElementById("respuesta-emisora");
+    if (!texto) return;
+    const guardada = document.getElementById("p-emisora").value.trim();
+    const detalle = guardada || "Todavía no has anotado qué emisora recibes en casa.";
+    if (texto.textContent !== detalle) texto.textContent = detalle;
+    document.getElementById("buscar-emisora").hidden = Boolean(guardada);
+  }
+  document.getElementById("plan-editor").addEventListener("input", actualizarRespuestaPlan);
+  document.getElementById("p-borrar").addEventListener("click", actualizarRespuestaPlan);
   window.addEventListener("storage", function (evento) {
-    if (evento.key === null || evento.key === "kit.plan" || evento.key.startsWith("kit.plan.")) actualizarPendientesPlan();
+    if (evento.key === null || evento.key === "kit.plan" || evento.key.startsWith("kit.plan.")) actualizarRespuestaPlan();
   });
   function mostrarEjemplos() {
     enlace("Ver las guías", "kit/guias.html", "También puedes elegir una consulta o escribir la tuya.");
@@ -143,14 +152,16 @@
     const preguntaSintonia = ["emisora", "frecuencia"].some(contiene) &&
       ["guarde", "anote", "guardada", "anotada", "mi plan", "tenemos en casa"].some(contiene);
     if (preguntaSintonia && !resultados.some(r => r.url === "#fichas" || r.url.endsWith("#emergencias")) && !document.getElementById("plan-editor").hidden) {
-      const guardada = document.getElementById("p-emisora").value.trim();
-      enlace("Emisora de mi plan", "#p-emisora", guardada || "Todavía no has anotado qué emisora recibes en casa.");
-      if (!guardada) {
-        const consultarFM = document.createElement("button");
-        consultarFM.type = "button";
-        consultarFM.textContent = "Radio en mi provincia";
-        respuesta.appendChild(consultarFM);
-      }
+      const parrafo = enlace("Emisora de mi plan", "#p-emisora", "");
+      const emisora = document.createElement("span");
+      emisora.id = "respuesta-emisora";
+      parrafo.appendChild(emisora);
+      const consultarFM = document.createElement("button");
+      consultarFM.type = "button";
+      consultarFM.id = "buscar-emisora";
+      consultarFM.textContent = "Radio en mi provincia";
+      respuesta.appendChild(consultarFM);
+      actualizarRespuestaPlan();
       return;
     }
     const preguntaFuente = /\b(de donde (salen|vienen|proceden)|procedencia|de que fecha|fecha (del mapa|de los datos|de las emisoras)|fuentes? (del kit|del mapa|de los datos|de las guias|de las frecuencias|de las emisoras))\b/.test(texto);
