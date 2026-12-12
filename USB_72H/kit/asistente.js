@@ -137,6 +137,20 @@
     const recurso = texto.trim().match(/\b(farmacias?|hospital(?:es)?|centros? de salud|gasolineras?|ayuntamientos?)(?: (?:en|cerca de) (.+)| (?:cercanas?|cercanos?|cerca de mi))?$/);
     const anterior = recursoPendiente;
     recursoPendiente = "";
+    if (contiene("coordenadas") && !resultados.some(r => r.url.endsWith("#emergencias"))) {
+      const entrada = pregunta.value.trim();
+      const par = entrada.match(/\bcoordenadas\s*:?\s*([+-]?\d+(?:[.,]\d+)?)\s*;\s*([+-]?\d+(?:[.,]\d+)?)[?!]?$/i) ||
+        entrada.match(/\bcoordenadas\s*:?\s*([+-]?\d+(?:\.\d+)?)(?:,\s+|\s+|,(?=[+-]))([+-]?\d+(?:\.\d+)?)[?!]?$/i);
+      if (par) {
+        enlace("Revisar coordenadas en el visor", "kit/mapas.html#lat=" + encodeURIComponent(par[1]) + "&lon=" + encodeURIComponent(par[2]),
+          "Latitud " + par[1] + ", longitud " + par[2] + ". Comprueba ambos valores y pulsa «Ir a las coordenadas».");
+        return;
+      }
+      if (!contiene("busca") && !contiene("calle") && !contiene("de")) {
+        enlace("Introducir coordenadas", "kit/mapas.html#ir-lat", "Escribe la latitud y la longitud en grados decimales en el paso 5.");
+        return;
+      }
+    }
     const guardado = pregunta.value.trim().match(/^(?:busca(?:r)?|encuentra|localiza)\s+mi\s+(ruta|marca)\s+(.+)$/i);
     if (guardado && !resultados.some(r => r.url.endsWith("#emergencias"))) {
       const tipo = guardado[1].toLowerCase();

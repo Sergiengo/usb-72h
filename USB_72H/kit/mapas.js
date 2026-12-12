@@ -717,6 +717,13 @@
     var valor = campo.value.trim().replace(",", ".");
     return /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(valor) ? Number(valor) : NaN;
   }
+  if (location.hash.startsWith("#lat=")) {
+    var parInicial = new URLSearchParams(location.hash.slice(1));
+    $("ir-lat").value = parInicial.get("lat").slice(0, 40);
+    $("ir-lon").value = (parInicial.get("lon") || "").slice(0, 40);
+    history.replaceState(null, "", location.href.split("#")[0]);
+    $("ir-lat").focus();
+  }
   $("form-coordenadas").addEventListener("submit", function (evento) {
     evento.preventDefault();
     var lat = decimal($("ir-lat")), lon = decimal($("ir-lon"));
