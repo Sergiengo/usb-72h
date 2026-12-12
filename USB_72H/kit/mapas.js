@@ -118,6 +118,7 @@
     pintarResultados(items);
   }
   var ultimaBusqueda = 0;
+  var tipoSolicitado = "";
   function avisoIndice(ids) {
     var archivos = ids.filter(function (id) { return !celdas[id]; }).map(function (id) { return id + ".js"; });
     return archivos.length ? " Búsqueda incompleta. Vuelve a copiar desde el kit original estos archivos de mapas/espana/indice/ y repite la búsqueda: " + archivos.join(", ") + "." : "";
@@ -126,6 +127,7 @@
     var turno = ++ultimaBusqueda;
     if (!L) return;
     var bruto = $("q").value, partes = bruto.split(","), q = norm(partes[0]), sitio = norm(partes.slice(1).join(" "));
+    var tipo = tipoSolicitado;
     var selector = $("localidad-calle");
     var elegida = selector.value === "" ? null : Number(selector.value);
     $("elegir-localidad").hidden = true;
@@ -153,7 +155,7 @@
     carga.then(function (ids) {
       if (turno !== ultimaBusqueda) return;
       var res = [];
-      if (base === null) {
+      if (base === null && !tipo) {
         buscarLugares(q, 40).forEach(function (i) {
           var l = L.l[i];
           res.push({ lon: l[3], lat: l[2], nombre: l[0], zoom: l[1] <= 1 ? 13 : 15,
@@ -170,13 +172,14 @@
       var vistas = ids.filter(function (id) { return celdas[id]; });
       vistas.forEach(function (id) {
         var d = celdas[id];
-        d.calles.forEach(function (k) {
+        if (!tipo) d.calles.forEach(function (k) {
           if (cerca(k, 3, 1) && coincide(norm(k[0]), pal))
             res.push({ lon: k[2], lat: k[1], nombre: k[0], zoom: 17, d: G.distancia(c, [k[2], k[1]]),
               txt: k[0] + " — calle — " + lugarTxt(k[3]) });
         });
         d.puntos.forEach(function (k) {
-          if (cerca(k, 5, 2) && coincide(norm(k[0] + " " + CATS[k[1]]), pal))
+          if (!cerca(k, 5, 2)) return;
+          if (tipo ? k[1] === tipo : coincide(norm(k[0] + " " + CATS[k[1]]), pal))
             res.push({ lon: k[3], lat: k[2], nombre: k[0], zoom: 17, cat: k[1], d: G.distancia(c, [k[3], k[2]]),
               txt: k[0] + " — " + CATS[k[1]] + " — " + (k[4] || "cerca de " + lugarTxt(k[5])) });
         });
@@ -188,6 +191,7 @@
       var alcance = base !== null || listo ? "Calles y sitios: zona de " + zonaTexto + "." :
         "Localidades de España. Para una calle escribe «calle, pueblo».";
       var mensaje = res.length ? res.length + " resultados. " + alcance : "Sin resultados. " + alcance;
+      if (tipo) mensaje = res.length + " resultados de la categoría «" + CATS[tipo] + "» en la zona de " + zonaTexto + ".";
       if (res.length === 150) mensaje += " Se muestran los 150 primeros.";
       mostrar(res, mensaje + avisoIndice(ids));
       if (!$("d-abrir").hidden) estado(listo ? "Mapa listo." : "Busca sin mapa. Para ver un resultado, abre el mapa (paso 1).");
@@ -221,12 +225,16 @@
     });
   }
   $("form-buscar").addEventListener("submit", buscar);
+  $("q").addEventListener("input", function () { tipoSolicitado = ""; });
   $("localidad-calle").addEventListener("change", buscar);
   $("form-cerca").addEventListener("submit", buscarCerca);
   if (location.hash.startsWith("#buscar=")) {
-    var consultaInicial = new URLSearchParams(location.hash.slice(1)).get("buscar");
+    var parametros = new URLSearchParams(location.hash.slice(1));
+    var consultaInicial = parametros.get("buscar");
     history.replaceState(null, "", location.href.split("#")[0]);
     if (L && consultaInicial) {
+      var tipoInicial = parametros.get("tipo");
+      if (Object.hasOwn(CATS, tipoInicial) && consultaInicial.includes(",")) tipoSolicitado = tipoInicial;
       $("q").value = consultaInicial.slice(0, 240);
       buscar();
       $("q").focus();

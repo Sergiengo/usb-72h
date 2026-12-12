@@ -81,7 +81,8 @@
     if (recurso && (!resultados.length || resultados[0].url === "kit/mapas.html")) {
       const categoria = recurso[1].replace(/^hospitales$/, "hospital").replace(/^centros de salud$/, "centro de salud").replace(/s$/, "");
       const consulta = categoria + ", " + recurso[2];
-      enlace("Ver " + recurso[1] + " en la zona de " + recurso[2], "kit/mapas.html#buscar=" + encodeURIComponent(consulta),
+      const tipo = categoria === "centro de salud" ? "salud" : categoria;
+      enlace("Ver " + recurso[1] + " en la zona de " + recurso[2], "kit/mapas.html#buscar=" + encodeURIComponent(consulta) + "&tipo=" + tipo,
         "Consulta los puntos del mapa local. El índice carece de información en tiempo real sobre apertura o disponibilidad.");
       return;
     }
