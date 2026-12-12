@@ -154,17 +154,31 @@
 
   /* Mi plan */
   var campos = ["p-punto1", "p-punto2", "p-emisora", "p-canal", "p-horas", "p-contacto", "p-apoyo", "p-encargos"];
-  var plan = leer("plan", {});
-  campos.forEach(function (id) {
-    if (id in plan && typeof plan[id] !== "string") {
-      delete plan[id];
-      aviso("plan", "Hay campos guardados que no se han podido leer. Revisa los espacios vacíos con tu copia en papel.");
+  var cambiosPlan = {};
+  function mostrarPlan() {
+    var plan = leer("plan", {});
+    campos.forEach(function (id) {
+      if (id in cambiosPlan) return;
+      if (id in plan && typeof plan[id] !== "string") {
+        aviso("plan", "Hay campos guardados que no se han podido leer. Revisa los espacios vacíos con tu copia en papel.");
+      }
+      var valor = typeof plan[id] === "string" ? plan[id] : "";
+      if ($(id).value !== valor) $(id).value = valor;
+    });
+  }
+  mostrarPlan();
+  window.addEventListener("storage", function (evento) {
+    if (evento.key === "kit.plan" || evento.key === null) {
+      $("estado-borrado").textContent = "";
+      mostrarPlan();
     }
-    $(id).value = plan[id] || "";
+  });
+  campos.forEach(function (id) {
     $(id).addEventListener("input", function () {
       $("estado-borrado").textContent = "";
-      plan[id] = this.value;
-      guardar("plan", plan);
+      cambiosPlan[id] = this.value;
+      var plan = Object.assign(leer("plan", {}), cambiosPlan);
+      if (guardar("plan", plan)) cambiosPlan = {};
     });
   });
   $("p-borrar").addEventListener("click", function () {
@@ -173,7 +187,7 @@
       aviso("plan", "No se pudo borrar el plan. Puede quedar una copia en este navegador.");
       return;
     }
-    plan = {};
+    cambiosPlan = {};
     campos.forEach(function (id) { $(id).value = ""; });
     $("p-punto1").focus();
     $("estado-borrado").textContent = "Plan borrado de este navegador.";
