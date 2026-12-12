@@ -167,7 +167,11 @@
 <li>Repasa con cada persona qué usa para desplazarse, ver u oír. Anota en <a href="../../EMPIEZA_AQUI.html#plan">Mi plan</a> quién le acompaña y quién lleva sus productos de apoyo. Incluye las pilas o el cargador que utilice su equipo.</li>
 <li>Imprime la <a href="../../imprimir/ficha-1-primeras-24-horas.pdf">ficha de las primeras 24 horas</a>, <a href="../../EMPIEZA_AQUI.html#plan">tu plan familiar</a> y el <a href="../mapas.html">mapa de tu zona</a>. Centra el mapa en tu barrio antes de pulsar «Imprimir vista».</li>
 </ul>
-<p id="reserva-agua"><strong>Agua para tres días en casa.</strong> Protección Civil de Cataluña recomienda reservar 3 litros por persona y día para beber y cocinar. Multiplica el número de personas por 9 litros. Para dos personas, prepara 18 litros en total. Añade aparte el agua para tus animales. <a href="../fuentes.html#reserva-agua">Fuente y fecha</a>.</p>
+<p id="reserva-agua"><strong>Agua para tres días en casa.</strong> Protección Civil de Cataluña recomienda reservar 3 litros por persona y día para beber y cocinar. Multiplica el número de personas por <data id="litros-tres-dias" value="9">9 litros</data>. Para dos personas, prepara 18 litros en total. Añade aparte el agua para tus animales. <a href="../fuentes.html#reserva-agua">Fuente y fecha</a>.</p>
+<div id="calculadora-agua" hidden>
+  <label class="campo">¿Cuántas personas hay en casa? <input type="number" id="personas-agua" min="1" step="1" inputmode="numeric"></label>
+  <output for="personas-agua" id="total-agua" aria-live="polite"></output>
+</div>
 <h3 class="evitar">Qué evitar</h3>
 <ul>
 <li>No guardes comida o medicinas que tu familia no usa.</li>
@@ -291,5 +295,21 @@
 
 <p><a href="../guias.html">Volver a las guías</a> · <a href="../../EMPIEZA_AQUI.html">Inicio</a></p>
 </main>
+<script>
+  const personasAgua = document.getElementById("personas-agua");
+  const litrosTresDias = Number(document.getElementById("litros-tres-dias").value);
+  function calcularReserva() {
+    const total = personasAgua.valueAsNumber * litrosTresDias;
+    const salida = document.getElementById("total-agua");
+    if (personasAgua.validity.badInput || (personasAgua.value && (!personasAgua.validity.valid || !Number.isSafeInteger(total)))) {
+      salida.textContent = "Escribe un número entero de personas mayor que cero.";
+    } else {
+      salida.textContent = personasAgua.value ? total.toLocaleString("es-ES") + " litros en total para tres días." : "";
+    }
+  }
+  personasAgua.addEventListener("input", calcularReserva);
+  window.addEventListener("pageshow", calcularReserva);
+  document.getElementById("calculadora-agua").hidden = false;
+</script>
 </body>
 </html>

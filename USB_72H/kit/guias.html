@@ -11,6 +11,11 @@
 <nav class="migas"><a href="../EMPIEZA_AQUI.html">Inicio</a> › Guías · <a class="enlace-asistente" href="../EMPIEZA_AQUI.html#pregunta-kit">Pregunta al kit</a></nav>
 <main id="contenido">
 <h1>Guías</h1>
+<div id="buscador" hidden>
+  <label class="campo">Buscar en las fichas <input id="filtro" type="search" maxlength="240" placeholder="Ej. linternas" autocomplete="off"></label>
+  <button type="button" id="mostrar-todas" hidden>Mostrar todas las fichas</button>
+  <p id="recuento" role="status"></p>
+</div>
 <p>Cada ficha tiene cuatro partes: cuándo usarla, qué hacer, qué evitar y cuándo pedir ayuda. Cada ficha indica su fuente, el país y la fecha de revisión.</p>
 <p class="aviso"><strong>Prioridad:</strong> las instrucciones de las autoridades locales son más importantes que estas guías.</p>
 
@@ -53,5 +58,46 @@
 <li><a href="guias/fuego.html#apagar">Apagar el fuego</a></li>
 </ul>
 </main>
+<script src="datos/guias.js"></script>
+<script src="buscar-guias.js"></script>
+<script>
+  if (Array.isArray(window.KIT_INDICE_GUIAS) && window.KIT_INDICE_GUIAS.length && typeof window.buscarFichasLocales === "function") {
+    const filtro = document.getElementById("filtro");
+    const limpiar = document.getElementById("mostrar-todas");
+    let fichaUnica = null;
+    function filtrar() {
+      const consulta = filtro.value.trim();
+      const rutas = new Set(window.buscarFichasLocales(consulta, true).map(ficha => new URL("../" + ficha[1], location.href).href));
+      const enlacesVisibles = [];
+      document.querySelectorAll(".indice-fichas").forEach(lista => {
+        let visibles = 0;
+        for (const item of lista.children) {
+          const enlace = item.querySelector("a");
+          item.hidden = Boolean(consulta) && !rutas.has(enlace.href);
+          if (!item.hidden) {
+            visibles++;
+            enlacesVisibles.push(enlace);
+          }
+        }
+        lista.hidden = lista.previousElementSibling.hidden = visibles === 0;
+      });
+      limpiar.hidden = !consulta;
+      fichaUnica = consulta && enlacesVisibles.length === 1 ? enlacesVisibles[0] : null;
+      document.getElementById("recuento").textContent = !consulta ? "" : fichaUnica ?
+        "Pulsa Intro para abrir «" + fichaUnica.textContent + "»." : enlacesVisibles.length ?
+        enlacesVisibles.length + " fichas coinciden." : "Ninguna ficha coincide. Prueba con otra palabra.";
+    }
+    filtro.addEventListener("input", filtrar);
+    filtro.addEventListener("keydown", evento => {
+      if (evento.key === "Enter" && !evento.isComposing && fichaUnica) {
+        evento.preventDefault();
+        fichaUnica.click();
+      }
+    });
+    limpiar.addEventListener("click", () => { filtro.value = ""; filtrar(); filtro.focus(); });
+    document.getElementById("buscador").hidden = false;
+    window.addEventListener("pageshow", filtrar);
+  }
+</script>
 </body>
 </html>

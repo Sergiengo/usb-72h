@@ -7,6 +7,7 @@
     ["Apagón", "kit/guias/urbana.html#apagon", "Abre la ficha de apagón para consultar los primeros pasos y cómo organizarte en casa.", "apagon|apagones|sin luz|no tengo luz|se ha ido la luz|sin electricidad|corte de luz|sin corriente"],
     ["Corte de agua", "kit/guias/urbana.html#corte-agua", "Consulta cómo organizar el agua disponible mientras dura el corte.", "corte de agua|sin agua|no sale agua|no tengo agua|grifo"],
     ["Agua para beber", "kit/guias/agua.html#beber", "La guía distingue el agua para beber de la que puedes destinar a otros usos.", "agua|beber|potable|potabilizar|hervir"],
+    ["Calcular la reserva de agua", "kit/guias/urbana.html#reserva-agua", "Indica cuántas personas hay en casa para calcular la reserva de tres días.", "reserva de agua|calcular el agua|cuanta agua necesito en casa|cuanta agua guardar|cuanta agua almacenar|cuantos litros de agua preparo|agua para tres dias|agua para 72 horas"],
     ["Agua con posible contaminación química", "kit/guias/agua.html#quimica", "Consulta la ficha específica de contaminación química o por combustible.", "agua contaminada|gasolina|combustible|contaminacion quimica"],
     ["Comida y nevera", "kit/guias/urbana.html#alimentos", "La ficha explica cómo gestionar los alimentos si deja de funcionar el frigorífico.", "comida|nevera|alimentos|congelador|frigorifico"],
     ["Sin teléfono ni internet", "kit/guias/urbana.html#sin-comunicaciones", "Consulta las alternativas de comunicación que recoge la guía.", "sin cobertura|sin internet|sin telefono|no tengo cobertura|no tengo internet"],
@@ -17,11 +18,16 @@
     ["Evacuación", "kit/guias/urbana.html#evacuacion", "La ficha reúne los preparativos para una orden de evacuación.", "evacuar|evacuacion|desalojar|desalojo"],
     ["Mapa sin conexión", "kit/mapas.html", "Abre el visor y elige mapas/espana/espana.pmtiles en el paso 1. También puedes buscar una localidad sin abrir el archivo.", "mapa|mapas|pmtiles|coordenadas|ruta|rutas|calle|calles|farmacia|farmacias|hospital|hospitales"],
     ["Mis marcas y rutas", "kit/mapas.html#mis-rutas", "Aquí puedes exportar las marcas y rutas guardadas o importar un archivo GPX o GeoJSON.", "gpx|geojson|exportar ruta|exportar una ruta|exportar mi ruta|exportar rutas|importar ruta|importar una ruta|importar rutas|exportar marcas|exportar una marca|compartir una ruta|compartir una marca|importar marcas|pasar una ruta|llevar una ruta"],
-    ["Lista de la mochila", "#h-kit", "Activa «Solo pendientes» para revisar lo que falta.", "mochila|lista de materiales|kit de emergencia|kit de 72 horas|que llevar|que me falta|que nos falta|que falta por preparar|que queda por preparar|lista de pendientes"],
+    ["Lista de la mochila", "#h-kit", "Activa «Solo pendientes» para revisar lo que falta.", "mochila|lista de materiales|kit de emergencia|kit de 72 horas|que llevar|que me falta|que nos falta|que falta por preparar|que queda por preparar|lista de pendientes|que tengo preparado|que tenemos preparado|que he preparado|que hemos preparado|que he marcado|que llevo ya|articulos preparados"],
     ["Plan familiar", "#plan", "Aquí puedes anotar puntos de encuentro, horarios y un contacto fuera de la zona.", "plan familiar|mi plan|familia|contacto|separado|separados|punto de encuentro"],
     ["Fichas en papel", "#fichas", "Elige una de las tres fichas A4. Cada una tiene una versión PDF lista para imprimir.", "imprimir|impresora|papel|pdf|ficha|fichas"],
     ["Botiquín", "kit/guias/urbana.html#botiquin", "Abre la lista de material del botiquín para preparar el tuyo.", "botiquin|vendas|gasas"],
-    ["Orientación en el campo", "kit/guias/aire-libre.html#orientacion", "Consulta la ficha de orientación sin GPS.", "brujula|orientacion|sin gps"],
+    ["Antes de salir al campo", "kit/guias/aire-libre.html#antes", "Abre la lista de preparativos para una salida.", "antes de salir al campo|antes de salir al monte|preparar una excursion|preparar una salida al campo|voy de excursion|voy de senderismo"],
+    ["Orientación en el campo", "kit/guias/aire-libre.html#orientacion", "Consulta la ficha de orientación sin GPS.", "brujula|orientacion|sin gps|me he perdido en el monte|me he perdido en el campo"],
+    ["Abrigo y refugio", "kit/guias/aire-libre.html#abrigo", "Consulta la ficha de abrigo y refugio al aire libre.", "abrigo|refugio|resguardarme|protegerme del frio|buscar cobijo"],
+    ["Hacerte ver y pedir ayuda", "kit/guias/aire-libre.html#senalizacion", "Abre la ficha de señalización al aire libre.", "hacerme ver|hacernos ver|senalizacion en el monte|pedir ayuda en el monte|pedir ayuda en el campo|silbato"],
+    ["Agua y comida para una salida", "kit/guias/aire-libre.html#agua-comida", "Consulta la ficha de provisiones para una excursión.", "provisiones para una excursion|agua y comida para una salida|agua para una excursion|comida para una excursion"],
+    ["Barrancos y riadas", "kit/guias/aire-libre.html#barrancos", "Abre la ficha sobre barrancos y crecidas.", "barranco|barrancos|riada en un barranco|crecida en un barranco"],
     ["112 y emergencias", "kit/radio.html#emergencias", "El panel indica que ante peligro para la vida llames al 112 desde un lugar seguro.", "112|ambulancia|emergencia medica|no respira|peligro para la vida"]
   ];
   const pregunta = document.getElementById("pregunta-kit");
@@ -42,26 +48,46 @@
     destino.appendChild(parrafo);
     return parrafo;
   }
-  function pendientesMochila() {
+  function actualizarResumenMochila() {
     const resumen = document.getElementById("respuesta-mochila");
     if (!resumen) return;
     const cajas = Array.from(document.querySelectorAll("#kit-lista input"));
-    const faltan = cajas.filter(c => !c.checked);
+    const preparados = resumen.dataset.mostrar === "preparados";
+    const seleccion = cajas.filter(c => c.checked === preparados);
+    const desplegado = resumen.querySelector("details")?.open || false;
+    const teniaFoco = resumen.querySelector("summary") === document.activeElement;
     resumen.replaceChildren();
-    if (!faltan.length) {
+    if (preparados && !seleccion.length) {
+      resumen.textContent = "Todavía no has marcado ningún artículo como preparado.";
+      return;
+    }
+    if (!seleccion.length) {
       resumen.textContent = "Has marcado los " + cajas.length + " artículos como preparados.";
       return;
     }
-    resumen.append("Por preparar según tus marcas: " + faltan.length + " de " + cajas.length + ".");
-    const lista = document.createElement("ul");
-    faltan.slice(0, 3).forEach(c => {
-      const li = document.createElement("li");
-      li.textContent = c.labels[0].textContent.trim();
-      lista.appendChild(li);
-    });
-    resumen.appendChild(lista);
+    resumen.append((preparados ? "Marcados como preparados: " : "Por preparar según tus marcas: ") + seleccion.length + " de " + cajas.length + ".");
+    function listaDeArticulos(articulos) {
+      const lista = document.createElement("ul");
+      articulos.forEach(c => {
+        const li = document.createElement("li");
+        li.textContent = c.labels[0].textContent.trim();
+        lista.appendChild(li);
+      });
+      return lista;
+    }
+    resumen.appendChild(listaDeArticulos(preparados ? seleccion : seleccion.slice(0, 3)));
+    if (!preparados && seleccion.length > 3) {
+      const resto = document.createElement("details");
+      const control = document.createElement("summary");
+      const cantidad = seleccion.length - 3;
+      control.textContent = cantidad === 1 ? "Ver un pendiente más" : "Ver " + cantidad + " pendientes más";
+      resto.open = desplegado;
+      resto.append(control, listaDeArticulos(seleccion.slice(3)));
+      resumen.appendChild(resto);
+      if (teniaFoco) control.focus();
+    }
   }
-  document.getElementById("kit-lista").addEventListener("change", pendientesMochila);
+  document.getElementById("kit-lista").addEventListener("change", actualizarResumenMochila);
   function actualizarPendientesPlan() {
     const resumen = document.getElementById("respuesta-plan");
     if (!resumen) return;
@@ -89,6 +115,11 @@
   }
   function actualizarRespuestaPlan() {
     actualizarPendientesPlan();
+    respuesta.querySelectorAll("[data-campo-plan]").forEach(salida => {
+      const valor = document.getElementById(salida.dataset.campoPlan).value.trim();
+      const detalle = valor || "Sin anotar en el plan.";
+      if (salida.textContent !== detalle) salida.textContent = detalle;
+    });
     const texto = document.getElementById("respuesta-emisora");
     if (!texto) return;
     const guardada = document.getElementById("p-emisora").value.trim();
@@ -99,16 +130,38 @@
   document.getElementById("plan-editor").addEventListener("input", actualizarRespuestaPlan);
   document.getElementById("p-borrar").addEventListener("click", actualizarRespuestaPlan);
   window.addEventListener("storage", function (evento) {
+    if (evento.key === null || evento.key === "kit.kit72" || evento.key.startsWith("kit.kit72.")) actualizarResumenMochila();
     if (evento.key === null || evento.key === "kit.plan" || evento.key.startsWith("kit.plan.")) actualizarRespuestaPlan();
   });
-  function mostrarEjemplos() {
-    enlace("Ver las guías", "kit/guias.html", "También puedes elegir una consulta o escribir la tuya.");
-    ["Consultar emisoras", "Necesito una farmacia", "Imprimir mi plan"].forEach(texto => {
+  function listar(fichas, destino) {
+    const lista = document.createElement("ul");
+    fichas.forEach(([titulo, url]) => {
+      const item = document.createElement("li");
+      const acceso = document.createElement("a");
+      acceso.href = url;
+      acceso.textContent = titulo;
+      item.appendChild(acceso);
+      lista.appendChild(item);
+    });
+    destino.appendChild(lista);
+  }
+  function ofrecerConsultas(destino, consultas) {
+    consultas.forEach(texto => {
       const boton = document.createElement("button");
       boton.type = "button";
       boton.textContent = texto;
-      respuesta.append(boton, " ");
+      destino.append(boton, " ");
     });
+  }
+  function mostrarEjemplos() {
+    enlace("Ver las guías", "kit/guias.html", "También puedes elegir una consulta o escribir la tuya.");
+    ofrecerConsultas(respuesta, ["Consultar emisoras", "Necesito una farmacia", "Mi plan familiar", "Imprimir mi plan"]);
+    const temasDisponibles = document.createElement("details");
+    const encabezado = document.createElement("summary");
+    encabezado.textContent = "Ver todos los temas (" + fichas.length + ")";
+    temasDisponibles.appendChild(encabezado);
+    listar(fichas, temasDisponibles);
+    respuesta.appendChild(temasDisponibles);
   }
   const clavesDeTemas = fichas.flatMap(ficha => ficha[3].split("|"));
   const temas = [...new Set(clavesDeTemas)].filter(clave => /^[a-z]{5,}$/.test(clave));
@@ -121,9 +174,35 @@
     return a.slice(i + 1) === b.slice(i + 1) ||
       (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
   }
+  const busquedaGuiasDisponible = Array.isArray(window.KIT_INDICE_GUIAS) &&
+    window.KIT_INDICE_GUIAS.length > 0 && typeof window.buscarFichasLocales === "function";
+  function buscarEnGuias(consulta) {
+    if (!busquedaGuiasDisponible) return false;
+    const fichasEncontradas = window.buscarFichasLocales(consulta);
+    if (fichasEncontradas.length) {
+      const total = fichasEncontradas.length;
+      respuesta.append(total === 1 ? "Una ficha coincide con tu consulta." : total + " fichas coinciden con tu consulta.");
+      listar(fichasEncontradas.slice(0, 5), respuesta);
+      if (total > 5) {
+        const resto = document.createElement("details");
+        const resumen = document.createElement("summary");
+        resumen.textContent = total === 6 ? "Ver una ficha más" : "Ver " + (total - 5) + " fichas más";
+        resto.appendChild(resumen);
+        listar(fichasEncontradas.slice(5), resto);
+        respuesta.appendChild(resto);
+      }
+      return true;
+    }
+    return false;
+  }
   function consultar() {
     document.getElementById("nueva-consulta").hidden = false;
     const texto = " " + normalizar(pregunta.value) + " ";
+    if (/^(cancelar|cancela|olvidalo|dejalo|otra consulta|nueva consulta|cambiar de tema)$/.test(texto.trim())) {
+      document.getElementById("consulta-kit").reset();
+      respuesta.textContent = "Consulta cerrada. Puedes escribir otra pregunta.";
+      return;
+    }
     const contiene = frase => texto.includes(" " + frase + " ");
     const lugarSolo = texto.trim().replace(/^(?:y )?(?:en |para |de )?/, "");
     const provincias = window.KIT_PROVINCIAS || [];
@@ -149,6 +228,47 @@
     const recurso = texto.trim().match(/\b(farmacias?|hospital(?:es)?|centros? de salud|gasolineras?|ayuntamientos?)(?: (?:en|cerca de) (.+)| (?:cercanas?|cercanos?|cerca de mi))?$/);
     const anterior = recursoPendiente;
     recursoPendiente = "";
+    const enGuias = texto.trim().match(/^busca(?:r)? en las guias (.+)$/);
+    if (enGuias && !resultados.some(r => r.url.endsWith("#emergencias"))) {
+      consultabaRadio = false;
+      if (!busquedaGuiasDisponible) {
+        enlace("Abrir las guías por tema", "kit/guias.html",
+          "La búsqueda por palabras no se ha cargado en esta copia. Puedes elegir una ficha del listado.");
+        return;
+      }
+      if (!buscarEnGuias(enGuias[1])) {
+        respuesta.append("No se encontraron esos términos en las fichas. ");
+        mostrarEjemplos();
+      }
+      return;
+    }
+    const consultaPlan = texto.trim().replace(/ por favor$/, "");
+    if (/^(?:mi |nuestro |el )?plan(?: familiar)?$/.test(consultaPlan) && !document.getElementById("plan-editor").hidden) {
+      enlace("Abrir mi plan familiar", "#plan", "Puedes completar los datos o consultar lo que ya has anotado.");
+      ofrecerConsultas(respuesta, ["¿Dónde quedamos?", "¿Quién es nuestro contacto fuera de la zona?",
+        "¿Qué canal hemos acordado?", "¿A qué hora escuchamos la radio?", "¿Quién necesita apoyo?",
+        "¿Qué encargos tenemos antes de salir?", "¿Qué falta en mi plan?", "Imprimir mi plan"]);
+      return;
+    }
+    const camposPlan = [
+      [/^(?:quien necesita apoyo|quien acompana a quien|que apoyos hemos anotado)(?: en (?:mi|el) plan)?$/, ["p-apoyo"]],
+      [/^(?:que encargos tenemos antes de salir|encargos antes de salir|quien se encarga de que)(?: en (?:mi|el) plan)?$/, ["p-encargos"]],
+      [/^(?:donde quedamos|donde nos (?:encontramos|reunimos)|(?:cual es|donde esta) (?:el|mi|nuestro) punto de encuentro|(?:mis|nuestros) puntos de encuentro)(?: (?:del plan|si nos separamos))?$/, ["p-punto1", "p-punto2"]],
+      [/^(?:(?:quien|cual) es (?:el|mi|nuestro) contacto fuera de la zona|(?:mi|nuestro) contacto fuera de la zona|a quien llamamos (?:fuera de la zona|segun el plan))$/, ["p-contacto"]],
+      [/^(?:a que hora (?:escuchamos la radio|encendemos los walkies)|(?:nuestro horario|mis horas|horas) de escucha)(?: del plan)?$/, ["p-horas"]],
+      [/^(?:que canal (?:hemos acordado|usamos en los walkies)|(?:mi|nuestro) canal de walkie)(?: del plan)?$/, ["p-canal"]]
+    ].find(([patron]) => patron.test(consultaPlan));
+    if (camposPlan && !document.getElementById("plan-editor").hidden) {
+      camposPlan[1].forEach(id => {
+        const campo = document.getElementById(id);
+        const fila = enlace(campo.labels[0].textContent.trim(), "#" + id, "");
+        const salida = document.createElement("span");
+        salida.dataset.campoPlan = id;
+        fila.appendChild(salida);
+      });
+      actualizarRespuestaPlan();
+      return;
+    }
     const preguntaSintonia = ["emisora", "frecuencia"].some(contiene) &&
       ["guarde", "anote", "guardada", "anotada", "mi plan", "tenemos en casa"].some(contiene);
     if (preguntaSintonia && !resultados.some(r => r.url === "#fichas" || r.url.endsWith("#emergencias")) && !document.getElementById("plan-editor").hidden) {
@@ -187,6 +307,16 @@
       const emergencia = resultados.some(r => r.url.endsWith("#emergencias"));
       const soloPar = parPegado || /^coordenadas\s*[:\d+-]/i.test(entrada);
       if (par && (!emergencia || (soloPar && Math.abs(Number(par[1].replace(",", "."))) <= 90))) {
+        const lat = Number(par[1].replace(",", "."));
+        const lon = Number(par[2].replace(",", "."));
+        if (!window.kitGeo.dentroDelVisor(lon, lat)) {
+          respuesta.textContent = window.kitGeo.dentroDelVisor(lat, lon)
+            ? "El punto queda fuera del visor. ¿Has escrito primero la longitud? Comprueba el orden y vuelve a introducir la latitud seguida de la longitud."
+            : "El punto queda fuera de los límites del visor. Revisa las coordenadas y sus signos.";
+          pregunta.focus();
+          pregunta.select();
+          return;
+        }
         enlace("Revisar coordenadas en el visor", "kit/mapas.html#lat=" + encodeURIComponent(par[1]) + "&lon=" + encodeURIComponent(par[2]),
           "Latitud " + par[1] + ", longitud " + par[2] + ". Comprueba ambos valores y pulsa «Ir a las coordenadas».");
         return;
@@ -209,6 +339,11 @@
       return;
     }
     if (resultados.some(r => r.url === "#fichas") && !resultados[0].url.endsWith("#emergencias")) {
+      if (contiene("imprimir") && !contiene("plan") &&
+          ["mochila", "lista pendiente", "los pendientes", "lo que falta"].some(contiene)) {
+        enlace("Imprimir lo que falta en la mochila", "#imprimir-mochila", "Pulsa «Imprimir lo que falta» para obtener la lista de artículos pendientes.");
+        return;
+      }
       const numero = texto.match(/\bficha (?:numero )?([123])\b/);
       let ficha = numero ? Number(numero[1]) : 0;
       if (!ficha) {
@@ -238,6 +373,40 @@
       actualizarPendientesPlan();
       return;
     }
+    if (/^(?:(?:como|quiero) )?(?:busco|buscar|busca|encontrar|encuentra) (?:una |la )?(?:calle|direccion)(?: en el mapa)?$/.test(texto.trim())) {
+      const form = document.createElement("form");
+      function campo(nombre, ejemplo) {
+        const label = document.createElement("label");
+        label.className = "campo";
+        const input = document.createElement("input");
+        input.required = true;
+        input.maxLength = 100;
+        input.placeholder = ejemplo;
+        label.append(nombre, input);
+        form.appendChild(label);
+        return input;
+      }
+      const calle = campo("Nombre de la calle", "Major");
+      const localidad = campo("Localidad", "Gandia");
+      const buscar = document.createElement("button");
+      buscar.type = "submit";
+      buscar.textContent = "Buscar en el callejero";
+      form.appendChild(buscar);
+      form.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        for (const campo of [calle, localidad]) {
+          if (!campo.value.trim()) {
+            campo.value = "";
+            campo.reportValidity();
+            return;
+          }
+        }
+        location.href = "kit/mapas.html#buscar=" + encodeURIComponent(calle.value.trim() + ", " + localidad.value.trim());
+      });
+      respuesta.appendChild(form);
+      calle.focus();
+      return;
+    }
     const seguir = anterior && !recurso && !resultados.length && lugarSolo && !/^(?:busca|buscar|mapa)\b/.test(lugarSolo);
     if ((recurso || seguir) && (!resultados.length || resultados[0].url === "kit/mapas.html")) {
       const nombre = recurso ? recurso[1] : anterior;
@@ -264,6 +433,7 @@
       return;
     }
     if (!resultados.length) {
+      if (buscarEnGuias(texto.trim())) return;
       const palabra = texto.trim().replace(/ /g, "");
       const posibles = /^[a-z]{4,24}$/.test(palabra) ? temas.filter(tema => errataSimple(palabra, tema)) : [];
       if (posibles.length === 1) {
@@ -317,11 +487,15 @@
         return;
       }
       if (r.url === "#h-kit") {
-        const parrafo = enlace(r.titulo, r.url, r.detalle);
+        const preparados = ["que tengo preparado", "que tenemos preparado", "que he preparado", "que hemos preparado",
+          "que he marcado", "que llevo ya", "articulos preparados", "ya tengo en la mochila"].some(contiene) &&
+          !["falta", "faltan", "pendientes"].some(contiene);
+        const parrafo = enlace(r.titulo, r.url, preparados ? "Puedes revisar tus marcas en la lista." : r.detalle);
         const resumen = document.createElement("div");
         resumen.id = "respuesta-mochila";
+        resumen.dataset.mostrar = preparados ? "preparados" : "pendientes";
         parrafo.after(resumen);
-        pendientesMochila();
+        actualizarResumenMochila();
         return;
       }
       if (r.url === "kit/radio.html#escucha") {
@@ -334,8 +508,14 @@
           ? provincias.find(p => nombres(p).includes(lugar) || normalizar(p.p) === lugar)
           : provincias.find(p => nombres(p).some(contiene) || contiene(normalizar(p.p)));
         const provincia = anteriorFM?.provincia || continuacion || provinciaNombrada || ((!lugar || zonaPropia) && provinciaDelPanel);
+        if (!Array.isArray(window.KIT_RADIO?.rne_fm)) {
+          enlace("Abrir las frecuencias en texto", "kit/datos/radio-fm.txt",
+            "El listado interactivo no se ha cargado. Usa la búsqueda del navegador para encontrar " +
+            (provincia ? "«Provincia: " + provincia.p + "»." : "tu provincia o repetidor."));
+          return;
+        }
         if (provincia) {
-          const repetidores = (window.KIT_RADIO?.rne_fm || []).filter(e => e.prov === provincia.p)
+          const repetidores = window.KIT_RADIO.rne_fm.filter(e => e.prov === provincia.p)
             .sort((a, b) => (b.kw || 0) - (a.kw || 0) || a.f - b.f);
           const vistos = new Set();
           const frecuencias = repetidores.filter(e => {
@@ -376,7 +556,28 @@
           }
           return;
         }
-        enlace(r.titulo, r.url, "¿En qué provincia? Escribe su nombre para consultar una frecuencia del listado local.");
+        enlace(r.titulo, r.url, "¿En qué provincia? También puedes escribir su nombre en la consulta.");
+        if (provincias.length) {
+          const formulario = document.createElement("form");
+          const etiqueta = document.createElement("label");
+          etiqueta.className = "campo";
+          const selector = document.createElement("select");
+          selector.required = true;
+          selector.add(new Option("— Elige —", ""));
+          provincias.forEach(p => selector.add(new Option(p.p, p.p)));
+          const boton = document.createElement("button");
+          boton.type = "submit";
+          boton.textContent = "Ver emisoras";
+          formulario.addEventListener("submit", function (evento) {
+            evento.preventDefault();
+            pregunta.value = "Radio en " + selector.value;
+            pregunta.focus();
+            consultar();
+          });
+          etiqueta.append("Provincia para esta consulta", selector);
+          formulario.append(etiqueta, boton);
+          respuesta.appendChild(formulario);
+        }
         return;
       }
       enlace(r.titulo, r.url, r.detalle);
@@ -395,7 +596,7 @@
     pregunta.focus();
   });
   function usarEjemplo(evento) {
-    if (evento.target.tagName !== "BUTTON") return;
+    if (evento.target.tagName !== "BUTTON" || evento.target.type !== "button") return;
     pregunta.value = evento.target.textContent;
     pregunta.focus();
     pregunta.select();
@@ -404,4 +605,12 @@
   document.getElementById("ejemplos-kit").addEventListener("click", usarEjemplo);
   respuesta.addEventListener("click", usarEjemplo);
   document.getElementById("asistente").hidden = false;
+  if (location.hash === "#ayuda-mapa") {
+    document.getElementById("ayuda-mapa").hidden = false;
+    pregunta.placeholder = "Ej. ¿Cómo puedo imprimir el mapa?";
+    const ejemplos = document.getElementById("ejemplos-kit");
+    ejemplos.replaceChildren();
+    ofrecerConsultas(ejemplos, ["Buscar una calle", "Introducir coordenadas", "Compartir una ruta", "Imprimir el mapa", "¿Qué puedo preguntar?"]);
+    pregunta.focus();
+  }
 })();

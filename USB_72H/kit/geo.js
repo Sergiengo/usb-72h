@@ -52,7 +52,12 @@
   }
   function textoDistancia(m) { return m < 1000 ? Math.round(m) + " m" : (m / 1000).toFixed(m < 10000 ? 2 : 1).replace(".", ",") + " km"; }
 
-  var geo = { distancia: distancia, rumbo: rumbo, cardinal: cardinal, utm: utm, textoUtm: textoUtm, gms: gms, textoDistancia: textoDistancia };
+  var limitesVisor = [[-22, 25], [8, 46]];
+  function dentroDelVisor(lon, lat) {
+    return lon >= limitesVisor[0][0] && lon <= limitesVisor[1][0] &&
+      lat >= limitesVisor[0][1] && lat <= limitesVisor[1][1];
+  }
+  var geo = { limitesVisor: limitesVisor, dentroDelVisor: dentroDelVisor, distancia: distancia, rumbo: rumbo, cardinal: cardinal, utm: utm, textoUtm: textoUtm, gms: gms, textoDistancia: textoDistancia };
   global.kitGeo = geo;
   if (typeof module !== "undefined") module.exports = geo;
 })(typeof window !== "undefined" ? window : globalThis);

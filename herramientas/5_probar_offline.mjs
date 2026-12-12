@@ -124,10 +124,14 @@ try {
   await cdp("Network.setCacheDisabled", { cacheDisabled: true });
 
   // Todas las páginas cargan sin errores JS.
+  const seccionesGuias = [];
   for (const p of paginas) {
     const antes = res.errores_js.length;
     await ir(pathToFileURL(p).href);
     const titulo = await evalua("document.title");
+    if (path.basename(path.dirname(p)) === "guias") {
+      seccionesGuias.push(...await evalua("Array.from(document.querySelectorAll('section.ficha[id]'), s => location.href + '#' + s.id)"));
+    }
     ok("Carga " + path.relative(usb, p), !!titulo && res.errores_js.length === antes, res.errores_js.slice(antes).join(" | "));
   }
 
@@ -179,6 +183,28 @@ try {
   })()`);
   ok("Asistente local: ejemplo, provincia y consulta desconocida", JSON.stringify(ayuda) ===
     JSON.stringify(["kit/guias/urbana.html#apagon", "kit/radio.html#p=Madrid", "kit/guias.html"]));
+
+  const enlacesAsistente = await evalua(`(() => {
+    document.getElementById("pregunta-kit").value = "Busca en las guías linternas";
+    document.getElementById("consulta-kit").requestSubmit();
+    return Array.from(document.querySelectorAll("#respuesta-kit li a"), a => a.href).sort();
+  })()`);
+  const indiceGuias = await evalua("KIT_INDICE_GUIAS.map(f => new URL(f[1], location.href).href).sort()");
+  await ir(pathToFileURL(path.join(usb, "kit", "guias.html")).href);
+  const listadoGuias = await evalua("Array.from(document.querySelectorAll('.indice-fichas a'), a => a.href).sort()");
+  const secciones = JSON.stringify(seccionesGuias.sort());
+  ok("Guías: el índice de palabras y el listado enlazan todas las secciones reales",
+    seccionesGuias.length > 0 && JSON.stringify(indiceGuias) === secciones && JSON.stringify(listadoGuias) === secciones,
+    seccionesGuias.length + " secciones");
+  const enlacesGuias = await evalua(`(() => {
+    const filtro = document.getElementById("filtro");
+    filtro.value = "linternas";
+    filtro.dispatchEvent(new Event("input"));
+    return Array.from(document.querySelectorAll(".indice-fichas li:not([hidden]) a"), a => a.href).sort();
+  })()`);
+  ok("Guías: buscar linternas desde el asistente y desde el filtro encuentra las mismas fichas",
+    enlacesAsistente.some(url => url.endsWith("/urbana.html#apagon")) &&
+    JSON.stringify(enlacesAsistente) === JSON.stringify(enlacesGuias));
 
   // Radio por provincia
   await ir(pathToFileURL(path.join(usb, "kit", "radio.html")).href + "#p=Madrid");

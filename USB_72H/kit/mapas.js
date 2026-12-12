@@ -200,6 +200,18 @@
       if (tipo) mensaje = res.length + " resultados de la categoría «" + CATS[tipo] + "» en la zona de " + zonaTexto + ".";
       if (res.length === 150) mensaje += " Se muestran los 150 primeros.";
       mostrar(res, mensaje + avisoIndice(ids));
+      if (!res.length && sitio && !tipo && $("q").value === bruto) {
+        var calleOriginal = partes[0].trim();
+        var sinPortal = calleOriginal.replace(/\s+(?:(?:n[º°.]?|n[uú]mero)\s*)?\d+[a-z]?$/i, "").trim();
+        if (sinPortal && sinPortal !== calleOriginal) {
+          var reintento = sinPortal + ", " + partes.slice(1).join(",").trim();
+          $("estado-busqueda").append(" ", boton("Buscar «" + reintento + "» sin el número de portal", function () {
+            $("q").value = reintento;
+            $("q").focus();
+            buscar();
+          }));
+        }
+      }
       if (!$("d-abrir").hidden) estado(listo ? "Mapa listo." : "Busca sin mapa. Para ver un resultado, abre el mapa (paso 1).");
     });
   }
@@ -231,7 +243,12 @@
     });
   }
   $("form-buscar").addEventListener("submit", buscar);
-  $("q").addEventListener("input", function () { tipoSolicitado = ""; diaSolar = null; });
+  $("q").addEventListener("input", function () {
+    tipoSolicitado = "";
+    diaSolar = null;
+    var reintento = $("estado-busqueda").querySelector("button");
+    if (reintento) reintento.remove();
+  });
   $("localidad-calle").addEventListener("change", buscar);
   $("form-cerca").addEventListener("submit", buscarCerca);
   if (location.hash.startsWith("#buscar=")) {
@@ -712,7 +729,7 @@
   }
 
   /* Coordenadas de la cruz */
-  var limitesVisor = [[-22, 25], [8, 46]];
+  var limitesVisor = kitGeo.limitesVisor;
   function decimal(campo) {
     var valor = campo.value.trim().replace(",", ".");
     return /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(valor) ? Number(valor) : NaN;
@@ -732,7 +749,7 @@
       aviso.textContent = "Escribe un número decimal en cada campo. Ejemplo: latitud 40,4168 y longitud -3,7038.";
       return;
     }
-    if (lat < limitesVisor[0][1] || lat > limitesVisor[1][1] || lon < limitesVisor[0][0] || lon > limitesVisor[1][0]) {
+    if (!kitGeo.dentroDelVisor(lon, lat)) {
       aviso.textContent = "El punto queda fuera de los límites del visor. Comprueba el orden y los signos.";
       return;
     }

@@ -75,6 +75,9 @@ Copy-Item -LiteralPath 'CARPETA_TEMPORAL/safor/gandia.svg','CARPETA_TEMPORAL/saf
 python -I herramientas/4_generar_pdf.py USB_72H
 
 # 8. Pruebas: cálculos y prueba sin conexión sobre una copia
+# Tras editar las guías, actualiza el índice con python herramientas/9_indexar_guias.py
+python herramientas/9_indexar_guias.py --comprobar RUTA_COPIA
+if ($LASTEXITCODE -ne 0) { throw "Revisa el índice de las guías de la copia." }
 node herramientas/pruebas_unitarias/geo.test.mjs
 node herramientas/pruebas_unitarias/sol.test.mjs
 node herramientas/5_probar_offline.mjs RUTA_COPIA "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" edge INFORME

@@ -8,7 +8,9 @@ Abre el panel con doble clic en `EMPIEZA_AQUI.html`. Para tener el kit en papel,
 
 ## Preparar el plan familiar
 
-1. Marca lo que tienes en el kit y pulsa **Solo pendientes**. Vuelve a pulsar para revisar todo.
+Desde [Pregunta al kit](EMPIEZA_AQUI.html#pregunta-kit) puedes escribir **Mi plan** y elegir qué dato consultar. **¿Dónde quedamos?** muestra los puntos de encuentro anotados en este navegador. Para encontrar instrucciones en las guías, prueba **Busca en las guías linternas** y abre una de las fichas que aparecen.
+
+1. Marca lo que tienes en el kit y pulsa **Solo pendientes**. Vuelve a pulsar para revisar todo. Con **Imprimir lo que falta** puedes llevarte una lista en papel para marcar los artículos pendientes.
 2. Rellena **Mi plan**. Pulsa **Imprimir mi plan y la lista pendiente** para obtener una copia con los contactos y los artículos que faltan. La ficha 3 sigue disponible en blanco. La copia contiene datos personales.
 3. Si aparece un aviso de guardado, conserva una copia antes de cerrar. Borrar el plan del navegador no elimina copias impresas ni archivos PDF.
 

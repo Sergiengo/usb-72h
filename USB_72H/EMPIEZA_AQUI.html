@@ -13,6 +13,12 @@
     #resumen h1 { color: black; font-size: 18pt; }
     #resumen h2 { font-size: 14pt; color: black; border-bottom: 1px solid; }
     #resumen p, #resumen li { margin: 0.3em 0; break-inside: avoid; }
+    #resumen ul { list-style: none; padding: 0; }
+    #resumen li { position: relative; padding-inline-start: 7mm; min-height: 5mm; }
+    #resumen li::before {
+      content: ""; position: absolute; inset-inline-start: 0; top: .1em;
+      width: 4mm; height: 4mm; border: 1pt solid black;
+    }
   }
 </style>
 </head>
@@ -62,6 +68,7 @@
 
 <section class="modulo no-imprimir" id="asistente" aria-labelledby="h-asistente" hidden>
   <h2 id="h-asistente">Pregunta al kit</h2>
+  <p id="ayuda-mapa" hidden>Tu mapa sigue abierto en la pestaña anterior. Vuelve a ella para aplicar los pasos en la vista que estabas usando.</p>
   <form id="consulta-kit">
     <label class="campo">¿Qué necesitas encontrar?
       <input id="pregunta-kit" type="text" maxlength="240" autocomplete="off" placeholder="Ej. ¿Qué emisora puedo escuchar en Madrid?">
@@ -69,13 +76,14 @@
     <button type="submit">Consultar</button>
     <button type="reset" id="nueva-consulta" hidden>Nueva consulta</button>
   </form>
+  <div id="respuesta-kit" aria-live="polite" aria-atomic="true"></div>
   <p class="etiqueta">El asistente busca en las fichas del USB. Funciona sin internet y no guarda tus preguntas.</p>
   <div id="ejemplos-kit" aria-label="Consultas frecuentes">
     <button type="button">No tengo luz</button>
     <button type="button">¿Qué me falta en la mochila?</button>
     <button type="button">Abrir el mapa</button>
+    <button type="button">¿Qué puedo preguntar?</button>
   </div>
-  <div id="respuesta-kit" aria-live="polite" aria-atomic="true"></div>
 </section>
 
 <section class="modulo situaciones" aria-labelledby="h-situacion">
@@ -123,6 +131,7 @@
     <p id="kit-siguiente" hidden></p>
     <p id="fallo-kit" class="aviso" role="alert" hidden></p>
     <button type="button" class="no-imprimir" id="pendientes" aria-pressed="false" aria-controls="kit-lista" hidden>Solo pendientes</button>
+    <button type="button" class="no-imprimir" id="imprimir-mochila" hidden>Imprimir lo que falta</button>
     <ul class="marcar" id="kit-lista">
       <li><label><input type="checkbox"><span>Agua para beber y cocinar durante tres días.</span></label> <a href="kit/guias/urbana.html#reserva-agua">Calcular la reserva</a></li>
       <li><label><input type="checkbox"><span>Alimentos que no necesitan frío.</span></label></li>
@@ -189,6 +198,9 @@
 <script src="kit/datos/radio.js"></script>
 <script src="kit/datos/provincias.js"></script>
 <script src="kit/panel.js"></script>
+<script src="kit/geo.js"></script>
+<script src="kit/datos/guias.js"></script>
+<script src="kit/buscar-guias.js"></script>
 <script src="kit/asistente.js"></script>
 </body>
 </html>

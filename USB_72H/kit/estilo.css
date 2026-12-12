@@ -186,6 +186,9 @@ input[type=checkbox] { accent-color: var(--verde); }
 a:focus, button:focus, input:focus, select:focus, textarea:focus, summary:focus, [tabindex]:focus { outline: 3px solid var(--foco); outline-offset: 2px; }
 
 @media screen {
+  #ejemplos-kit { display: flex; flex-wrap: wrap; gap: .5rem; }
+  #asistente button { min-height: 44px; }
+  #respuesta-kit li + li { margin-block-start: .4rem; }
   .modulo, .botones { overflow-wrap: anywhere; }
   .modulo button { max-width: 100%; }
   .situaciones ul { list-style: none; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }

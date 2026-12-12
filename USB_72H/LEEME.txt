@@ -9,7 +9,11 @@ USB 72H - KIT DE EMERGENCIA SIN INTERNET (ESPAÑA)
      consulta otra provincia. «Nueva consulta» borra la conversación.
    - «Busca Gandia», «Busca Blasco Ibáñez, Gandia» o «¿Hay farmacias
      en Gandia?» abren búsquedas de localidades, calles o servicios.
-   - «¿Qué puedes hacer?» muestra ejemplos que puedes pulsar.
+   - «Busca en las guías linternas» encuentra las fichas que hablan
+     de linternas. Pulsa el título para abrir la sección.
+   - «Mi plan» permite elegir «¿Dónde quedamos?» para consultar los
+     puntos de encuentro que hayas anotado en este navegador.
+   - «¿Qué puedo preguntar?» muestra ejemplos y el listado de temas.
 
 2. Si no se abre:
    - Pulsa con el botón derecho en EMPIEZA_AQUI.html.
@@ -21,6 +25,8 @@ USB 72H - KIT DE EMERGENCIA SIN INTERNET (ESPAÑA)
    - En el panel, abre «Mi plan». Acuerda dos lugares de encuentro,
      un contacto fuera de la zona y quién ayuda a cada persona.
    - En «Kit de 72 horas», marca lo que ya tienes preparado.
+     Para llevarte la lista de compras, pulsa «Imprimir lo que falta».
+     La hoja contiene una casilla por artículo pendiente.
    - Pregunta «¿Qué me falta en mi plan familiar?» para ir a cada
      campo vacío, o «¿Qué me falta en la mochila?» para ver los
      artículos pendientes según tus marcas.

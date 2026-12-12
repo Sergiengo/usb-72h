@@ -106,21 +106,39 @@
     guardar("provincia", this.value);
     zona();
   });
+  window.addEventListener("storage", function (evento) {
+    if (evento.key === "kit.provincia" || evento.key === null) {
+      $("provincia").value = leer("provincia", "");
+      zona();
+    }
+  });
   zona();
   tic();
   setInterval(tic, 15000);
 
   /* Kit 72 h */
   var cajas = document.querySelectorAll("#kit-lista input");
-  var marcado = leer("kit72", []);
-  if (marcado.some(function (valor) { return typeof valor !== "boolean"; })) {
-    aviso("kit72", "Algunas casillas guardadas tienen datos ilegibles. Comprueba los artículos que aparecen como pendientes.");
+  var sinGuardar = new Set();
+  function cargarCasillas() {
+    var anteriores = leer("kit72", []);
+    try {
+      cajas.forEach(function (c, i) {
+        if (sinGuardar.has(i)) return;
+        var dato = localStorage.getItem("kit.kit72." + i);
+        c.checked = dato === null ? anteriores[i] === true : dato === "true";
+        var ilegible = dato === null ? i in anteriores && typeof anteriores[i] !== "boolean" : dato !== "true" && dato !== "false";
+        if (ilegible) {
+          aviso("kit72", "Hay casillas guardadas ilegibles. Revisa las marcas de la mochila.");
+        }
+      });
+    } catch (e) {
+      aviso("kit72", "No se pudieron leer todas las casillas. Revisa las marcas de la mochila.");
+    }
   }
   var filtro = $("pendientes");
-  function cuenta(cambio) {
-    var n = 0, est = [];
-    cajas.forEach(function (c, i) { est[i] = c.checked; if (c.checked) n++; });
-    if (cambio) guardar("kit72", est);
+  function cuenta() {
+    var n = 0;
+    cajas.forEach(function (c) { if (c.checked) n++; });
     var solo = filtro.getAttribute("aria-pressed") === "true";
     var enfocada = document.activeElement;
     var moverFoco = solo && enfocada.checked && $("kit-lista").contains(enfocada);
@@ -139,7 +157,28 @@
     $("kit-cuenta").textContent = n + " de " + cajas.length + " preparados";
     $("kit-barra").style.width = Math.round(100 * n / cajas.length) + "%";
   }
-  cajas.forEach(function (c, i) { c.checked = marcado[i] === true; c.addEventListener("change", function () { cuenta(true); }); });
+  cargarCasillas();
+  cajas.forEach(function (c, i) {
+    c.addEventListener("change", function () {
+      sinGuardar.add(i);
+      try {
+        sinGuardar.forEach(function (indice) {
+          localStorage.setItem("kit.kit72." + indice, String(cajas[indice].checked));
+          sinGuardar.delete(indice);
+        });
+        aviso("kit72", "");
+      } catch (e) {
+        aviso("kit72", "No se han guardado los cambios. Anótalos antes de cerrar esta página.");
+      }
+      cuenta();
+    });
+  });
+  window.addEventListener("storage", function (evento) {
+    if (evento.key === null || evento.key === "kit.kit72" || evento.key.startsWith("kit.kit72.")) {
+      cargarCasillas();
+      cuenta();
+    }
+  });
   filtro.hidden = false;
   filtro.addEventListener("click", function () {
     this.setAttribute("aria-pressed", this.getAttribute("aria-pressed") !== "true");
@@ -218,13 +257,13 @@
   $("plan-editor").hidden = false;
   $("plan-papel").hidden = true;
   $("imprimir-plan").hidden = false;
+  function linea(tipo, texto) {
+    var el = document.createElement(tipo);
+    el.textContent = texto;
+    resumen.appendChild(el);
+  }
   $("imprimir-plan").addEventListener("click", function () {
     limpiarResumen();
-    function linea(tipo, texto) {
-      var el = document.createElement(tipo);
-      el.textContent = texto;
-      resumen.appendChild(el);
-    }
     linea("h1", "USB 72H · Plan familiar");
     linea("p", "Impreso el " + new Date().toLocaleDateString("es-ES") + " · Datos personales");
     campos.forEach(function (id) {
@@ -239,6 +278,16 @@
       });
     }
     linea("h2", "Kit de 72 horas · Pendiente");
+    imprimirConPendientes();
+  });
+  $("imprimir-mochila").hidden = false;
+  $("imprimir-mochila").addEventListener("click", function () {
+    limpiarResumen();
+    linea("h1", "Mochila de 72 horas · Por preparar");
+    linea("p", new Date().toLocaleDateString("es-ES"));
+    imprimirConPendientes();
+  });
+  function imprimirConPendientes() {
     var lista = document.createElement("ul");
     cajas.forEach(function (c) {
       if (c.checked) return;
@@ -250,5 +299,5 @@
     else linea("p", "Todos los elementos están marcados.");
     document.body.classList.add("con-resumen");
     try { window.print(); } catch (error) { limpiarResumen(); throw error; }
-  });
+  }
 })();
