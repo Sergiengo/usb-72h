@@ -16,6 +16,7 @@
     ["Lluvia e inundación", "kit/guias/urbana.html#inundacion", "Consulta la ficha del kit sobre lluvia fuerte e inundaciones.", "inundacion|inundaciones|riada|dana|lluvia fuerte"],
     ["Evacuación", "kit/guias/urbana.html#evacuacion", "La ficha reúne los preparativos para una orden de evacuación.", "evacuar|evacuacion|desalojar|desalojo"],
     ["Mapa sin conexión", "kit/mapas.html", "Abre el visor y elige mapas/espana/espana.pmtiles en el paso 1. También puedes buscar una localidad sin abrir el archivo.", "mapa|mapas|pmtiles|coordenadas|ruta|rutas|calle|calles|farmacia|farmacias|hospital|hospitales"],
+    ["Mis marcas y rutas", "kit/mapas.html#mis-rutas", "Aquí puedes exportar las marcas y rutas guardadas o importar un archivo GPX o GeoJSON.", "gpx|geojson|exportar ruta|exportar una ruta|exportar mi ruta|exportar rutas|importar ruta|importar una ruta|importar rutas|exportar marcas|importar marcas|pasar una ruta|llevar una ruta"],
     ["Lista de la mochila", "#h-kit", "Activa «Solo pendientes» para revisar lo que falta.", "mochila|lista de materiales|kit de emergencia|kit de 72 horas|que llevar|que me falta|que nos falta|que falta por preparar|que queda por preparar|lista de pendientes"],
     ["Plan familiar", "#plan", "Aquí puedes anotar puntos de encuentro, horarios y un contacto fuera de la zona.", "plan familiar|mi plan|familia|contacto|separado|separados|punto de encuentro"],
     ["Fichas en papel", "#fichas", "Elige una de las tres fichas A4. Cada una tiene una versión PDF lista para imprimir.", "imprimir|impresora|papel|pdf|ficha|fichas"],
@@ -150,6 +151,16 @@
       return;
     }
     resultados.slice(0, 3).forEach(r => {
+      if (r.url.endsWith("#mis-rutas")) {
+        if (contiene("importar") || contiene("cargar") || contiene("abrir")) {
+          enlace("Importar marcas y rutas", "kit/mapas.html#importar", "Elige tu archivo GPX o GeoJSON en el paso 3. El visor indica cuántas marcas y rutas ha añadido.");
+        } else if (contiene("exportar") || contiene("descargar") || contiene("pasar") || contiene("llevar")) {
+          const json = contiene("geojson");
+          enlace("Exportar " + (json ? "GeoJSON" : "GPX"), "kit/mapas.html#b-" + (json ? "geojson" : "gpx"),
+            "Pulsa el botón para descargar todas las marcas y rutas guardadas. Lleva el archivo al otro equipo para importarlo.");
+        } else enlace(r.titulo, r.url, r.detalle);
+        return;
+      }
       if (r.url === "#provincia") {
         const consultaLugar = texto.trim().replace(/ por favor$/, "").replace(/\bpor la manana\b/g, "")
           .replace(/\b(?:para )?(?:hoy|pasado manana|manana)(?: por la manana)?\b/g, "").replace(/\s+/g, " ").trim();
