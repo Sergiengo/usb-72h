@@ -471,18 +471,25 @@
       try {
         if (/\.gpx$/i.test(f.name)) {
           var d = new DOMParser().parseFromString(lector.result, "application/xml");
-          if (d.querySelector("parsererror")) throw new Error("GPX no válido");
+          var raiz = d.documentElement;
+          if (d.querySelector("parsererror") || raiz.localName !== "gpx") throw new Error("GPX no válido");
+          function hijosGPX(nodo, tipo) {
+            return Array.from(nodo.children).filter(function (hijo) {
+              return hijo.namespaceURI === raiz.namespaceURI && hijo.localName === tipo;
+            });
+          }
           var nom = function (n, def) {
-            var e = Array.from(n.children).find(function (hijo) { return hijo.localName === "name"; });
+            var e = hijosGPX(n, "name")[0];
             return e && e.textContent.trim() || def;
           };
-          d.querySelectorAll("wpt").forEach(function (w) {
+          hijosGPX(raiz, "wpt").forEach(function (w) {
             nuevos.push({ tipo: "marca", nombre: nom(w, "Marca"), coords: puntoGPX(w) });
           });
-          d.querySelectorAll("trk, rte").forEach(function (t) {
-            var segmentos = t.localName === "trk" ? Array.from(t.querySelectorAll("trkseg")) : [t];
+          Array.from(raiz.children).forEach(function (t) {
+            if (t.namespaceURI !== raiz.namespaceURI || (t.localName !== "trk" && t.localName !== "rte")) return;
+            var segmentos = t.localName === "trk" ? hijosGPX(t, "trkseg") : [t];
             segmentos.forEach(function (segmento, indice) {
-              var coords = Array.from(segmento.querySelectorAll("trkpt, rtept"), puntoGPX);
+              var coords = hijosGPX(segmento, t.localName === "trk" ? "trkpt" : "rtept").map(puntoGPX);
               var nombre = nom(t, "Ruta");
               if (segmentos.length > 1) nombre += " · tramo " + (indice + 1);
               nuevos.push({ tipo: "ruta", nombre: nombre, coords: coords });
