@@ -82,6 +82,7 @@
       (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
   }
   function consultar() {
+    document.getElementById("nueva-consulta").hidden = false;
     const texto = " " + normalizar(pregunta.value) + " ";
     const contiene = frase => texto.includes(" " + frase + " ");
     const lugarSolo = texto.trim().replace(/^(?:y )?(?:en |para |de )?/, "");
@@ -246,6 +247,13 @@
   document.getElementById("consulta-kit").addEventListener("submit", function (evento) {
     evento.preventDefault();
     consultar();
+  });
+  document.getElementById("consulta-kit").addEventListener("reset", function () {
+    consultabaRadio = false;
+    recursoPendiente = "";
+    respuesta.replaceChildren();
+    document.getElementById("nueva-consulta").hidden = true;
+    pregunta.focus();
   });
   function usarEjemplo(evento) {
     if (evento.target.tagName !== "BUTTON") return;
