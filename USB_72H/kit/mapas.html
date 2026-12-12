@@ -77,6 +77,10 @@
       </div>
     </div>
     <h3 id="mis-rutas" tabindex="-1">Mis marcas y rutas</h3>
+    <label class="campo" hidden id="campo-filtro-objetos">Filtrar por nombre
+      <input type="search" id="filtro-objetos" aria-controls="lista-objetos" autocomplete="off">
+    </label>
+    <p id="cuenta-filtro-objetos" role="status" class="etiqueta"></p>
     <p id="aviso-recuperacion" role="status" hidden>Hay datos guardados que no se han podido leer. Solo aparecen las marcas y rutas recuperables. Puedes exportarlas al USB.</p>
     <p id="aviso-guardado" role="alert" hidden>Los cambios solo están en esta pestaña. Exporta una copia al USB antes de cerrar.</p>
     <ul id="lista-objetos" class="objetos"></ul>

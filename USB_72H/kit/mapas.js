@@ -299,6 +299,21 @@
     guardar("objetos", objetos);
   }
   function largo(c) { var t = 0; for (var i = 1; i < c.length; i++) t += G.distancia(c[i - 1], c[i]); return t; }
+  function filtrarObjetos() {
+    var filtro = $("filtro-objetos");
+    if (!objetos.length) filtro.value = "";
+    $("campo-filtro-objetos").hidden = !objetos.length;
+    var palabras = norm(filtro.value).split(" ").filter(Boolean);
+    var filas = $("lista-objetos").children;
+    var visibles = 0;
+    objetos.forEach(function (o, i) {
+      filas[i].hidden = !coincide(norm(o.nombre), palabras);
+      if (!filas[i].hidden) visibles++;
+    });
+    $("cuenta-filtro-objetos").textContent = palabras.length ? visibles + " de " + objetos.length +
+      " visibles. Los botones de exportación al pie incluyen toda la colección." : "";
+  }
+  $("filtro-objetos").addEventListener("input", filtrarObjetos);
   function pintarObjetos() {
     var ul = $("lista-objetos");
     ul.innerHTML = "";
@@ -333,7 +348,7 @@
         if (!nombre || !nombre.trim() || nombre.trim() === o.nombre) return;
         o.nombre = nombre.trim();
         guardarObjetos();
-        ul.children[i].querySelector(".renombrar").focus();
+        (ul.children[i].hidden ? $("filtro-objetos") : ul.children[i].querySelector(".renombrar")).focus();
       });
       renombrar.className = "renombrar";
       renombrar.setAttribute("aria-label", "Cambiar nombre de " + o.nombre);
@@ -345,6 +360,7 @@
       }));
       ul.appendChild(li);
     });
+    filtrarObjetos();
     if (listo && mapa.getSource("objetos")) mapa.getSource("objetos").setData(geoObjetos());
   }
   function geometriaGuardada(o) {

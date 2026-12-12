@@ -119,6 +119,7 @@ button:hover { background: var(--verde); color: #000; }
 button[aria-pressed="true"] { background: var(--ambar); color: #000; border-color: var(--ambar); }
 label { font-weight: bold; }
 .campo { display: block; margin: 0.4rem 0; }
+.campo[hidden], .objetos li[hidden] { display: none; }
 .campo input, .campo select, .campo textarea { width: 100%; }
 
 /* Mapas (páginas antiguas y PDF) */
