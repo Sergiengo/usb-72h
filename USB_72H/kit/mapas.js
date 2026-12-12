@@ -681,6 +681,7 @@
     mapa.addControl(ubicacion, "top-right");
     mapa.on("style.load", function () {
       capasPropias();
+      estado("Mapa listo. Acerca con + y −, la rueda o los dedos. Flechas para mover.");
       if (!listo) {
         listo = true;
         coords();
@@ -688,7 +689,6 @@
           $(id).disabled = false;
         });
         $("ayuda-modo").textContent = "Pulsa «+ Marca» y toca el mapa. Con teclado, mueve el mapa con las flechas y pulsa «Marca en la cruz».";
-        estado("Mapa listo. Acerca con + y −, la rueda o los dedos. Flechas para mover.");
         if (pendiente) { pendiente(); pendiente = null; }
       }
     });
@@ -781,13 +781,13 @@
       coberturaArchivo = cabecera;
       protocolo.add(p);
       clave = p.source.getKey();
+      estado("Cargando " + desc + "…");
       try {
         crearMapa();
       } catch (error) {
         usarIndiceSinVisor();
         return;
       }
-      estado("Cargando " + desc + "…");
       comprobarCobertura();
       $("d-abrir").open = false;
     }, function (error) {
