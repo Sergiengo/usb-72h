@@ -283,6 +283,23 @@ try {
   const planPrivado = await evalua("document.getElementById('p-contacto').getClientRects().length === 0 && document.getElementById('resumen').getClientRects().length === 0 && document.getElementById('h-112').getClientRects().length > 0");
   ok("La impresión general muestra el panel y oculta los datos familiares", planPrivado === true);
   await cdp("Emulation.setEmulatedMedia", { media: "" });
+  const enlaceRuta = await evalua(`(() => {
+    document.getElementById("pregunta-kit").value = "Busca mi ruta Prueba";
+    document.getElementById("consulta-kit").requestSubmit();
+    return document.querySelector("#respuesta-kit a")?.href;
+  })()`);
+  if (enlaceRuta) await ir(enlaceRuta);
+  const rutaFiltrada = await evalua(`(() => {
+    const filtro = document.getElementById("filtro-objetos");
+    if (!filtro || document.activeElement !== filtro) return false;
+    const visibles = () => [...document.querySelectorAll("#lista-objetos li")].filter(li => li.getClientRects().length);
+    const filas = visibles();
+    if (filas.length !== 1 || !filas[0].textContent.includes("por los tramos dibujados")) return false;
+    filtro.value = "";
+    filtro.dispatchEvent(new Event("input"));
+    return visibles().length === 2;
+  })()`);
+  ok("El asistente encuentra la ruta y permite recuperar la marca homónima al quitar el filtro", rutaFiltrada === true);
   for (const ficha of fichasPdf) {
     const url = pathToFileURL(path.join(usb, ficha)).href;
     await ir(url);
