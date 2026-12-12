@@ -152,9 +152,12 @@
     resultados.slice(0, 3).forEach(r => {
       if (r.url === "#provincia") {
         const provincia = provincias.find(p => nombres(p).some(contiene) || contiene(normalizar(p.p))) || provincias[seleccionZona];
-        const sol = provincia && window.kitSolProvincia?.(provincia, new Date());
-        enlace(r.titulo, r.url, sol ? provincia.cap + " (hora local aproximada, según la fecha del equipo). Sale a las " +
-          sol.salida + " y se pone a las " + sol.puesta + ". " + sol.luz : r.detalle);
+        const dia = contiene("pasado manana") ? 2 : /\bmanana\b/.test(texto.replace(/\bla manana\b/g, "")) ? 1 : 0;
+        const sol = provincia && window.kitSolProvincia?.(provincia, new Date(), dia);
+        const titulo = dia ? "Horas de sol de " + (dia === 1 ? "mañana" : "pasado mañana") : r.titulo;
+        enlace(titulo, r.url, sol ? provincia.cap + (sol.fecha ? ", " + sol.fecha : "") +
+          " (hora local aproximada, según la fecha del equipo). Sale a las " +
+          sol.salida + " y se pone a las " + sol.puesta + "." + (sol.luz ? " " + sol.luz : "") : r.detalle);
         return;
       }
       if (r.url === "#h-kit") {

@@ -3,16 +3,16 @@
 (function (global) {
   "use strict";
   var rad = Math.PI / 180;
-  function sol(lat, lon, fecha, zonaHoraria) {
+  function sol(lat, lon, fecha, zonaHoraria, dias = 0) {
     // Mediodía UTC del día pedido
-    var d = Date.UTC(fecha.getFullYear(), fecha.getMonth(), fecha.getDate(), 12);
+    var d = Date.UTC(fecha.getFullYear(), fecha.getMonth(), fecha.getDate() + dias, 12);
     if (zonaHoraria) {
       var partes = new Intl.DateTimeFormat("es-ES", {
         timeZone: zonaHoraria, year: "numeric", month: "numeric", day: "numeric"
       }).formatToParts(fecha);
       var civil = {};
       partes.forEach(function (parte) { civil[parte.type] = parte.value; });
-      d = Date.UTC(+civil.year, +civil.month - 1, +civil.day, 12);
+      d = Date.UTC(+civil.year, +civil.month - 1, +civil.day + dias, 12);
     }
     var n = Math.round((d / 864e5) - 10957.5); // días desde J2000
     var jStar = n - lon / 360;
@@ -28,16 +28,17 @@
     return { salida: aFecha(jTransit - H / 360), puesta: aFecha(jTransit + H / 360), mediodia: aFecha(jTransit) };
   }
   global.kitSol = sol;
-  global.kitSolProvincia = function (provincia, ahora) {
+  global.kitSolProvincia = function (provincia, ahora, dias = 0) {
     var zona = provincia.ca === "Canarias" ? "Atlantic/Canary" : "Europe/Madrid";
-    var horas = sol(provincia.lat, provincia.lon, ahora, zona);
+    var horas = sol(provincia.lat, provincia.lon, ahora, zona, dias);
     if (!horas) return null;
     var reloj = new Intl.DateTimeFormat("es-ES", { timeZone: zona, hour: "2-digit", minute: "2-digit" });
     var minutos = Math.max(0, Math.round((horas.puesta - ahora) / 60000));
     return {
       salida: reloj.format(horas.salida),
       puesta: reloj.format(horas.puesta),
-      luz: ahora < horas.salida ? "Aún no ha salido el sol." : ahora >= horas.puesta ? "El sol ya se ha puesto." :
+      fecha: dias ? horas.mediodia.toLocaleDateString("es-ES", { timeZone: zona, day: "numeric", month: "long" }) : "",
+      luz: dias ? "" : ahora < horas.salida ? "Aún no ha salido el sol." : ahora >= horas.puesta ? "El sol ya se ha puesto." :
         "Hasta la puesta de sol: " + Math.floor(minutos / 60) + " h " + minutos % 60 + " min."
     };
   };
