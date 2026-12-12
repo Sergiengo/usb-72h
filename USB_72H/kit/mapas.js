@@ -468,6 +468,7 @@
     var lector = new FileReader();
     lector.onload = function () {
       var nuevos = [];
+      var omitidos = new Map();
       try {
         if (/\.gpx$/i.test(f.name)) {
           var d = new DOMParser().parseFromString(lector.result, "application/xml");
@@ -498,23 +499,24 @@
         } else {
           var g = JSON.parse(lector.result);
           function leerGeometria(gm, n) {
-            if (!gm) return;
-            if (gm.type === "GeometryCollection") {
+            var tipo = gm && gm.type;
+            if (tipo === "GeometryCollection") {
               gm.geometries.forEach(function (parte) { leerGeometria(parte, n); });
-            }
-            if (gm.type === "Point" || gm.type === "MultiPoint") {
+            } else if (tipo === "Point" || tipo === "MultiPoint") {
               var puntos = gm.type === "Point" ? [gm.coordinates] : gm.coordinates;
               puntos.forEach(function (p) {
                 nuevos.push({ tipo: "marca", nombre: n || "Marca", coords: p.slice(0, 2) });
               });
-            }
-            if (gm.type === "LineString" || gm.type === "MultiLineString") {
+            } else if (tipo === "LineString" || tipo === "MultiLineString") {
               var tramos = gm.type === "LineString" ? [gm.coordinates] : gm.coordinates;
               tramos.forEach(function (tramo, indice) {
                 var nombre = n || "Ruta";
                 if (tramos.length > 1) nombre += " · tramo " + (indice + 1);
                 nuevos.push({ tipo: "ruta", nombre: nombre, coords: tramo.map(function (p) { return p.slice(0, 2); }) });
               });
+            } else {
+              var etiqueta = tipo || "sin geometría";
+              omitidos.set(etiqueta, (omitidos.get(etiqueta) || 0) + 1);
             }
           }
           var elementos = g.type === "FeatureCollection" ? g.features : [g];
@@ -523,7 +525,10 @@
             else leerGeometria(ft);
           });
         }
-        if (!nuevos.length) throw new Error("No contiene marcas ni rutas compatibles.");
+        var detalleOmitidos = omitidos.size ? " Elementos omitidos: " + Array.from(omitidos, function (par) {
+          return par[0] + " (" + par[1] + ")";
+        }).join(", ") + "." : "";
+        if (!nuevos.length) throw new Error("No contiene marcas ni rutas compatibles." + detalleOmitidos);
         var validos = nuevos.every(objetoValido);
         if (!validos) throw new Error("Hay coordenadas incompletas o una ruta con menos de dos puntos. No se ha añadido nada.");
         var existentes = new Set(objetos.map(claveObjeto));
@@ -538,7 +543,7 @@
           guardarObjetos();
         }
         aviso.textContent = f.name + " · Añadidos: " + incorporados.length +
-          ". Repetidos: " + (nuevos.length - incorporados.length) + ".";
+          ". Repetidos: " + (nuevos.length - incorporados.length) + "." + detalleOmitidos;
       } catch (e) {
         aviso.textContent = f.name + " · No se pudo importar. " + e.message;
       }
