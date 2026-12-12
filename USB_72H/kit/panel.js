@@ -62,17 +62,12 @@
   PROV.forEach(function (p, i) { $("provincia").add(new Option(p.p + " (" + p.ca + ")", i)); });
   function actualizarSol(ahora) {
     var provincia = $("provincia").value;
-    if (provincia === "" || !window.kitSol) return;
-    var p = PROV[+provincia];
-    var zonaHoraria = p.ca === "Canarias" ? "Atlantic/Canary" : "Europe/Madrid";
-    var s = window.kitSol(p.lat, p.lon, ahora, zonaHoraria);
+    if (provincia === "" || !window.kitSolProvincia) return;
+    var s = window.kitSolProvincia(PROV[+provincia], ahora);
     if (!s) return;
-    $("z-sale").textContent = hm(s.salida, zonaHoraria);
-    $("z-pone").textContent = hm(s.puesta, zonaHoraria);
-    var minutos = Math.max(0, Math.round((s.puesta - ahora) / 60000));
-    $("z-luz").textContent = ahora < s.salida ? "Aún no ha salido el sol." :
-      ahora >= s.puesta ? "El sol ya se ha puesto." :
-      "Hasta la puesta de sol: " + Math.floor(minutos / 60) + " h " + minutos % 60 + " min.";
+    $("z-sale").textContent = s.salida;
+    $("z-pone").textContent = s.puesta;
+    $("z-luz").textContent = s.luz;
   }
   function zona() {
     var i = $("provincia").value;

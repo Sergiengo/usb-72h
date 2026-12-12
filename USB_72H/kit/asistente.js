@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   const fichas = [
+    ["Horas de sol de hoy", "#provincia", "Elige la provincia en «Mi zona» para consultar los horarios de su capital.", "cuanta luz queda|cuanta luz nos queda|cuando anochece|a que hora anochece|puesta de sol|cuando sale el sol|sale el sol|se pone el sol|horas de sol|amanecer|atardecer"],
     ["Primeras acciones", "kit/primeras-acciones.html", "La ficha ordena los pasos por tiempo, desde ahora hasta las primeras 24 horas.", "por donde empiezo|que hago ahora|primeros pasos|primeras acciones"],
     ["Apagón", "kit/guias/urbana.html#apagon", "Abre la ficha de apagón para consultar los primeros pasos y cómo organizarte en casa.", "apagon|apagones|sin luz|no tengo luz|se ha ido la luz|sin electricidad|corte de luz|sin corriente"],
     ["Corte de agua", "kit/guias/urbana.html#corte-agua", "Consulta cómo organizar el agua disponible mientras dura el corte.", "corte de agua|sin agua|no sale agua|no tengo agua|grifo"],
@@ -149,6 +150,13 @@
       return;
     }
     resultados.slice(0, 3).forEach(r => {
+      if (r.url === "#provincia") {
+        const provincia = provincias.find(p => nombres(p).some(contiene) || contiene(normalizar(p.p))) || provincias[seleccionZona];
+        const sol = provincia && window.kitSolProvincia?.(provincia, new Date());
+        enlace(r.titulo, r.url, sol ? provincia.cap + " (hora local aproximada, según la fecha del equipo). Sale a las " +
+          sol.salida + " y se pone a las " + sol.puesta + ". " + sol.luz : r.detalle);
+        return;
+      }
       if (r.url === "#h-kit") {
         const parrafo = enlace(r.titulo, r.url, r.detalle);
         const resumen = document.createElement("div");

@@ -28,5 +28,18 @@
     return { salida: aFecha(jTransit - H / 360), puesta: aFecha(jTransit + H / 360), mediodia: aFecha(jTransit) };
   }
   global.kitSol = sol;
+  global.kitSolProvincia = function (provincia, ahora) {
+    var zona = provincia.ca === "Canarias" ? "Atlantic/Canary" : "Europe/Madrid";
+    var horas = sol(provincia.lat, provincia.lon, ahora, zona);
+    if (!horas) return null;
+    var reloj = new Intl.DateTimeFormat("es-ES", { timeZone: zona, hour: "2-digit", minute: "2-digit" });
+    var minutos = Math.max(0, Math.round((horas.puesta - ahora) / 60000));
+    return {
+      salida: reloj.format(horas.salida),
+      puesta: reloj.format(horas.puesta),
+      luz: ahora < horas.salida ? "Aún no ha salido el sol." : ahora >= horas.puesta ? "El sol ya se ha puesto." :
+        "Hasta la puesta de sol: " + Math.floor(minutos / 60) + " h " + minutos % 60 + " min."
+    };
+  };
   if (typeof module !== "undefined") module.exports = sol;
 })(typeof window !== "undefined" ? window : globalThis);
