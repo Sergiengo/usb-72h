@@ -732,6 +732,10 @@
     var c = centro(), d = $("impresion");
     d.innerHTML = "";
     d.appendChild(el("h1", "USB 72H · Mapa · " + new Date().toLocaleDateString("es-ES")));
+    comprobarCobertura();
+    if (!$("aviso-cobertura").hidden) {
+      d.appendChild(el("p", "La cruz está fuera del área cubierta por el archivo. El mapa puede aparecer vacío o incompleto en esta hoja."));
+    }
     var original = mapa.getCanvas();
     var copia = document.createElement("canvas");
     copia.width = original.width;
