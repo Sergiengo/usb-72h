@@ -17,7 +17,7 @@
     ["Mapa sin conexión", "kit/mapas.html", "Abre el visor y elige mapas/espana/espana.pmtiles en el paso 1. También puedes buscar una localidad sin abrir el archivo.", "mapa|mapas|pmtiles|coordenadas|ruta|rutas|calle|calles|farmacia|farmacias|hospital|hospitales"],
     ["Lista de la mochila", "#h-kit", "Activa «Solo pendientes» para revisar lo que falta.", "mochila|lista de materiales|kit de emergencia|kit de 72 horas|que llevar|que me falta|que nos falta|que falta por preparar|que queda por preparar|lista de pendientes"],
     ["Plan familiar", "#plan", "Aquí puedes anotar puntos de encuentro, horarios y un contacto fuera de la zona.", "plan familiar|mi plan|familia|contacto|separado|separados|punto de encuentro"],
-    ["Fichas en papel", "#fichas", "Elige una de las tres fichas A4. Cada una tiene una versión PDF lista para imprimir.", "imprimir|impresora|papel|pdf|fichas"],
+    ["Fichas en papel", "#fichas", "Elige una de las tres fichas A4. Cada una tiene una versión PDF lista para imprimir.", "imprimir|impresora|papel|pdf|ficha|fichas"],
     ["Botiquín", "kit/guias/urbana.html#botiquin", "Abre la lista de material del botiquín para preparar el tuyo.", "botiquin|vendas|gasas"],
     ["Orientación en el campo", "kit/guias/aire-libre.html#orientacion", "Consulta la ficha de orientación sin GPS.", "brujula|orientacion|sin gps"],
     ["112 y emergencias", "kit/radio.html#emergencias", "El panel indica que ante peligro para la vida llames al 112 desde un lugar seguro.", "112|ambulancia|emergencia medica|no respira|peligro para la vida"]
@@ -81,6 +81,28 @@
     const recurso = texto.trim().match(/\b(farmacias?|hospital(?:es)?|centros? de salud|gasolineras?|ayuntamientos?)(?: (?:en|cerca de) (.+)| (?:cercanas?|cercanos?|cerca de mi))?$/);
     const anterior = recursoPendiente;
     recursoPendiente = "";
+    if (resultados.some(r => r.url === "#fichas") && !resultados[0].url.endsWith("#emergencias")) {
+      const numero = texto.match(/\bficha (?:numero )?([123])\b/);
+      let ficha = numero ? Number(numero[1]) : 0;
+      if (!ficha) {
+        if (contiene("mapa") || contiene("mapas")) ficha = 2;
+        else if (contiene("plan") || contiene("familiar") || contiene("contactos")) ficha = 3;
+        else if (contiene("24 horas") || contiene("primeras acciones")) ficha = 1;
+      }
+      if (ficha) {
+        consultabaRadio = false;
+        if (ficha === 2) enlace("Imprimir el mapa de mi zona", "kit/mapas.html",
+          "Abre el mapa, centra la vista en tu localidad y pulsa «Imprimir vista».");
+        if (ficha === 3 && contiene("mi plan")) enlace("Imprimir mi plan con mis datos", "#imprimir-plan",
+          "Usa el botón del plan para incluir los campos que has rellenado y la lista pendiente.");
+        const pdf = document.querySelector('#fichas a[href^="imprimir/ficha-' + ficha + '-"][href$=".pdf"]');
+        const titulos = ["", "Primeras 24 horas", "Mapa de ejemplo de Gandia", "Plan familiar para rellenar a mano"];
+        if (pdf) {
+          enlace(titulos[ficha] + " (PDF)", pdf.getAttribute("href"), "Abre la ficha A4 para consultarla o imprimirla.");
+          return;
+        }
+      }
+    }
     const seguir = anterior && !recurso && !resultados.length && lugarSolo && !/^(?:busca|buscar|mapa)\b/.test(lugarSolo);
     if ((recurso || seguir) && (!resultados.length || resultados[0].url === "kit/mapas.html")) {
       const nombre = recurso ? recurso[1] : anterior;
