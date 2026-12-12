@@ -15,7 +15,7 @@
     ["Lluvia e inundación", "kit/guias/urbana.html#inundacion", "Consulta la ficha del kit sobre lluvia fuerte e inundaciones.", "inundacion|inundaciones|riada|dana|lluvia fuerte"],
     ["Evacuación", "kit/guias/urbana.html#evacuacion", "La ficha reúne los preparativos para una orden de evacuación.", "evacuar|evacuacion|desalojar|desalojo"],
     ["Mapa sin conexión", "kit/mapas.html", "Abre el visor y elige mapas/espana/espana.pmtiles en el paso 1. También puedes buscar una localidad sin abrir el archivo.", "mapa|mapas|pmtiles|coordenadas|ruta|rutas|calle|calles|farmacia|farmacias|hospital|hospitales"],
-    ["Lista de la mochila", "#h-kit", "Marca lo que ya tienes preparado y activa «Solo pendientes» para ver qué falta.", "mochila|lista de materiales|kit de emergencia|kit de 72 horas|que llevar"],
+    ["Lista de la mochila", "#h-kit", "Activa «Solo pendientes» para revisar lo que falta.", "mochila|lista de materiales|kit de emergencia|kit de 72 horas|que llevar|que me falta|que nos falta|que falta por preparar|que queda por preparar|lista de pendientes"],
     ["Plan familiar", "#plan", "Aquí puedes anotar puntos de encuentro, horarios y un contacto fuera de la zona.", "plan familiar|mi plan|familia|contacto|separado|separados|punto de encuentro"],
     ["Fichas en papel", "#fichas", "Elige una de las tres fichas A4. Cada una tiene una versión PDF lista para imprimir.", "imprimir|impresora|papel|pdf|fichas"],
     ["Botiquín", "kit/guias/urbana.html#botiquin", "Abre la lista de material del botiquín para preparar el tuyo.", "botiquin|vendas|gasas"],
@@ -36,7 +36,28 @@
     a.textContent = titulo;
     parrafo.append(a, " · " + detalle);
     respuesta.appendChild(parrafo);
+    return parrafo;
   }
+  function pendientesMochila() {
+    const resumen = document.getElementById("respuesta-mochila");
+    if (!resumen) return;
+    const cajas = Array.from(document.querySelectorAll("#kit-lista input"));
+    const faltan = cajas.filter(c => !c.checked);
+    resumen.replaceChildren();
+    if (!faltan.length) {
+      resumen.textContent = "Has marcado los " + cajas.length + " artículos como preparados.";
+      return;
+    }
+    resumen.append("Por preparar según tus marcas: " + faltan.length + " de " + cajas.length + ".");
+    const lista = document.createElement("ul");
+    faltan.slice(0, 3).forEach(c => {
+      const li = document.createElement("li");
+      li.textContent = c.labels[0].textContent.trim();
+      lista.appendChild(li);
+    });
+    resumen.appendChild(lista);
+  }
+  document.getElementById("kit-lista").addEventListener("change", pendientesMochila);
   function consultar() {
     const texto = " " + normalizar(pregunta.value) + " ";
     const contiene = frase => texto.includes(" " + frase + " ");
@@ -61,6 +82,14 @@
       return;
     }
     resultados.slice(0, 3).forEach(r => {
+      if (r.url === "#h-kit") {
+        const parrafo = enlace(r.titulo, r.url, r.detalle);
+        const resumen = document.createElement("div");
+        resumen.id = "respuesta-mochila";
+        parrafo.after(resumen);
+        pendientesMochila();
+        return;
+      }
       if (r.url === "kit/radio.html#escucha") {
         const provincia = continuacion || provincias.find(p => nombres(p).some(contiene) || contiene(normalizar(p.p)));
         if (provincia) {
