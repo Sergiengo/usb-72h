@@ -156,8 +156,9 @@
           enlace("Importar marcas y rutas", "kit/mapas.html#importar", "Elige tu archivo GPX o GeoJSON en el paso 3. El visor indica cuántas marcas y rutas ha añadido.");
         } else if (contiene("exportar") || contiene("descargar") || contiene("compartir") || contiene("pasar") || contiene("llevar")) {
           const json = contiene("geojson");
-          if (!json && (contiene("una ruta") || contiene("mi ruta") || contiene("una marca"))) {
-            enlace("Elegir qué guardar en GPX", r.url, "Pulsa «Guardar GPX» junto al nombre de la ruta o marca que quieres compartir.");
+          if (contiene("una ruta") || contiene("mi ruta") || contiene("una marca") || contiene("mi marca")) {
+            const formato = json ? "GeoJSON" : "GPX";
+            enlace("Elegir qué guardar en " + formato, r.url, "Pulsa «Guardar " + formato + "» junto al nombre de la ruta o marca que quieres compartir.");
             return;
           }
           enlace("Exportar " + (json ? "GeoJSON" : "GPX"), "kit/mapas.html#b-" + (json ? "geojson" : "gpx"),

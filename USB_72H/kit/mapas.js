@@ -325,6 +325,9 @@
       });
       individual.setAttribute("aria-label", "Guardar GPX de " + o.nombre);
       li.appendChild(individual);
+      var json = boton("Guardar GeoJSON", function () { exportarGeoJSON([o], "usb72h-" + o.tipo + ".geojson"); });
+      json.setAttribute("aria-label", "Guardar GeoJSON de " + o.nombre);
+      li.appendChild(json);
       var renombrar = boton("Cambiar nombre", function () {
         var nombre = prompt("Nuevo nombre para «" + o.nombre + "»:", o.nombre);
         if (!nombre || !nombre.trim() || nombre.trim() === o.nombre) return;
@@ -344,11 +347,12 @@
     });
     if (listo && mapa.getSource("objetos")) mapa.getSource("objetos").setData(geoObjetos());
   }
-  function geoObjetos() {
-    var f = objetos.map(function (o) {
+  function geometriaGuardada(o) {
       return { type: "Feature", properties: { nombre: o.nombre, tipo: o.tipo },
         geometry: o.tipo === "marca" ? { type: "Point", coordinates: o.coords } : { type: "LineString", coordinates: o.coords } };
-    });
+  }
+  function geoObjetos() {
+    var f = objetos.map(geometriaGuardada);
     if (ruta.length) {
       f.push({ type: "Feature", properties: { nombre: "Ruta en curso", tipo: "actual" }, geometry: { type: "LineString", coordinates: ruta.length > 1 ? ruta : [ruta[0], ruta[0]] } });
       ruta.forEach(function (p, i) { f.push({ type: "Feature", properties: { nombre: String(i + 1), tipo: "vertice" }, geometry: { type: "Point", coordinates: p } }); });
@@ -433,10 +437,12 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
   function esc(s) { return String(s).replace(/[<>&"]/g, function (c) { return { "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]; }); }
+  function exportarGeoJSON(seleccion, archivo) {
+    var g = { type: "FeatureCollection", features: seleccion.map(geometriaGuardada) };
+    descargar(archivo, "application/geo+json", JSON.stringify(g, null, 1));
+  }
   $("b-geojson").addEventListener("click", function () {
-    var g = geoObjetos();
-    g.features = g.features.filter(function (f) { return f.properties.tipo === "marca" || f.properties.tipo === "ruta"; });
-    descargar("usb72h-marcas-rutas.geojson", "application/geo+json", JSON.stringify(g, null, 1));
+    exportarGeoJSON(objetos, "usb72h-marcas-rutas.geojson");
   });
   function exportarGPX(seleccion, archivo) {
     var x = ['<?xml version="1.0" encoding="UTF-8"?>', '<gpx version="1.1" creator="USB 72H" xmlns="http://www.topografix.com/GPX/1/1">'];
