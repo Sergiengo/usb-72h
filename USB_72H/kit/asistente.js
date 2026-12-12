@@ -151,7 +151,20 @@
     }
     resultados.slice(0, 3).forEach(r => {
       if (r.url === "#provincia") {
-        const provincia = provincias.find(p => nombres(p).some(contiene) || contiene(normalizar(p.p))) || provincias[seleccionZona];
+        const consultaLugar = texto.trim().replace(/ por favor$/, "").replace(/\bpor la manana\b/g, "")
+          .replace(/\b(?:para )?(?:hoy|pasado manana|manana)(?: por la manana)?\b/g, "").replace(/\s+/g, " ").trim();
+        const destino = consultaLugar.match(/\b(?:en|para) (.+)$/);
+        const zonaPedida = destino ? destino[1] : "";
+        let provincia;
+        if (zonaPedida && !["mi zona", "mi provincia"].includes(zonaPedida)) {
+          provincia = provincias.find(p => nombres(p).includes(zonaPedida) || normalizar(p.p) === zonaPedida);
+          if (!provincia) {
+            enlace("Elegir provincia", r.url, "El cálculo del panel utiliza las coordenadas de la capital provincial. Escribe su nombre, por ejemplo «amanecer en Valencia».");
+            return;
+          }
+        } else {
+          provincia = provincias.find(p => nombres(p).some(contiene) || contiene(normalizar(p.p))) || provincias[seleccionZona];
+        }
         const dia = contiene("pasado manana") ? 2 : /\bmanana\b/.test(texto.replace(/\bla manana\b/g, "")) ? 1 : 0;
         const sol = provincia && window.kitSolProvincia?.(provincia, new Date(), dia);
         const titulo = dia ? "Horas de sol de " + (dia === 1 ? "mañana" : "pasado mañana") : r.titulo;
