@@ -223,6 +223,15 @@
   $("form-buscar").addEventListener("submit", buscar);
   $("localidad-calle").addEventListener("change", buscar);
   $("form-cerca").addEventListener("submit", buscarCerca);
+  if (location.hash.startsWith("#buscar=")) {
+    var consultaInicial = new URLSearchParams(location.hash.slice(1)).get("buscar");
+    history.replaceState(null, "", location.href.split("#")[0]);
+    if (L && consultaInicial) {
+      $("q").value = consultaInicial.slice(0, 240);
+      buscar();
+      $("q").focus();
+    }
+  }
   var pendiente = null;
   function conMapa(nombre, mostrarLugar) {
     if (listo) { mostrarLugar(); return; }

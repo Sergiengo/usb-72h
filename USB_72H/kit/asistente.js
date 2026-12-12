@@ -77,6 +77,13 @@
       b.peso - a.peso || b.cantidad - a.cantidad);
     respuesta.replaceChildren();
     consultabaRadio = resultados[0]?.url === "kit/radio.html#escucha";
+    const lugar = pregunta.value.trim().match(/^[¿¡]?(?:busca(?:r)?\s+(?:en el mapa\s+)?|mapa de\s+)(.+?)[?!.]*$/i);
+    if (lugar && (!resultados.length || resultados[0].url === "kit/mapas.html")) {
+      const nombre = lugar[1].trim();
+      enlace("Buscar «" + nombre + "» en el mapa", "kit/mapas.html#buscar=" + encodeURIComponent(nombre),
+        "Abre los resultados del índice local. Para una calle, escribe el nombre seguido de una coma y la localidad.");
+      return;
+    }
     if (!resultados.length) {
       enlace("Ver las guías", "kit/guias.html", "Prueba con un tema como «agua», «radio», «inundación» o «plan familiar».");
       return;
