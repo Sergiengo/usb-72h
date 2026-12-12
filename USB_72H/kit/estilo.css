@@ -120,6 +120,7 @@ button[aria-pressed="true"] { background: var(--ambar); color: #000; border-colo
 label { font-weight: bold; }
 .campo { display: block; margin: 0.4rem 0; }
 .campo[hidden], .objetos li[hidden] { display: none; }
+@media print, (scripting: none) { .enlace-asistente { display: none; } }
 .campo input, .campo select, .campo textarea { width: 100%; }
 
 /* Mapas (páginas antiguas y PDF) */
