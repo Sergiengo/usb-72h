@@ -59,6 +59,15 @@
     resumen.appendChild(lista);
   }
   document.getElementById("kit-lista").addEventListener("change", pendientesMochila);
+  function mostrarEjemplos() {
+    enlace("Ver las guías", "kit/guias.html", "También puedes elegir una consulta o escribir la tuya.");
+    ["Consultar emisoras", "Necesito una farmacia", "Imprimir mi plan"].forEach(texto => {
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.textContent = texto;
+      respuesta.append(boton, " ");
+    });
+  }
   function consultar() {
     const texto = " " + normalizar(pregunta.value) + " ";
     const contiene = frase => texto.includes(" " + frase + " ");
@@ -81,6 +90,10 @@
     const recurso = texto.trim().match(/\b(farmacias?|hospital(?:es)?|centros? de salud|gasolineras?|ayuntamientos?)(?: (?:en|cerca de) (.+)| (?:cercanas?|cercanos?|cerca de mi))?$/);
     const anterior = recursoPendiente;
     recursoPendiente = "";
+    if (/^(?:hola|ayuda|ejemplos|que puedes hacer|que sabes hacer|como funciona|como se usa|que puedo preguntar)$/.test(texto.trim())) {
+      mostrarEjemplos();
+      return;
+    }
     if (resultados.some(r => r.url === "#fichas") && !resultados[0].url.endsWith("#emergencias")) {
       const numero = texto.match(/\bficha (?:numero )?([123])\b/);
       let ficha = numero ? Number(numero[1]) : 0;
@@ -129,7 +142,7 @@
       return;
     }
     if (!resultados.length) {
-      enlace("Ver las guías", "kit/guias.html", "Prueba con un tema como «agua», «radio», «inundación» o «plan familiar».");
+      mostrarEjemplos();
       return;
     }
     resultados.slice(0, 3).forEach(r => {
@@ -162,10 +175,14 @@
     evento.preventDefault();
     consultar();
   });
-  document.getElementById("ejemplos-kit").addEventListener("click", function (evento) {
+  function usarEjemplo(evento) {
     if (evento.target.tagName !== "BUTTON") return;
     pregunta.value = evento.target.textContent;
+    pregunta.focus();
+    pregunta.select();
     consultar();
-  });
+  }
+  document.getElementById("ejemplos-kit").addEventListener("click", usarEjemplo);
+  respuesta.addEventListener("click", usarEjemplo);
   document.getElementById("asistente").hidden = false;
 })();
