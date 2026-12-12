@@ -772,9 +772,12 @@
   });
 
   /* Abrir el archivo del mapa */
+  var ultimaApertura = 0;
   function abrir(fuente, desc) {
+    var intento = ++ultimaApertura;
     var p = new pmtiles.PMTiles(fuente);
     return p.getHeader().then(function (cabecera) {
+      if (intento !== ultimaApertura) return;
       coberturaArchivo = cabecera;
       protocolo.add(p);
       clave = p.source.getKey();
@@ -787,6 +790,8 @@
       estado("Cargando " + desc + "…");
       comprobarCobertura();
       $("d-abrir").open = false;
+    }, function (error) {
+      if (intento === ultimaApertura) throw error;
     });
   }
   var urlLocal = new URL("../mapas/espana/espana.pmtiles", location.href).href;
