@@ -155,17 +155,18 @@
           .replace(/\b(?:para )?(?:hoy|pasado manana|manana)(?: por la manana)?\b/g, "").replace(/\s+/g, " ").trim();
         const destino = consultaLugar.match(/\b(?:en|para) (.+)$/);
         const zonaPedida = destino ? destino[1] : "";
+        const dia = contiene("pasado manana") ? 2 : /\bmanana\b/.test(texto.replace(/\bla manana\b/g, "")) ? 1 : 0;
         let provincia;
         if (zonaPedida && !["mi zona", "mi provincia"].includes(zonaPedida)) {
           provincia = provincias.find(p => nombres(p).includes(zonaPedida) || normalizar(p.p) === zonaPedida);
           if (!provincia) {
-            enlace("Elegir provincia", r.url, "El cálculo del panel utiliza las coordenadas de la capital provincial. Escribe su nombre, por ejemplo «amanecer en Valencia».");
+            enlace("Consultar horarios en " + zonaPedida, "kit/mapas.html#buscar=" + encodeURIComponent(zonaPedida) + "&sol=" + dia,
+              "Abre las coincidencias del índice local. Cada lugar muestra sus coordenadas y sus horas aproximadas de sol.");
             return;
           }
         } else {
           provincia = provincias.find(p => nombres(p).some(contiene) || contiene(normalizar(p.p))) || provincias[seleccionZona];
         }
-        const dia = contiene("pasado manana") ? 2 : /\bmanana\b/.test(texto.replace(/\bla manana\b/g, "")) ? 1 : 0;
         const sol = provincia && window.kitSolProvincia?.(provincia, new Date(), dia);
         const titulo = dia ? "Horas de sol de " + (dia === 1 ? "mañana" : "pasado mañana") : r.titulo;
         enlace(titulo, r.url, sol ? provincia.cap + (sol.fecha ? ", " + sol.fecha : "") +

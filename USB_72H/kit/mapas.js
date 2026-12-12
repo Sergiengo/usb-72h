@@ -119,6 +119,7 @@
   }
   var ultimaBusqueda = 0;
   var tipoSolicitado = "";
+  var diaSolar = null;
   function avisoIndice(ids) {
     var archivos = ids.filter(function (id) { return !celdas[id]; }).map(function (id) { return id + ".js"; });
     return archivos.length ? " Búsqueda incompleta. Vuelve a copiar desde el kit original estos archivos de mapas/espana/indice/ y repite la búsqueda: " + archivos.join(", ") + "." : "";
@@ -158,8 +159,13 @@
       if (base === null && !tipo) {
         buscarLugares(q, 40).forEach(function (i) {
           var l = L.l[i];
-          res.push({ lon: l[3], lat: l[2], nombre: l[0], zoom: l[1] <= 1 ? 13 : 15,
-            txt: l[0] + " — " + L.tipos[l[1]] + (l[4] ? " (" + l[4].toLocaleString("es-ES") + " hab.)" : "") });
+          var txt = l[0] + " — " + L.tipos[l[1]] + (l[4] ? " (" + l[4].toLocaleString("es-ES") + " hab.)" : "");
+          if (diaSolar !== null && window.kitSolLocal) {
+            var zona = l[2] < 30 && l[3] < -13 ? "Atlantic/Canary" : "Europe/Madrid";
+            var horas = window.kitSolLocal(l[2], l[3], zona, new Date(), diaSolar);
+            if (horas) txt += " · " + (horas.fecha || "Hoy") + " (hora local aproximada). Sale a las " + horas.salida + " y se pone a las " + horas.puesta + ".";
+          }
+          res.push({ lon: l[3], lat: l[2], nombre: l[0], zoom: l[1] <= 1 ? 13 : 15, txt: txt });
         });
       }
       var lugaresN = res.length;
@@ -225,7 +231,7 @@
     });
   }
   $("form-buscar").addEventListener("submit", buscar);
-  $("q").addEventListener("input", function () { tipoSolicitado = ""; });
+  $("q").addEventListener("input", function () { tipoSolicitado = ""; diaSolar = null; });
   $("localidad-calle").addEventListener("change", buscar);
   $("form-cerca").addEventListener("submit", buscarCerca);
   if (location.hash.startsWith("#buscar=")) {
@@ -234,6 +240,7 @@
     history.replaceState(null, "", location.href.split("#")[0]);
     if (L && consultaInicial) {
       var tipoInicial = parametros.get("tipo");
+      if (/^[012]$/.test(parametros.get("sol"))) diaSolar = Number(parametros.get("sol"));
       if (Object.hasOwn(CATS, tipoInicial) && consultaInicial.includes(",")) tipoSolicitado = tipoInicial;
       $("q").value = consultaInicial.slice(0, 240);
       buscar();
