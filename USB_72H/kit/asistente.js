@@ -225,15 +225,20 @@
       b.peso - a.peso || b.cantidad - a.cantidad);
     respuesta.replaceChildren();
     consultabaRadio = resultados[0]?.url === "kit/radio.html#escucha";
-    const recurso = texto.trim().match(/\b(farmacias?|hospital(?:es)?|centros? de salud|gasolineras?|ayuntamientos?)(?: (?:en|cerca de) (.+)| (?:cercanas?|cercanos?|cerca de mi))?$/);
+    const recurso = texto.trim().match(/\b(farmacias?|hospital(?:es)?|centros? de salud|clinicas?|tiendas? de alimentacion|supermercados?|gasolineras?|ayuntamientos?)(?: (?:en|cerca de) (.+)| (?:cercanas?|cercanos?|cerca de mi))?$/);
     const anterior = recursoPendiente;
     recursoPendiente = "";
-    const enGuias = texto.trim().match(/^busca(?:r)? en las guias (.+)$/);
+    const enGuias = texto.trim().match(/^busca(?:r)? en (?:las )?(?:guias|fichas)(?: (.+))?$/);
     if (enGuias && !resultados.some(r => r.url.endsWith("#emergencias"))) {
       consultabaRadio = false;
       if (!busquedaGuiasDisponible) {
         enlace("Abrir las guías por tema", "kit/guias.html",
           "La búsqueda por palabras no se ha cargado en esta copia. Puedes elegir una ficha del listado.");
+        return;
+      }
+      if (!enGuias[1]) {
+        enlace("Buscar en las fichas", "kit/guias.html#filtro",
+          "Escribe una palabra, por ejemplo «linternas», para ver las fichas que la mencionan.");
         return;
       }
       if (!buscarEnGuias(enGuias[1])) {
@@ -411,16 +416,23 @@
     if ((recurso || seguir) && (!resultados.length || resultados[0].url === "kit/mapas.html")) {
       const nombre = recurso ? recurso[1] : anterior;
       const localidad = recurso ? recurso[2] : lugarSolo;
-      if (!localidad || localidad === "mi") {
+      const referenciaLocal = /^(?:mi|aqui|mi (?:zona|provincia|localidad|pueblo|ciudad|ubicacion)|donde estoy)$/.test(localidad || "");
+      if (!localidad || referenciaLocal) {
         recursoPendiente = nombre;
         respuesta.textContent = "¿En qué localidad quieres buscar? Escribe su nombre, por ejemplo «Gandia».";
+        const zona = seleccionZona !== "" && provincias[seleccionZona];
+        if (referenciaLocal && zona) {
+          respuesta.append(" Para consultar la capital de la provincia guardada, elige ");
+          ofrecerConsultas(respuesta, [nombre + " en " + zona.cap.split("/")[0].trim()]);
+        }
         pregunta.focus();
         pregunta.select();
         return;
       }
-      const categoria = nombre.replace(/^hospitales$/, "hospital").replace(/^centros de salud$/, "centro de salud").replace(/s$/, "");
+      const categoria = nombre.replace(/^hospitales$/, "hospital").replace(/^centros de salud$/, "centro de salud")
+        .replace(/^tiendas? de alimentacion$/, "tienda de alimentación").replace(/s$/, "");
       const consulta = categoria + ", " + localidad;
-      const tipo = categoria === "centro de salud" ? "salud" : categoria;
+      const tipo = { "centro de salud": "salud", clinica: "salud", supermercado: "alimentacion", "tienda de alimentación": "alimentacion" }[categoria] || categoria;
       enlace("Ver " + nombre + " en la zona de " + localidad, "kit/mapas.html#buscar=" + encodeURIComponent(consulta) + "&tipo=" + tipo,
         "Consulta los puntos del mapa local. El índice carece de información en tiempo real sobre apertura o disponibilidad.");
       return;
