@@ -9,11 +9,27 @@ Kit de emergencia para un USB, para toda España: panel principal, guías en esp
 
 > Este kit no sustituye las instrucciones de las autoridades. Estado: v0.2 (11/12/2026). Probado solo en Windows 10 con Edge y Chrome.
 
+## Descargar el mapa de España
+
+**El archivo del mapa (`USB_72H/mapas/espana/espana.pmtiles`, unos 2,4 GB) no está en el repositorio ni en la descarga ZIP**: pesa demasiado para GitHub. Se descarga directamente de los builds públicos de [Protomaps](https://protomaps.com) (datos de OpenStreetMap), pidiendo solo las teselas de España.
+
+En Windows, con internet y al menos 3 GB libres:
+
+1. Descarga el kit (ZIP de la última [Release](../../releases/latest)) y descomprímelo.
+2. Haz doble clic en `herramientas/DESCARGAR_MAPA.cmd`. El script descarga la herramienta `pmtiles` v1.31.2 (comprueba su huella SHA-256), busca el build más reciente de Protomaps y guarda el mapa en `USB_72H/mapas/espana/espana.pmtiles`. Puede tardar más de una hora.
+3. Copia la carpeta `USB_72H` al USB.
+
+En macOS o Linux, con la CLI [`pmtiles`](https://github.com/protomaps/go-pmtiles) instalada y la fecha del build más reciente de `https://build-metadata.protomaps.dev/builds.json`:
+
+```sh
+pmtiles extract https://build.protomaps.com/AAAAMMDD.pmtiles USB_72H/mapas/espana/espana.pmtiles --region=herramientas/region_espana.geojson --maxzoom=15
+```
+
+Protomaps solo conserva los builds de los últimos dos meses aproximadamente. Un mapa descargado otro día será de un build más reciente que el usado para el índice de búsqueda (20261211): se ve igual, pero puede tener calles o puntos que el buscador no encuentra, y su huella SHA-256 no coincidirá con la de la comprobación de abajo.
+
 ## Copiar al USB
 
 Comprueba que el USB tiene al menos 2,5 GB libres y copia la carpeta `USB_72H` completa a su raíz. En el Explorador de Windows, la carpeta preparada ocupa aproximadamente 2,31 GB (145 archivos). El archivo más grande ocupa 2,42 GB decimales y cabe en un USB con formato FAT32.
-
-**El archivo del mapa (`USB_72H/mapas/espana/espana.pmtiles`) no está en el repositorio** (pesa demasiado para git). Se genera con el paso 2.
 
 Para comprobar la copia, conecta el pendrive de nuevo y compara sus archivos con el kit preparado en el ordenador. Desde la raíz del proyecto, con Python 3.12 y sustituyendo `E:` por la letra del USB:
 

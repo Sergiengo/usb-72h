@@ -38,6 +38,9 @@ USB 72H - KIT DE EMERGENCIA SIN INTERNET (ESPAÑA)
 4. Prepara un mapa de tu zona.
    - En el panel, pulsa «Mapa táctico». Elige el archivo
      mapas\espana\espana.pmtiles (2,42 GB) cuando lo pida.
+   - Si el archivo no está, prepáralo antes, con internet: en el
+     ordenador donde descargaste el kit, haz doble clic en
+     herramientas\DESCARGAR_MAPA.cmd (unos 2,4 GB).
    - Busca tu municipio, centra el mapa en el lugar acordado y
      pulsa «Marca en la cruz». Ponle un nombre que todos reconozcan.
    - Si ya tienes la latitud y la longitud, ve a «5 · Coordenadas»,
