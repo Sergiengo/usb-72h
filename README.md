@@ -7,7 +7,7 @@ Kit de emergencia para un USB, para toda España: panel principal, guías en esp
 - **Pruebas:** [`USB_72H/PRUEBAS.md`](USB_72H/PRUEBAS.md) y carpeta [`pruebas/`](pruebas/).
 - **Herramientas de compilación** (no van al USB): [`herramientas/`](herramientas/).
 
-> Este kit no sustituye las instrucciones de las autoridades. Estado: v0.2 (11/12/2026). Probado solo en Windows 10 con Edge y Chrome.
+> Este kit no sustituye las instrucciones de las autoridades. Estado: v0.3 (14/12/2026). Probado solo en Windows 10 con Edge y Chrome.
 
 ## Descargar el mapa de España
 
